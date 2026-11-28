@@ -11,6 +11,7 @@ class TextExtension extends AbstractExtension
     {
         return [
             new TwigFilter('plain_text', [$this, 'plainText']),
+            new TwigFilter('img_alt', [$this, 'imgAlt']),
         ];
     }
 
@@ -27,5 +28,14 @@ class TextExtension extends AbstractExtension
         $text = preg_replace('/[\s\x{00A0}]+/u', ' ', $text) ?? $text;
 
         return mb_strimwidth(trim($text), 0, $length, '…', 'UTF-8');
+    }
+
+    /**
+     * Images du contenu riche sans attribut alt : ajoute alt="" (image décorative) pour que le lecteur d'écran
+     * n'annonce pas le nom du fichier. Une description saisie dans l'éditeur (alt présent) est conservée.
+     */
+    public function imgAlt(?string $html): string
+    {
+        return preg_replace('/<img\b(?![^>]*\balt\s*=)/i', '<img alt=""', (string) $html) ?? (string) $html;
     }
 }

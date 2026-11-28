@@ -190,8 +190,8 @@
 									{% if locale != app.request.locale %}
 										<li class="nav-item">
 											{# même page dans l'autre langue ; sinon (login, newsletter…) changement de langue en session #}
-											<a href="{{ locale_urls[locale] ?? path('change-locale', {'locale': locale}) }}" hreflang="{{ locale }}" data-turbo-prefetch="false" class="nav-link" title="{{ locale == 'fr' ? 'Passer en français' : 'Switch to English' }}">
-												<img src="{{asset('images/' ~locale~ '.webp')}}" alt="{{locale}}" width="24" height="24">
+											<a href="{{ locale_urls[locale] ?? path('change-locale', {'locale': locale}) }}" hreflang="{{ locale }}" lang="{{ locale }}" data-turbo-prefetch="false" class="nav-link" title="{{ locale == 'fr' ? 'Passer en français' : 'Switch to English' }}">
+												<img src="{{asset('images/' ~locale~ '.webp')}}" alt="{{ locale == 'fr' ? 'Français' : 'English' }}" width="24" height="24">
 											</a>
 										</li>
 									{% endif %}

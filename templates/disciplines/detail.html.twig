@@ -65,7 +65,7 @@
 			<section class="discipline-text container" aria-labelledby="discipline-text-title">
 				<h2 id="discipline-text-title">{{ 'The activity: {activity}'|trans({'{activity}': title|lower}) }}</h2>
 				<div class="outing-content legal-content">
-					{{ content|replace({'<h1>': '<h2>', '</h1>': '</h2>'})|raw }}
+					{{ content|replace({'<h1>': '<h2>', '</h1>': '</h2>'})|img_alt|raw }}
 				</div>
 			</section>
 		{% endif %}

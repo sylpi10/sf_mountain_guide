@@ -68,7 +68,7 @@
 .blog-category {
     display: inline-block;
     margin-bottom: 6px;
-    color: $accent-color-dark;
+    color: $accent-text;
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 1px;
@@ -367,7 +367,7 @@
         text-align: right;
     }
     .no-comment {
-        color: gray;
+        color: #666; // gris assez foncé pour le contraste (gray = 3.7:1)
         font-style: italic;
     }
     .add-comment {

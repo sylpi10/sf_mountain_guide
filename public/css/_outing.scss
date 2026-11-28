@@ -50,7 +50,7 @@
     color: $base-color;
     &:hover,
     &:focus-visible {
-        color: $accent-color-dark;
+        color: $accent-text;
     }
 }
 
@@ -84,7 +84,7 @@
         }
         h3 a,
         .outing-card-more {
-            color: $accent-color-dark;
+            color: $accent-text;
         }
     }
     &.is-draft {
@@ -157,7 +157,7 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: $accent-color-dark;
+    color: $accent-text;
 }
 .outing-facts {
     display: flex;
@@ -254,7 +254,7 @@
     color: $base-color;
     &:hover,
     &:focus-visible {
-        color: $accent-color-dark;
+        color: $accent-text;
     }
 }
 .outings-back {
@@ -434,7 +434,7 @@
         font-size: 0.8rem;
         letter-spacing: 1px;
         text-transform: uppercase;
-        color: #6c757d;
+        color: #555c63; // #6c757d = 4.3:1 sur le fond gris clair
     }
     dd {
         margin: 4px 0 0;
@@ -507,7 +507,7 @@
         min-width: 0;
         margin: 1rem 0 0;
         color: #fff;
-        background-color: $accent-color-dark;
+        background-color: $accent-text;
         &:hover {
             color: #fff;
             background-color: $second-color;

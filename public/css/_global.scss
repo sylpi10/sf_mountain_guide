@@ -195,3 +195,35 @@ a:hover {
         outline: none; // cible technique, pas un élément visible
     }
 }
+
+// focus clavier visible partout (la souris n'en affiche pas : :focus-visible)
+// orange foncé sur fond clair, orange vif sur les zones sombres (menu, hero, pied de page) : contraste ≥ 3:1
+:focus-visible {
+    outline: 3px solid $accent-text;
+    outline-offset: 3px;
+}
+.menu,
+.scrolled-nav,
+.hero,
+.outing-hero,
+.footer,
+.outing-booking {
+    :focus-visible {
+        outline-color: $accent-color;
+    }
+}
+
+// réglage système « réduire les animations » : pas de défilement fluide, transitions et animations quasi instantanées
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

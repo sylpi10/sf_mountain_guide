@@ -32,7 +32,8 @@ export default class extends Controller {
         const gap = parseFloat(getComputedStyle(this.trackTarget).columnGap) || 0;
         const step = item.offsetWidth + gap;
         const visible = Math.max(1, Math.floor((this.trackTarget.clientWidth + gap) / step));
-        this.trackTarget.scrollBy({ left: direction * visible * step, behavior: 'smooth' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.trackTarget.scrollBy({ left: direction * visible * step, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     // boutons désactivés en bout de piste, masqués si tout tient à l'écran
