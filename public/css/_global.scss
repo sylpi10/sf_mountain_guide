@@ -169,3 +169,29 @@ a:hover {
         color: #fff;
     }
 }
+
+// lien « Aller au contenu » : hors écran, affiché en haut à gauche quand il reçoit le focus clavier
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10000;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background-color: #fff;
+    color: $second-color;
+    font-weight: 700;
+    transform: translateY(-200%);
+    transition: transform $transition-fast;
+    &:focus {
+        transform: translateY(0);
+        outline: 3px solid $accent-color;
+        outline-offset: 2px;
+    }
+}
+#contenu {
+    scroll-margin-top: 100px;
+    &:focus {
+        outline: none; // cible technique, pas un élément visible
+    }
+}

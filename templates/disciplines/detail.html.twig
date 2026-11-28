@@ -106,14 +106,14 @@
 
 	{% set others = discipline.activityGroup ? discipline.activityGroup.publishedDisciplines|filter(d => d.id != discipline.id) : [] %}
 	{% if others %}
-		<div class="list-details">
+		<section class="list-details" aria-labelledby="others-title">
 			<div class="disciplines-list">
-				<h2 class="list-details-title">{{ 'Other activities – {group}'|trans({'{group}': discipline.activityGroup.name(locale)}) }}</h2>
+				<h2 class="list-details-title" id="others-title">{{ 'Other activities – {group}'|trans({'{group}': discipline.activityGroup.name(locale)}) }}</h2>
 				{% for disci in others %}
 					<twig:DisciplineCard :discipline="disci" />
 				{% endfor %}
 			</div>
-		</div>
+		</section>
 	{% endif %}
 
 	{% include 'outing/_breadcrumb_jsonld.html.twig' with {items: [

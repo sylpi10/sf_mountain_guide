@@ -68,6 +68,14 @@ export default class extends Controller {
         }
     }
 
+    // au clavier : le sous-menu se ferme dès que le focus sort du menu « Activités » (Tab après le dernier lien)
+    closeOnFocusOut(event) {
+        // (clic souris sur une zone non cliquable du panneau : pas de relatedTarget, on laisse ouvert tant qu'il est survolé)
+        if (!this.dropdownTarget.contains(event.relatedTarget) && !this.dropdownTarget.matches(':hover')) {
+            this.setDropdown(false);
+        }
+    }
+
     setDropdown(open) {
         if (!this.hasDropdownTarget) {
             return;

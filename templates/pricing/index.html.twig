@@ -62,7 +62,9 @@
 										<div class="pricing-group">
 											{% set group_title = (is_en ? group.titleEn : null) ?: group.title %}
 											{% if group_title %}
-												<h3>{{ group_title }}</h3>
+												{# section sans titre : les blocs prennent le niveau h2 (pas de saut de titre h1 -> h3) #}
+												{% set group_tag = section_title ? 'h3' : 'h2' %}
+												<{{ group_tag }} class="pricing-group-title">{{ group_title }}</{{ group_tag }}>
 											{% endif %}
 											<ul>
 												{% for line in group.lines %}

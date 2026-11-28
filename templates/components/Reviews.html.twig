@@ -18,7 +18,8 @@
 									{% if date %}<p class="review-date">{{ date }}</p>{% endif %}
 								</div>
 							</div>
-							<p class="review-stars" aria-label="{{ '{rating} out of 5 stars'|trans({'{rating}': review.rating}) }}">
+							<p class="review-stars">
+								<span class="sr-only">{{ '{rating} out of 5 stars'|trans({'{rating}': review.rating}) }}</span>
 								{% for i in 1..5 %}<span aria-hidden="true"{% if i > review.rating %} class="review-star-off"{% endif %}>★</span>{% endfor %}
 							</p>
 							<blockquote class="review-text" data-carousel-target="text">{{ this.text(review)|nl2br }}</blockquote>

@@ -26,7 +26,7 @@
 {% endblock %}
 {% block body %}
 
-<div class="hero hero-area">
+<section class="hero hero-area" aria-labelledby="hero-title">
   {% set hero = site_image('hero') %}
   {% if hero %}
     {% set hero_mobile = site_image('hero_mobile') ?? hero %}
@@ -83,14 +83,14 @@
   <div class="hero-content hero-overlay">
     {# un seul bloc dans la grille du hero : le sous-titre reste collé au H1 #}
     <div class="hero-heading">
-      <h1 class="main-title">{% trans %}Mountain guide in Briançon, French Alps{% endtrans %}</h1>
+      <h1 class="main-title" id="hero-title">{% trans %}Mountain guide in Briançon, French Alps{% endtrans %}</h1>
       <p class="hero-subtitle">{% trans %}Ski touring, mountaineering, rock climbing{% endtrans %}</p>
     </div>
     <a href="{{ path('home', {'_fragment':'disciplines'}) }}" class="btn more-link">
       {% trans %}Discover the activities{% endtrans %}
     </a>
   </div>
-</div>
+</section>
 
 	{# end hero #}
 

@@ -114,6 +114,8 @@
 		{% block head_extra %}{% endblock %}
 		</head>
 		<body class="{% block body_class %}detail-page{% endblock %}">
+			{# lien d'évitement : premier élément atteint au clavier, visible seulement au focus #}
+			<a class="skip-link" href="#contenu" data-turbo="false">{% trans %}Skip to content{% endtrans %}</a>
 			<header id="top">
 				<nav class="navbar navbar-expand-lg navbar-dark menu" data-controller="menu">
 					<div class="container-fluid">
@@ -141,7 +143,7 @@
 								</li>
 								{% set activities_active = current_route in ['activities', 'discipline', 'outing'] %}
 								{% set groups = activity_groups() %}
-								<li class="nav-item nav-dropdown{{ activities_active ? ' active' }}" data-menu-target="dropdown" data-action="mouseenter->menu#openDropdown mouseleave->menu#closeDropdown keydown.esc->menu#closeDropdown">
+								<li class="nav-item nav-dropdown{{ activities_active ? ' active' }}" data-menu-target="dropdown" data-action="mouseenter->menu#openDropdown mouseleave->menu#closeDropdown keydown.esc->menu#closeDropdown focusout->menu#closeOnFocusOut">
 									<a class="nav-link" href="{{path('activities')}}"{{ current_route == 'activities' ? ' aria-current="page"' }}{% if groups %} aria-controls="menu-activities" data-action="menu#openFromLink"{% endif %} title="{% trans %}See all my activities{% endtrans %}">{% trans %}Activities{% endtrans %}</a>
 									{% if groups %}
 										<button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="menu-activities" aria-label="{% trans %}Show activities{% endtrans %}" data-menu-target="dropdownToggle" data-action="menu#toggleDropdown">{{ icon('angle-down') }}</button>
@@ -238,6 +240,9 @@
 			<a href="#top" data-controller="back-top" title="{% trans %} Back to Top {% endtrans %}">
 				{{ icon('arrow-up', 'back-top') }}
 			</a>
+
+			{# cible du lien d'évitement : juste avant le contenu de la page (après le menu et le bouton « haut de page ») #}
+			<div id="contenu" tabindex="-1"></div>
 
 			{% block body %}{% endblock %}
 			{% block javascripts %}{% endblock %}

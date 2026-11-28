@@ -10,7 +10,7 @@
 {% endblock %}
 {% block body %}
 
-	<div class="container login-container">
+	<main class="container login-container">
 		<div class="bg-light form-login-wrapper">
 			<h1>
 				{% trans %}Login{% endtrans %}
@@ -32,7 +32,7 @@
 				<div class="form-group">
 					<label for="_username">{% trans %}User Name{% endtrans %}
 						:</label>
-					<input type="text" required name="_username" class="form-control" value="{{ lastUserName }}">
+					<input type="text" required name="_username" id="_username" autocomplete="username" class="form-control" value="{{ lastUserName }}">
 				</div>
 
 				<div class="form-group">
@@ -40,13 +40,13 @@
 						Password
 						{% endtrans %}
 						:</label>
-					<input type="password" required name="_password" class="form-control">
+					<input type="password" required name="_password" id="_password" autocomplete="current-password" class="form-control">
 				</div>
 
 				<input type="hidden" name="token" value="{{ csrf_token('authenticate') }}"/>
 				<input type="submit" value="{% trans %} Login {% endtrans %}" class="btn login"/>
 			</form>
 		</div>
-	</div>
+	</main>
 
 {% endblock %}
