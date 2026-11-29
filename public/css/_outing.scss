@@ -57,7 +57,8 @@
 // ---------- grille et carte de sortie ----------
 .outing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 350px));
+    // grid-template-columns: repeat(auto-fit, minmax(290px, 350px));
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
     justify-content: center;
     gap: 28px;
     margin-top: 2rem;
@@ -226,7 +227,138 @@
 }
 .outings-count {
     margin: 0;
-    color: #6c757d;
+    color: #555c63;
+}
+
+// barre de filtres des sorties (niveau, secteur, durée) : en ligne sur desktop, empilée sur mobile
+.outing-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 14px 18px;
+    max-width: 900px;
+    margin: 0 auto 1.6rem;
+    padding: 18px 22px;
+    border: 1px solid $border-soft;
+    border-radius: 14px;
+    background-color: $bg-soft;
+    text-align: left;
+}
+.outing-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1 1 180px;
+    max-width: 240px;
+    label {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #555c63;
+    }
+    select {
+        width: 100%;
+        padding: 9px 36px 9px 14px;
+        border: 1px solid #c9cfdb;
+        border-radius: 50px;
+        // flèche maison : la flèche native varie selon les navigateurs
+        appearance: none;
+        background: #fff
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232733a0' stroke-width='2'/%3E%3C/svg%3E")
+            no-repeat right 14px center / 12px 8px;
+        color: $text-color;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition:
+            border-color $transition-fast,
+            box-shadow $transition-fast;
+        &:hover {
+            border-color: $base-color;
+        }
+        &:focus-visible {
+            border-color: $base-color;
+            outline: 3px solid rgba($base-color, 0.35);
+            outline-offset: 1px;
+        }
+    }
+    // filtre actif : bordure et texte à la couleur du site
+    &:has(option:checked:not([value=""])) select {
+        border-color: $base-color;
+        color: $base-color;
+        font-weight: 600;
+    }
+}
+.outing-filters-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 41px; // aligné sur la hauteur des selects
+    &:empty {
+        display: none;
+    }
+}
+.outing-filters-submit {
+    padding: 9px 22px;
+    border: 0;
+    border-radius: 50px;
+    background-color: $base-color;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+        background-color: $second-color;
+    }
+}
+.outing-filters-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $base-color;
+    white-space: nowrap;
+    svg {
+        width: 10px;
+        height: 10px;
+        fill: currentColor;
+    }
+    &:hover,
+    &:focus-visible {
+        color: $accent-text;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+.outings-empty {
+    margin: 1.5rem auto 0;
+    padding: 22px;
+    max-width: 560px;
+    border: 1px dashed #c9cfdb;
+    border-radius: 14px;
+    color: #555c63;
+}
+// pendant le chargement d'un filtre (Turbo ajoute aria-busy sur la frame) : liste estompée
+#outings-list[aria-busy="true"] .outing-grid {
+    opacity: 0.5;
+    transition: opacity $transition-fast;
+}
+
+@media screen and (max-width: 576px) {
+    .outing-filters {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+    .outing-filter {
+        flex-basis: auto;
+        max-width: none;
+    }
+    .outing-filters-actions {
+        justify-content: center;
+    }
 }
 .outings-custom {
     display: flex;

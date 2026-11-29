@@ -44,16 +44,51 @@
 			</div>
 		</header>
 
+
 		<section class="outings-section container" id="outings" aria-labelledby="outings-title">
 			<h2 id="outings-title">{{ 'Our {activity} outings'|trans({'{activity}': title|lower}) }}</h2>
-			{% if outings %}
-				<p class="outings-count">{{ (outings|length > 1 ? '{count} outings' : '{count} outing')|trans({'{count}': outings|length}) }}</p>
-				<div class="outing-grid">
-					{% for outing in outings %}
-						<twig:OutingCard :outing="outing" :eager="loop.index <= 3" />
-					{% endfor %}
-				</div>
-			{% endif %}
+			<turbo-frame id="outings-list" data-turbo-action="advance">
+				{# un filtre n'apparaît que s'il a au moins 2 choix possibles #}
+				{% set fields = [
+					{name: 'level', label: 'Level'|trans, options: filters.levels|map(l => {value: l.value, label: l.label(app.request.locale)}), current: criteria.level ? criteria.level.value : ''},
+					{name: 'location', label: 'Area'|trans, options: filters.locations|map(l => {value: l, label: l}), current: criteria.location},
+					{name: 'duration', label: 'Duration'|trans, options: filters.durations|map(d => {value: d, label: d}), current: criteria.duration},
+				]|filter(f => f.options|length > 1) %}
+
+				{% if fields %}
+					<form class="outing-filters" method="get" data-controller="autosubmit" data-action="change->autosubmit#submit" aria-label="{% trans %}Filter outings{% endtrans %}">
+						{% for field in fields %}
+							<div class="outing-filter">
+								<label for="filter-{{ field.name }}">{{ field.label }}</label>
+								<select name="{{ field.name }}" id="filter-{{ field.name }}">
+									<option value="">{% trans %}All{% endtrans %}</option>
+									{% for option in field.options %}
+										<option value="{{ option.value }}" {{ option.value == field.current ? 'selected' }}>{{ option.label }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						{% endfor %}
+						<div class="outing-filters-actions">
+							<button type="submit" class="outing-filters-submit" data-autosubmit-target="button">{% trans %}Filter{% endtrans %}</button>
+							{% if criteria.activeCount %}
+								<a class="outing-filters-reset" href="{{ path('discipline', {id: discipline.id, slug: discipline.slug(app.request.locale)}) }}">{{ icon('times') }} {% trans %}Reset{% endtrans %}</a>
+							{% endif %}
+						</div>
+					</form>
+				{% endif %}
+
+				{% if outings %}
+					<p class="outings-count" aria-live="polite">{{ (outings|length > 1 ? '{count} outings' : '{count} outing')|trans({'{count}': outings|length}) }}</p>
+					<div class="outing-grid">
+						{% for outing in outings %}
+							<twig:OutingCard :outing="outing" :eager="loop.index <= 3" />
+						{% endfor %}
+					</div>
+				{% else %}
+					<p class="outings-empty">{% trans %}No outing matches these filters.{% endtrans %}</p>
+				{% endif %}
+			</turbo-frame>
+
 			<div class="outings-custom">
 				<p>{% trans %}Looking for another route or a tailor-made outing? I adapt each day to your level, your wishes and the conditions.{% endtrans %}</p>
 				<a class="btn more-link" href="#contact-form">{% trans %}Contact me{% endtrans %}</a>

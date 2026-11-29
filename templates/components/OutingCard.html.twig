@@ -19,7 +19,8 @@
 		{% if showDiscipline %}
 			<p class="outing-card-discipline">{{ discipline.titleFor(locale) }}</p>
 		{% endif %}
-		<h3><a href="{{ url }}">{{ title }}</a></h3>
+		<h3><a href="{{ url }}" data-turbo-frame="_top">{{ title }}</a></h3>
+
 		{% if not outing.published %}<p class="outing-draft">{% trans %}Draft (visible to admin only){% endtrans %}</p>{% endif %}
 		<ul class="outing-facts">
 			{% set duration = outing.durationFor(locale) %}
