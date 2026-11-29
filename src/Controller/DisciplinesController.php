@@ -4,7 +4,6 @@ namespace App\Controller;
 
 use App\Entity\Discipline;
 use App\Entity\Outing;
-use App\Enum\OutingLevel;
 use App\Model\OutingCriteria;
 use App\Repository\ActivityGroupRepository;
 use App\Repository\OutingRepository;
@@ -59,7 +58,7 @@ class DisciplinesController extends AbstractController
 
         $locale = $request->getLocale();
         if ($discipline->getSlug($locale) !== $slug) {
-            return $this->redirectToRoute('discipline', ['id' => $discipline->getId(), 'slug' => $discipline->getSlug($locale)], 301);
+            return $this->redirectToRoute('discipline', ['id' => $discipline->getId(), 'slug' => $discipline->getSlug($locale)] + $request->query->all(), 301);
         }
         // slugs des autres langues, pour le sélecteur de langue et les hreflang
         $request->attributes->set('_locale_slugs', [
@@ -77,11 +76,14 @@ class DisciplinesController extends AbstractController
 
         $all = $this->isGranted('ROLE_ADMIN') ? $discipline->getOutings()->toArray() : $discipline->getPublishedOutings();
         $criteria = OutingCriteria::fromRequest($request);
-        // $duration = $request->query->getString('duration');
+
+        $outings = $outingFilter->filter($all, $criteria, $locale);
 
         return $this->render('disciplines/detail.html.twig', [
             'discipline' => $discipline,
-            'outings' => $outingFilter->filter($all, $criteria, $locale),
+            'outings' => $outings,
+            // aucun résultat exact : sorties qui respectent une partie des filtres
+            'closest' => $outings ? [] : $outingFilter->closest($all, $criteria, $locale),
             'filters' => $outingFilter->options($all, $locale),
             'criteria' => $criteria,
             'displayBtn' => true,
@@ -139,8 +141,8 @@ class DisciplinesController extends AbstractController
     public function legacyDetail(Request $request, #[MapEntity(id: 'id')] Discipline $discipline): RedirectResponse
     {
         return $this->redirectToRoute('discipline',
-        ['id' => $discipline->getId(),
-            'slug' => $discipline->getSlug($request->getLocale())] + $request->query->all(), 301);
+            ['id' => $discipline->getId(),
+                'slug' => $discipline->getSlug($request->getLocale())] + $request->query->all(), 301);
     }
 
     /**

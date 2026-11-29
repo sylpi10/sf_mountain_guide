@@ -340,6 +340,13 @@
     border-radius: 14px;
     color: #555c63;
 }
+.outings-closest-title {
+    margin: 2.2rem 0 1.2rem;
+    font-family: "Share Tech", sans-serif;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: $text-color;
+}
 // pendant le chargement d'un filtre (Turbo ajoute aria-busy sur la frame) : liste estompée
 #outings-list[aria-busy="true"] .outing-grid {
     opacity: 0.5;

@@ -86,6 +86,14 @@
 					</div>
 				{% else %}
 					<p class="outings-empty">{% trans %}No outing matches these filters.{% endtrans %}</p>
+					{% if closest %}
+						<h3 class="outings-closest-title">{% trans %}Closest outings{% endtrans %}</h3>
+						<div class="outing-grid">
+							{% for outing in closest %}
+								<twig:OutingCard :outing="outing" />
+							{% endfor %}
+						</div>
+					{% endif %}
 				{% endif %}
 			</turbo-frame>
 

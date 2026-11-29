@@ -854,6 +854,10 @@
         <source>No outing matches these filters.</source>
         <target>Aucune sortie ne correspond à ces filtres.</target>
       </trans-unit>
+      <trans-unit id="filters_5" resname="Closest outings">
+        <source>Closest outings</source>
+        <target>Sorties qui s'en rapprochent</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
