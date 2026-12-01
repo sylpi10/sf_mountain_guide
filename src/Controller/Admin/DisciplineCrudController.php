@@ -66,6 +66,15 @@ class DisciplineCrudController extends AbstractCrudController
             TextField::new('seoTitleEn', 'Titre Google en anglais')
                 ->setHelp('Si vide, le titre Google FR est utilisé.')
                 ->onlyOnForms(),
+            TextareaField::new('metaDescription', 'Description Google')
+                ->setNumOfRows(3)
+                ->setMaxLength(255)
+                ->setHelp('Texte affiché sous le lien dans Google : 150 à 160 caractères, avec l\'activité et le lieu (Briançon, Écrins…). Si vide : l\'accroche.')
+                ->onlyOnForms(),
+            TextareaField::new('metaDescriptionEn', 'Description Google en anglais')
+                ->setNumOfRows(3)
+                ->setMaxLength(255)
+                ->onlyOnForms(),
             TextEditorField::new('content', 'Présentation de l\'activité')
                 ->setHelp('Texte d\'introduction de la page, au-dessus de la liste des sorties.')
                 ->onlyOnForms(),

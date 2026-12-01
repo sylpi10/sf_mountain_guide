@@ -58,6 +58,13 @@ class Discipline
     #[ORM\Column(type: 'string', length: 70, nullable: true)]
     private $seoTitleEn;
 
+    // texte sous le lien dans Google (sinon l'accroche)
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $metaDescription = null;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $metaDescriptionEn = null;
+
     #[ORM\Column(type: 'text', nullable: true)]
     private $englishContent;
 
@@ -251,6 +258,30 @@ class Discipline
     public function setSeoTitle(?string $seoTitle): self
     {
         $this->seoTitle = $seoTitle;
+
+        return $this;
+    }
+
+    public function getMetaDescription(): ?string
+    {
+        return $this->metaDescription;
+    }
+
+    public function setMetaDescription(?string $metaDescription): self
+    {
+        $this->metaDescription = $metaDescription;
+
+        return $this;
+    }
+
+    public function getMetaDescriptionEn(): ?string
+    {
+        return $this->metaDescriptionEn;
+    }
+
+    public function setMetaDescriptionEn(?string $metaDescriptionEn): self
+    {
+        $this->metaDescriptionEn = $metaDescriptionEn;
 
         return $this;
     }

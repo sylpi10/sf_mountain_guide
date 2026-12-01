@@ -4,7 +4,8 @@
 	{{ seo_title ?: discipline.titleFor(app.request.locale) ~ ' - Directicimes' }}
 {% endblock %}
 {% block description %}
-	{{ ((app.request.locale == 'en' ? (discipline.teaserEn ?: discipline.englishContent) : null) ?: discipline.teaser ?: discipline.content)|plain_text }}
+	{% set is_en = app.request.locale == 'en' %}
+	{{ ((is_en ? (discipline.metaDescriptionEn ?: discipline.teaserEn ?: discipline.englishContent) : null) ?: discipline.metaDescription ?: discipline.teaser ?: discipline.content)|plain_text }}
 {% endblock %}
 
 {% block head_extra %}
@@ -84,7 +85,8 @@
 							<twig:OutingCard :outing="outing" :eager="loop.index <= 3" />
 						{% endfor %}
 					</div>
-				{% else %}
+				{% elseif criteria.activeCount %}
+					{# aucun résultat à cause des filtres ; une activité sans sortie n'affiche rien (le bloc contact suit) #}
 					<p class="outings-empty">{% trans %}No outing matches these filters.{% endtrans %}</p>
 					{% if closest %}
 						<h3 class="outings-closest-title">{% trans %}Closest outings{% endtrans %}</h3>

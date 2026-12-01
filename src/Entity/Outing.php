@@ -49,7 +49,14 @@ class Outing
     #[ORM\Column(length: 70, nullable: true)]
     private ?string $seoTitleEn = null;
 
-    // chapô : 1 ou 2 phrases (carte et haut de la fiche), aussi utilisé comme meta description
+    // texte sous le lien dans Google (sinon l'accroche)
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $metaDescription = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $metaDescriptionEn = null;
+
+    // chapô : 1 ou 2 phrases (carte et haut de la fiche), meta description par défaut
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $teaser = null;
 
@@ -340,6 +347,30 @@ class Outing
     public function setSeoTitleEn(?string $seoTitleEn): self
     {
         $this->seoTitleEn = $seoTitleEn;
+
+        return $this;
+    }
+
+    public function getMetaDescription(): ?string
+    {
+        return $this->metaDescription;
+    }
+
+    public function setMetaDescription(?string $metaDescription): self
+    {
+        $this->metaDescription = $metaDescription;
+
+        return $this;
+    }
+
+    public function getMetaDescriptionEn(): ?string
+    {
+        return $this->metaDescriptionEn;
+    }
+
+    public function setMetaDescriptionEn(?string $metaDescriptionEn): self
+    {
+        $this->metaDescriptionEn = $metaDescriptionEn;
 
         return $this;
     }

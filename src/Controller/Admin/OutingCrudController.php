@@ -146,6 +146,12 @@ class OutingCrudController extends AbstractCrudController
                 ->setMaxLength(70)
                 ->onlyOnForms(),
             TextField::new('seoTitleEn', 'Titre Google (EN)')->onlyOnForms(),
+            TextareaField::new('metaDescription', 'Description Google (FR)')
+                ->setNumOfRows(3)
+                ->setMaxLength(255)
+                ->setHelp('Texte affiché sous le lien dans Google : 150 à 160 caractères, avec la sortie et le lieu (Briançon, Écrins…). Si vide : l\'accroche.')
+                ->onlyOnForms(),
+            TextareaField::new('metaDescriptionEn', 'Description Google (EN)')->setNumOfRows(3)->setMaxLength(255)->onlyOnForms(),
         ];
     }
 

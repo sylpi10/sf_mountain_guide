@@ -11,7 +11,7 @@
 	{{ outing.seoTitleFor(locale) ?: title ~ ' - Directicimes' }}
 {% endblock %}
 {% block description %}
-	{{ (teaser ?: outing.contentFor(locale))|plain_text }}
+	{{ ((locale == 'en' ? (outing.metaDescriptionEn ?: outing.teaserEn) : null) ?: outing.metaDescription ?: teaser ?: outing.contentFor(locale))|plain_text }}
 {% endblock %}
 {% block og_image %}{{ img ? site_url ~ img.src : parent() }}{% endblock %}
 
