@@ -1,10 +1,12 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-	{% if app.request.locale == 'fr' %}{{ article.title|title }}{% else %}{{ article.englishTitle|title }}{% endif %} - Directicimes
+	{% set seo_title = (app.request.locale == 'en' ? article.seoTitleEn : null) ?: article.seoTitle %}
+	{% if seo_title %}{{ seo_title }}{% elseif app.request.locale == 'fr' %}{{ article.title|title }} - Directicimes{% else %}{{ article.englishTitle|title }} - Directicimes{% endif %}
 {% endblock %}
 {% block description %}
-	{% if app.request.locale == 'fr' %}{{ article.content|plain_text }}{% else %}{{ article.englishContent|plain_text }}{% endif %}
+	{% set is_en = app.request.locale == 'en' %}
+	{{ ((is_en ? (article.metaDescriptionEn ?: article.englishContent) : null) ?: article.metaDescription ?: article.content)|plain_text }}
 {% endblock %}
 {% block og_type %}article{% endblock %}
 {% block head_extra %}

@@ -10,4 +10,4 @@ twig:
         # numéro affiché (footer) ; tel: et WhatsApp en sont dérivés
         contact_phone: "+33 6 45 98 45 68"
         # fiche Google (lien « Voir tous les avis » du slider)
-        google_reviews_url: "https://maps.app.goo.gl/ZuWb1H2MNuEqwVox6"
+        google_reviews_url: "https://www.google.com/maps/place/Yoann+GEORGES+-+Guide+de+Haute+Montagne+-+directicimes/@44.8804219,6.6335354,17z/data=!4m6!3m5!1s0x4789e17b17898b35:0x122c110ef1575d8b!8m2!3d44.8804219!4d6.6361103!16s%%2Fg%%2F11ph70mf23"

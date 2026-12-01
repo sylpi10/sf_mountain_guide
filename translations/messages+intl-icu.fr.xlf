@@ -417,7 +417,7 @@
         <source
                 >Mountain guide prices in Briançon: mountaineering, rock climbing, ski touring and ice climbing, per day or half-day. Personalised quote on request.</source>
         <target
-                >Tarifs de guide de haute montagne à Briançon : alpinisme, escalade, ski de randonnée et cascade de glace, à la journée ou à la demi-journée. Devis personnalisé sur demande.</target>
+                >Tarifs de guide de haute montagne à Briançon : alpinisme, escalade, ski de rando et cascade de glace, à la journée ou demi-journée. Devis sur demande.</target>
       </trans-unit>
       <trans-unit id="legal_updated" resname="Last updated:">
         <source>Last updated:</source>
@@ -425,12 +425,12 @@
       </trans-unit>
       <trans-unit
                 id="home_title"
-                resname="Mountain guide in Briançon, French Alps – Ski touring, mountaineering"
+                resname="Mountain guide in Briançon – Ski touring, mountaineering"
             >
         <source
-                >Mountain guide in Briançon, French Alps – Ski touring, mountaineering</source>
+                >Mountain guide in Briançon – Ski touring, mountaineering</source>
         <target
-                >Guide de haute montagne à Briançon – Ski, alpinisme, escalade</target>
+                >Guide de haute montagne à Briançon – Ski, alpi, escalade</target>
       </trans-unit>
       <trans-unit
                 id="area_1"
@@ -857,6 +857,31 @@
       <trans-unit id="filters_5" resname="Closest outings">
         <source>Closest outings</source>
         <target>Sorties qui s'en rapprochent</target>
+      </trans-unit>
+      <trans-unit
+                id="prices_title"
+                resname="Mountain guide prices in Briançon"
+            >
+        <source>Mountain guide prices in Briançon</source>
+        <target>Tarifs guide de haute montagne à Briançon</target>
+      </trans-unit>
+      <trans-unit
+                id="legal_cgv_description"
+                resname="Terms and conditions of sale of Directicimes, Yoann Georges, mountain guide in Briançon: booking, payment, cancellation, insurance and liability."
+            >
+        <source
+                >Terms and conditions of sale of Directicimes, Yoann Georges, mountain guide in Briançon: booking, payment, cancellation, insurance and liability.</source>
+        <target
+                >Conditions générales de vente de Directicimes, Yoann Georges, guide de haute montagne à Briançon : réservation, paiement, annulation et assurance.</target>
+      </trans-unit>
+      <trans-unit
+                id="legal_notice_description"
+                resname="Legal notice of directicimes.com, website of Yoann Georges, IFMGA mountain guide in Briançon: publisher, hosting, personal data and cookies."
+            >
+        <source
+                >Legal notice of directicimes.com, website of Yoann Georges, IFMGA mountain guide in Briançon: publisher, hosting, personal data and cookies.</source>
+        <target
+                >Mentions légales de directicimes.com, site de Yoann Georges, guide de haute montagne UIAGM à Briançon : éditeur, hébergement, données personnelles et cookies.</target>
       </trans-unit>
     </body>
   </file>

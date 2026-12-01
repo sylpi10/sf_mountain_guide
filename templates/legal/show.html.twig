@@ -4,7 +4,13 @@
 	{{ (app.request.locale == 'en' ? page.titleEn : null) ?: page.title }} - Directicimes
 {% endblock %}
 {% block description %}
-	{{ (app.request.locale == 'en' ? page.titleEn : null) ?: page.title }} - Yoann Georges, {% trans %}High Mountain guide{% endtrans %}
+	{% if page.slug == 'cgv' %}
+		{% trans %}Terms and conditions of sale of Directicimes, Yoann Georges, mountain guide in Briançon: booking, payment, cancellation, insurance and liability.{% endtrans %}
+	{% elseif page.slug == 'mentions-legales' %}
+		{% trans %}Legal notice of directicimes.com, website of Yoann Georges, IFMGA mountain guide in Briançon: publisher, hosting, personal data and cookies.{% endtrans %}
+	{% else %}
+		{{ (app.request.locale == 'en' ? page.titleEn : null) ?: page.title }} - Yoann Georges, {% trans %}High Mountain guide{% endtrans %}
+	{% endif %}
 {% endblock %}
 {% block body_class %}base-page
 {% endblock %}

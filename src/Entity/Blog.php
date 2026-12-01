@@ -66,6 +66,20 @@ class Blog
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $location;
 
+    // titre de l'onglet / du lien Google (sinon « Titre - Directicimes »)
+    #[ORM\Column(length: 70, nullable: true)]
+    private ?string $seoTitle = null;
+
+    #[ORM\Column(length: 70, nullable: true)]
+    private ?string $seoTitleEn = null;
+
+    // texte sous le lien dans Google (sinon le début de l'article)
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $metaDescription = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $metaDescriptionEn = null;
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?BlogCategory $category = null;
@@ -172,6 +186,54 @@ class Blog
     public function setUpdatedAt(\DateTimeInterface $updated_at): self
     {
         $this->updated_at = $updated_at;
+
+        return $this;
+    }
+
+    public function getSeoTitle(): ?string
+    {
+        return $this->seoTitle;
+    }
+
+    public function setSeoTitle(?string $seoTitle): self
+    {
+        $this->seoTitle = $seoTitle;
+
+        return $this;
+    }
+
+    public function getSeoTitleEn(): ?string
+    {
+        return $this->seoTitleEn;
+    }
+
+    public function setSeoTitleEn(?string $seoTitleEn): self
+    {
+        $this->seoTitleEn = $seoTitleEn;
+
+        return $this;
+    }
+
+    public function getMetaDescription(): ?string
+    {
+        return $this->metaDescription;
+    }
+
+    public function setMetaDescription(?string $metaDescription): self
+    {
+        $this->metaDescription = $metaDescription;
+
+        return $this;
+    }
+
+    public function getMetaDescriptionEn(): ?string
+    {
+        return $this->metaDescriptionEn;
+    }
+
+    public function setMetaDescriptionEn(?string $metaDescriptionEn): self
+    {
+        $this->metaDescriptionEn = $metaDescriptionEn;
 
         return $this;
     }

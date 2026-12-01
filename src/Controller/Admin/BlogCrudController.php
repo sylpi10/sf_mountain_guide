@@ -8,7 +8,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Vich\UploaderBundle\Form\Type\VichImageType;
@@ -44,6 +46,19 @@ class BlogCrudController extends AbstractCrudController
                 ->setFormType(VichImageType::class),
             AssociationField::new('comments', 'Nb de coms')
                 ->onlyOnIndex(),
+
+            FormField::addFieldset('Google (facultatif)')->collapsible(),
+            TextField::new('seoTitle', 'Titre Google (FR)')
+                ->setHelp('Titre de l\'onglet et du lien dans Google : 60 caractères max. Si vide : « Titre - Directicimes ».')
+                ->setMaxLength(70)
+                ->onlyOnForms(),
+            TextField::new('seoTitleEn', 'Titre Google (EN)')->setMaxLength(70)->onlyOnForms(),
+            TextareaField::new('metaDescription', 'Description Google (FR)')
+                ->setNumOfRows(3)
+                ->setMaxLength(255)
+                ->setHelp('Texte affiché sous le lien dans Google : 150 à 160 caractères. Si vide : le début de l\'article.')
+                ->onlyOnForms(),
+            TextareaField::new('metaDescriptionEn', 'Description Google (EN)')->setNumOfRows(3)->setMaxLength(255)->onlyOnForms(),
         ];
     }
 
