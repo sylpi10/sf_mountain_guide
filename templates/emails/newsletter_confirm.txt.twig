@@ -1,0 +1,15 @@
+{# version texte du mail de confirmation (Twig mange le saut de ligne qui suit une balise : d'où les lignes vides doublées) #}
+{{ 'Hello {name},'|trans({'{name}': fullname}) }}
+
+{% trans %}Someone, probably you, asked to subscribe this address to the Directicimes newsletter.{% endtrans %}
+
+
+{% trans %}To confirm your subscription, open this link:{% endtrans %}
+
+{{ confirm_url }}
+
+{% trans %}If you did not request this, simply ignore this email: you will not be subscribed and will receive nothing else from us.{% endtrans %}
+
+
+--
+directicimes.com · {{ contact_phone }}

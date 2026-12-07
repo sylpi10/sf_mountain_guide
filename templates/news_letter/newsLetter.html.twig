@@ -26,11 +26,21 @@
 			</p>
 			<hr>
 
+			{# pas de disparition automatique : le visiteur doit lire qu'un mail de confirmation l'attend #}
 			<div class="contact-notif">
 				{% for msg in app.flashes('success') %}
-					<p class="alert alert-success" data-controller="alert">{{msg}}</p>
+					<p class="alert alert-success" role="status">{{msg}}</p>
 				{% endfor %}
 			</div>
+
+			{# erreurs du formulaire entier : captcha refusé, trop de tentatives #}
+			{% if form.vars.errors|length %}
+				<div class="alert alert-danger" role="alert">
+					{% for error in form.vars.errors %}
+						{{ error.message }}
+					{% endfor %}
+				</div>
+			{% endif %}
 
 			<label class="control-label" for="{{ field_id(form.fullname) }}">{% trans %}
 				Your Name
@@ -48,6 +58,16 @@
 
 			{# case puis texte cliquable, reliés par le label que génère Symfony #}
 			{{ form_row(form.isRgpd, {'label': 'I accept data collect (name and email)'|trans}) }}
+
+			{# captcha ALTCHA : calcul fait par le navigateur dès qu'on remplit le formulaire, réponse postée dans le champ « altcha » #}
+			<div class="newsletter-altcha" data-controller="altcha">
+				<altcha-widget
+					challenge="{{ path('newsletter_altcha_challenge') }}"
+					name="altcha"
+					auto="onfocus"
+					language="{{ app.locale == 'fr' ? 'fr-fr' : 'en' }}"
+				></altcha-widget>
+			</div>
 
 			<button type="submit" class="btn button-link">
 				{{ icon('paper-plane') }}

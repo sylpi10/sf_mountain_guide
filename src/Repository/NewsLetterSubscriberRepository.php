@@ -7,10 +7,10 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method NewsLetter|null find($id, $lockMode = null, $lockVersion = null)
- * @method NewsLetter|null findOneBy(array $criteria, array $orderBy = null)
- * @method NewsLetter[]    findAll()
- * @method NewsLetter[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method NewsLetterSubscriber|null find($id, $lockMode = null, $lockVersion = null)
+ * @method NewsLetterSubscriber|null findOneBy(array $criteria, array $orderBy = null)
+ * @method NewsLetterSubscriber[]    findAll()
+ * @method NewsLetterSubscriber[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
 class NewsLetterSubscriberRepository extends ServiceEntityRepository
 {
@@ -19,32 +19,19 @@ class NewsLetterSubscriberRepository extends ServiceEntityRepository
         parent::__construct($registry, NewsLetterSubscriber::class);
     }
 
-    // /**
-    //  * @return NewsLetter[] Returns an array of NewsLetter objects
-    //  */
-    /*
-    public function findByExampleField($value)
+    /**
+     * Supprime les inscriptions jamais confirmées : souvent l'adresse d'une victime saisie par un bot.
+     *
+     * @return int nombre d'inscriptions supprimées
+     */
+    public function deleteUnconfirmedOlderThan(\DateTimeImmutable $limit): int
     {
         return $this->createQueryBuilder('n')
-            ->andWhere('n.exampleField = :val')
-            ->setParameter('val', $value)
-            ->orderBy('n.id', 'ASC')
-            ->setMaxResults(10)
+            ->delete()
+            ->andWhere('n.confirmedAt IS NULL')
+            ->andWhere('n.createdAt < :limit')
+            ->setParameter('limit', $limit)
             ->getQuery()
-            ->getResult()
-        ;
+            ->execute();
     }
-    */
-
-    /*
-    public function findOneBySomeField($value): ?NewsLetter
-    {
-        return $this->createQueryBuilder('n')
-            ->andWhere('n.exampleField = :val')
-            ->setParameter('val', $value)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-    */
 }

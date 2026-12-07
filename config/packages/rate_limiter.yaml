@@ -1,0 +1,14 @@
+# Inscriptions à la newsletter : chaque inscription envoie un mail, on en limite le nombre
+# (filet de sécurité derrière le captcha, contre les bots qui inscrivent des adresses de victimes en rafale)
+framework:
+  rate_limiter:
+    # par adresse IP
+    newsletter_ip:
+      policy: sliding_window
+      limit: 5
+      interval: "1 hour"
+    # tout le site confondu : même un bot qui change d'IP ne peut pas dépasser ce rythme
+    newsletter_global:
+      policy: sliding_window
+      limit: 30
+      interval: "1 hour"

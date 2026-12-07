@@ -6,10 +6,13 @@ use App\Entity\NewsLetterSubscriber;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Filter\NullFilter;
 
 class NewsLetterSubscriberCrudController extends AbstractCrudController
 {
@@ -23,7 +26,15 @@ class NewsLetterSubscriberCrudController extends AbstractCrudController
         return $crud
             ->setPageTitle('index', 'Les abonnés à la newsletter')
             ->setPageTitle('edit', 'Editer')
-            ->setPageTitle('new', 'Créer');
+            ->setPageTitle('new', 'Créer')
+            ->setDefaultSort(['createdAt' => 'DESC']);
+    }
+
+    public function configureFilters(Filters $filters): Filters
+    {
+        return $filters
+            // seuls les confirmés sont de vrais abonnés (à utiliser pour l'envoi de la newsletter)
+            ->add(NullFilter::new('confirmedAt', 'Inscription confirmée')->setChoiceLabels('Non confirmée', 'Confirmée'));
     }
 
     public function configureFields(string $pageName): iterable
@@ -37,6 +48,11 @@ class NewsLetterSubscriberCrudController extends AbstractCrudController
                 ->renderAsSwitch(false)
                 ->hideOnForm()
                 ->setHelp("Case « J'accepte la collecte de mes données » cochée lors de l'inscription"),
+            DateTimeField::new('createdAt', 'Inscrit le')->hideOnForm(),
+            // vide = lien du mail de confirmation pas encore cliqué (supprimé au bout de 7 jours)
+            DateTimeField::new('confirmedAt', 'Confirmé le')
+                ->hideOnForm()
+                ->setHelp('Vide : lien de confirmation pas encore cliqué, inscription supprimée au bout de 7 jours'),
         ];
     }
 

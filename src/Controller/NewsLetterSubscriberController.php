@@ -5,11 +5,15 @@ namespace App\Controller;
 use App\Entity\NewsLetterSubscriber;
 use App\Form\NewsLetterSubscriberType;
 use App\Repository\NewsLetterSubscriberRepository;
+use App\Service\AltchaVerifier;
 use App\Service\FailureAlerter;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\UriSigner;
@@ -17,12 +21,16 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class NewsLetterSubscriberController extends AbstractController
 {
+    // durée de validité du lien de confirmation ; passé ce délai, l'inscription non confirmée est supprimée
+    private const CONFIRMATION_DAYS = 7;
+
     private MailerInterface $mailer;
     private NewsLetterSubscriberRepository $newsLetterRepository;
     private EntityManagerInterface $manager;
@@ -36,6 +44,9 @@ class NewsLetterSubscriberController extends AbstractController
         private LoggerInterface $logger,
         private FailureAlerter $alerter,
         private UriSigner $uriSigner,
+        private AltchaVerifier $altcha,
+        private RateLimiterFactoryInterface $newsletterIpLimiter,
+        private RateLimiterFactoryInterface $newsletterGlobalLimiter,
         // expéditeur = le compte du MAILER_DSN (SPF/DMARC)
         private string $mailerFrom,
     ) {
@@ -46,12 +57,10 @@ class NewsLetterSubscriberController extends AbstractController
     }
 
     #[Route(path: '/newsletter', name: 'newsletter')]
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
         $formNews = $this->createForm(NewsLetterSubscriberType::class);
         $formNews->handleRequest($request);
-        $newsletterEntity = $this->newsLetterRepository->findAll();
-        $displayBtn = false;
         if ($formNews->isSubmitted() && $formNews->isValid()) {
             $session = $request->getSession();
             $honeypot = trim((string) $request->request->get('website', ''));
@@ -66,61 +75,103 @@ class NewsLetterSubscriberController extends AbstractController
             if ('' !== $honeypot || $tokenInvalid || $isTooFast || $isTooOld) {
                 return $this->redirectToRoute('home');
             }
-            // l'abonné rempli par le formulaire (nom, email et case de consentement RGPD)
+
+            // captcha : un visiteur dont le navigateur n'a pas résolu le défi voit l'erreur sous le formulaire
+            if (!$this->altcha->verify($request->request->getString('altcha'))) {
+                $this->logger->notice('Inscription newsletter refusée : captcha invalide');
+                $formNews->addError(new FormError($this->translator->trans('The anti-spam check failed, please try again.')));
+
+                return $this->renderForm($request, $formNews);
+            }
+
+            // limite de débit : par IP puis globale (une inscription = un mail envoyé)
+            if (
+                !$this->newsletterIpLimiter->create((string) $request->getClientIp())->consume()->isAccepted()
+                || !$this->newsletterGlobalLimiter->create('newsletter')->consume()->isAccepted()
+            ) {
+                $this->logger->warning('Inscription newsletter refusée : limite de débit atteinte');
+                $formNews->addError(new FormError($this->translator->trans('Too many attempts, please try again later.')));
+
+                return $this->renderForm($request, $formNews);
+            }
+
+            // ménage : les inscriptions jamais confirmées disparaissent
+            $this->newsLetterRepository->deleteUnconfirmedOlderThan(new \DateTimeImmutable('-'.self::CONFIRMATION_DAYS.' days'));
+
             /** @var NewsLetterSubscriber $subscriber */
             $subscriber = $formNews->getData();
+            $existing = $this->newsLetterRepository->findOneBy(['email' => $subscriber->getEmail()]);
 
-            $this->manager->persist($subscriber);
-            $this->manager->flush();
+            if (null === $existing) {
+                $this->manager->persist($subscriber);
+                $this->manager->flush();
+                $this->sendConfirmationMail($subscriber);
+            } elseif (!$existing->isConfirmed() && $existing->getCreatedAt() < new \DateTimeImmutable('-1 hour')) {
+                // inscription en attente : on renvoie le lien, au plus une fois par heure pour ne pas inonder la boîte
+                $existing->setCreatedAt(new \DateTimeImmutable());
+                $this->manager->flush();
+                $this->sendConfirmationMail($existing);
+            }
+            // déjà abonné, ou lien envoyé il y a moins d'une heure : rien à envoyer
 
-            $fullname = $subscriber->getFullname();
-            $email = $subscriber->getEmail();
-            $from = new Address($this->mailerFrom, 'DirectiCimes');
+            // même message dans tous les cas : le formulaire ne doit pas révéler qui est déjà abonné
+            $this->addFlash('success', $this->translator->trans(
+                'Almost done! Check your mailbox and click the link in the email to confirm your subscription.',
+            ));
 
-            // mail de bienvenue à l'abonné, dans la langue du site, avec son lien de désabonnement
-            $unsubscribeUrl = $this->unsubscribeUrl($subscriber);
-            $welcome = new TemplatedEmail()
-                ->from($from)
-                ->to($email)
-                ->replyTo('contact@directicimes.com')
-                ->subject($this->translator->trans('Welcome to the Directicimes newsletter'))
-                ->htmlTemplate('emails/newsletter_welcome.html.twig')
-                ->textTemplate('emails/newsletter_welcome.txt.twig')
-                ->context(['fullname' => $fullname, 'unsubscribe_url' => $unsubscribeUrl]);
-            // bouton « Se désabonner » affiché par Gmail, Outlook… (désabonnement en un clic, RFC 8058)
-            $welcome->getHeaders()
-                ->addTextHeader('List-Unsubscribe', '<'.$unsubscribeUrl.'>')
-                ->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
-            $this->sendMail($welcome, $subscriber);
-
-            // notification à l'admin
-            $this->sendMail(
-                new Email()
-                    ->from($from)
-                    ->to('contact@directicimes.com', 'georgesyn@gmail.com')
-                    ->subject('Nouvel abonné à la newsletter')
-                    ->text($fullname." s'est abonné à la newsletter. \nSon email est : ".$email.' !'),
-                $subscriber,
-            );
-
-            // confirmation msg
-            $message = $this->translator->trans(
-                'You have been registered to our newsletter',
-            );
-            $this->addFlash('success', $message);
-
-            // redirection
             return $this->redirectToRoute('newsletter');
         }
 
-        [$newsletterToken, $newsletterTime] = $this->refreshNewsletterGuards($request);
+        return $this->renderForm($request, $formNews);
+    }
 
-        return $this->render('news_letter/newsLetter.html.twig', [
-            'form' => $formNews,
-            'newsletterEntity' => $newsletterEntity,
-            'displayBtn' => $displayBtn,
-            'newsletter_token' => $newsletterToken,
-            'newsletter_time' => $newsletterTime,
+    /**
+     * Défi du captcha ALTCHA, demandé par le widget au chargement du formulaire.
+     */
+    #[Route(path: '/newsletter/altcha-challenge', name: 'newsletter_altcha_challenge', methods: ['GET'])]
+    public function altchaChallenge(): JsonResponse
+    {
+        $response = new JsonResponse($this->altcha->createChallenge());
+        // un défi neuf à chaque fois (une solution n'est acceptée qu'une fois)
+        $response->headers->set('Cache-Control', 'no-store');
+
+        return $response;
+    }
+
+    /**
+     * Lien de confirmation envoyé par mail (signé avec APP_SECRET, valable CONFIRMATION_DAYS jours).
+     *
+     * GET  : page avec un bouton « Confirmer » (les antivirus de messagerie ouvrent les liens :
+     *        un simple GET ne doit pas inscrire la victime d'un bot)
+     * POST : confirmation, puis mail de bienvenue à l'abonné et notification à l'admin
+     */
+    #[Route(path: '/newsletter/confirmation/{id}', name: 'newsletter_confirm', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function confirm(int $id, Request $request): Response
+    {
+        if (!$this->uriSigner->checkRequest($request)) {
+            // lien modifié ou expiré (l'inscription non confirmée a alors été supprimée)
+            return $this->render('news_letter/confirm.html.twig', [
+                'subscriber' => null,
+                'displayBtn' => false,
+            ]);
+        }
+
+        $subscriber = $this->newsLetterRepository->find($id);
+
+        if ($subscriber && !$subscriber->isConfirmed() && $request->isMethod('POST')) {
+            $subscriber->confirm();
+            $this->manager->flush();
+            $this->logger->info('Inscription à la newsletter confirmée', ['subscriber_id' => $id]);
+
+            $this->sendWelcomeMails($subscriber);
+
+            // retour sur le même lien signé, qui affiche alors « inscription confirmée »
+            return $this->redirect($request->getUri(), Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('news_letter/confirm.html.twig', [
+            'subscriber' => $subscriber,
+            'displayBtn' => false,
         ]);
     }
 
@@ -167,6 +218,74 @@ class NewsLetterSubscriberController extends AbstractController
         ));
     }
 
+    private function renderForm(Request $request, FormInterface $form): Response
+    {
+        [$newsletterToken, $newsletterTime] = $this->refreshNewsletterGuards($request);
+
+        return $this->render('news_letter/newsLetter.html.twig', [
+            'form' => $form,
+            'displayBtn' => false,
+            'newsletter_token' => $newsletterToken,
+            'newsletter_time' => $newsletterTime,
+        ]);
+    }
+
+    /**
+     * Mail neutre (pas « bienvenue ») : il arrive aussi chez les victimes des bots, qui n'ont rien demandé.
+     */
+    private function sendConfirmationMail(NewsLetterSubscriber $subscriber): void
+    {
+        $confirmUrl = $this->uriSigner->sign(
+            $this->generateUrl('newsletter_confirm', ['id' => $subscriber->getId()], UrlGeneratorInterface::ABSOLUTE_URL),
+            new \DateInterval('P'.self::CONFIRMATION_DAYS.'D'),
+        );
+
+        $this->sendMail(
+            new TemplatedEmail()
+                ->from(new Address($this->mailerFrom, 'DirectiCimes'))
+                ->to($subscriber->getEmail())
+                ->replyTo('contact@directicimes.com')
+                ->subject($this->translator->trans('Confirm your subscription to the Directicimes newsletter'))
+                ->htmlTemplate('emails/newsletter_confirm.html.twig')
+                ->textTemplate('emails/newsletter_confirm.txt.twig')
+                ->context(['fullname' => $subscriber->getFullname(), 'confirm_url' => $confirmUrl]),
+            $subscriber,
+        );
+    }
+
+    private function sendWelcomeMails(NewsLetterSubscriber $subscriber): void
+    {
+        $fullname = $subscriber->getFullname();
+        $email = $subscriber->getEmail();
+        $from = new Address($this->mailerFrom, 'DirectiCimes');
+
+        // mail de bienvenue à l'abonné, dans la langue du site, avec son lien de désabonnement
+        $unsubscribeUrl = $this->unsubscribeUrl($subscriber);
+        $welcome = new TemplatedEmail()
+            ->from($from)
+            ->to($email)
+            ->replyTo('contact@directicimes.com')
+            ->subject($this->translator->trans('Welcome to the Directicimes newsletter'))
+            ->htmlTemplate('emails/newsletter_welcome.html.twig')
+            ->textTemplate('emails/newsletter_welcome.txt.twig')
+            ->context(['fullname' => $fullname, 'unsubscribe_url' => $unsubscribeUrl]);
+        // bouton « Se désabonner » affiché par Gmail, Outlook… (désabonnement en un clic, RFC 8058)
+        $welcome->getHeaders()
+            ->addTextHeader('List-Unsubscribe', '<'.$unsubscribeUrl.'>')
+            ->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
+        $this->sendMail($welcome, $subscriber);
+
+        // notification à l'admin, seulement pour les inscriptions confirmées
+        $this->sendMail(
+            new Email()
+                ->from($from)
+                ->to('contact@directicimes.com', 'georgesyn@gmail.com')
+                ->subject('Nouvel abonné à la newsletter')
+                ->text($fullname." s'est abonné à la newsletter. \nSon email est : ".$email.' !'),
+            $subscriber,
+        );
+    }
+
     /**
      * L'abonné est déjà en base (consultable en admin) : un SMTP en panne ne doit pas faire une erreur 500 au visiteur.
      * Chaque mail est tenté séparément : l'échec de la confirmation n'empêche pas la notification à l'admin.
@@ -183,7 +302,7 @@ class NewsLetterSubscriberController extends AbstractController
             ]);
             $this->alerter->alert(
                 'Directicimes : mail de newsletter non envoye',
-                sprintf('Abonné n°%d enregistré, mail « %s » pas envoyé.', $subscriber->getId(), $mail->getSubject()),
+                sprintf('Abonné n°%d en base, mail « %s » pas envoyé.', $subscriber->getId(), $mail->getSubject()),
                 $e,
             );
         }

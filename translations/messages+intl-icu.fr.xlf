@@ -883,6 +883,58 @@
         <target
                 >Mentions légales de directicimes.com, site de Yoann Georges, guide de haute montagne UIAGM à Briançon : éditeur, hébergement, données personnelles et cookies.</target>
       </trans-unit>
+      <trans-unit id="newsletter_optin_1" resname="The anti-spam check failed, please try again.">
+        <source>The anti-spam check failed, please try again.</source>
+        <target>La vérification anti-spam a échoué, veuillez réessayer.</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_2" resname="Too many attempts, please try again later.">
+        <source>Too many attempts, please try again later.</source>
+        <target>Trop de tentatives, veuillez réessayer plus tard.</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_3" resname="Almost done! Check your mailbox and click the link in the email to confirm your subscription.">
+        <source>Almost done! Check your mailbox and click the link in the email to confirm your subscription.</source>
+        <target>Presque terminé ! Consultez votre boîte mail et cliquez sur le lien reçu pour confirmer votre inscription.</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_4" resname="Confirm your subscription to the Directicimes newsletter">
+        <source>Confirm your subscription to the Directicimes newsletter</source>
+        <target>Confirmez votre inscription à la newsletter Directicimes</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_5" resname="Someone, probably you, asked to subscribe this address to the Directicimes newsletter.">
+        <source>Someone, probably you, asked to subscribe this address to the Directicimes newsletter.</source>
+        <target>Quelqu'un, probablement vous, a demandé l'inscription de cette adresse à la newsletter Directicimes.</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_6" resname="To confirm your subscription, click the button below:">
+        <source>To confirm your subscription, click the button below:</source>
+        <target>Pour confirmer votre inscription, cliquez sur le bouton ci-dessous :</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_7" resname="To confirm your subscription, open this link:">
+        <source>To confirm your subscription, open this link:</source>
+        <target>Pour confirmer votre inscription, ouvrez ce lien :</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_8" resname="Confirm my subscription">
+        <source>Confirm my subscription</source>
+        <target>Confirmer mon inscription</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_9" resname="If you did not request this, simply ignore this email: you will not be subscribed and will receive nothing else from us.">
+        <source>If you did not request this, simply ignore this email: you will not be subscribed and will receive nothing else from us.</source>
+        <target>Si vous n'êtes pas à l'origine de cette demande, ignorez simplement ce mail : vous ne serez pas inscrit et ne recevrez rien d'autre de notre part.</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_10" resname="Confirm your subscription to the newsletter">
+        <source>Confirm your subscription to the newsletter</source>
+        <target>Confirmation d'inscription à la newsletter</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_11" resname="Your subscription is confirmed. Welcome to the Directicimes newsletter!">
+        <source>Your subscription is confirmed. Welcome to the Directicimes newsletter!</source>
+        <target>Votre inscription est confirmée. Bienvenue dans la newsletter Directicimes !</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_12" resname="Do you want to subscribe {email} to the Directicimes newsletter?">
+        <source>Do you want to subscribe {email} to the Directicimes newsletter?</source>
+        <target>Voulez-vous inscrire {email} à la newsletter Directicimes ?</target>
+      </trans-unit>
+      <trans-unit id="newsletter_optin_13" resname="This confirmation link is invalid or has expired. You can subscribe again from the newsletter page.">
+        <source>This confirmation link is invalid or has expired. You can subscribe again from the newsletter page.</source>
+        <target>Ce lien de confirmation est invalide ou a expiré. Vous pouvez vous réinscrire depuis la page newsletter.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
