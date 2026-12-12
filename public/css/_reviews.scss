@@ -24,6 +24,9 @@
     gap: 12px;
 }
 .reviews-track {
+    // position relative : sans ça, les .sr-only (position absolute) des cartes prennent .reviews-slider
+    // comme référence, échappent au overflow du track et élargissent toute la page en mobile
+    position: relative;
     display: flex;
     gap: 20px;
     flex: 1;

@@ -27,12 +27,19 @@
     margin: auto;
     flex-wrap: wrap;
     align-items: center;
+    @media screen and (max-width: 640px) {
+        width: 100%;
+    }
 }
 .contact .contact-infos p {
     font-size: 1.25rem;
     min-width: 280px;
     width: 60%;
     color: $second-color;
+    @media screen and (max-width: 640px) {
+        width: 90%;
+        text-align: center;
+    }
 }
 .contact .contact-infos img {
     border-radius: 50%;
