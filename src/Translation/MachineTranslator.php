@@ -15,4 +15,7 @@ interface MachineTranslator
      * @throws TranslationFailed
      */
     public function translate(array $texts, bool $html): array;
+
+    // glossaire montagne configuré (affiché dans l'admin pour vérifier la config du serveur web)
+    public function usesGlossary(): bool;
 }

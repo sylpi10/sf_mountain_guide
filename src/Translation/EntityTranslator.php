@@ -18,7 +18,7 @@ final class EntityTranslator
      * @param array<string, mixed> $source champ FR => texte saisi dans le formulaire
      * @param object|null          $stored entité telle qu'enregistrée (null pour une nouvelle fiche)
      *
-     * @return array{translations: array<string, string>, warnings: array<string, string>, skipped: array<string, string>}
+     * @return array{translations: array<string, string>, warnings: array<string, string>, skipped: array<string, string>, glossary: bool}
      *
      * @throws TranslationFailed
      */
@@ -57,7 +57,7 @@ final class EntityTranslator
             }
         }
 
-        return ['translations' => $translations, 'warnings' => $warnings, 'skipped' => $skipped];
+        return ['translations' => $translations, 'warnings' => $warnings, 'skipped' => $skipped, 'glossary' => $this->translator->usesGlossary()];
     }
 
     /**

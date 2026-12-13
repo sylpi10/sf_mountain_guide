@@ -75,9 +75,10 @@ document.addEventListener('click', async (event) => {
         Object.entries(data.skipped).forEach(([name, message]) => targets[name] && addNote(targets[name], message, 'info'));
 
         const count = Object.keys(data.translations).length;
+        const glossary = data.glossary ? 'Glossaire montagne appliqué.' : '⚠️ Glossaire montagne NON appliqué (DEEPL_GLOSSARY_ID vide côté serveur).';
         alert(count > 0
-            ? `${count} champ(s) anglais rempli(s), surlignés en jaune. Relisez-les puis enregistrez la fiche.`
-            : 'Aucun champ n\'a été traduit.');
+            ? `${count} champ(s) anglais rempli(s), surlignés en jaune. Relisez-les puis enregistrez la fiche.\n${glossary}`
+            : `Aucun champ n'a été traduit.\n${glossary}`);
     } catch (error) {
         alert(error.name === 'TimeoutError'
             ? 'Le service de traduction ne répond pas. Réessayez plus tard.'

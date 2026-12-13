@@ -26,6 +26,11 @@ class EntityTranslatorTest extends TestCase
 
                 return array_map(fn (string $text) => 'EN:'.$text, $texts);
             }
+
+            public function usesGlossary(): bool
+            {
+                return true;
+            }
         };
 
         return new EntityTranslator($fake);

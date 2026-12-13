@@ -45,4 +45,18 @@ class DeeplTranslatorTest extends TestCase
         $this->expectExceptionMessage('Quota');
         $this->translator($client)->translate(['Bonjour'], false);
     }
+
+    public function testSendsTheGlossaryWhenConfigured(): void
+    {
+        $client = new MockHttpClient(function (string $method, string $url, array $options) {
+            self::assertSame('gloss-123', json_decode($options['body'], true)['glossary_id']);
+
+            return new MockResponse(json_encode(['translations' => [['text' => 'Outing']]]));
+        });
+        $translator = new DeeplTranslator($client, new NullLogger(), 'abc:fx', 'gloss-123', 'EN-GB');
+
+        self::assertTrue($translator->usesGlossary());
+        self::assertSame(['Outing'], $translator->translate(['Sortie'], false));
+        self::assertFalse($this->translator($client)->usesGlossary());
+    }
 }

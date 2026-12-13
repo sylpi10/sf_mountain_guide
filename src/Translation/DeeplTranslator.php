@@ -27,6 +27,11 @@ final class DeeplTranslator implements MachineTranslator
     ) {
     }
 
+    public function usesGlossary(): bool
+    {
+        return '' !== $this->glossaryId;
+    }
+
     public function translate(array $texts, bool $html): array
     {
         if ([] === $texts) {
