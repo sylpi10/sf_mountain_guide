@@ -65,7 +65,7 @@ class Outing
 
     // description détaillée (éditeur riche)
     #[ORM\Column(type: 'text')]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(message: 'La description détaillée (FR) est obligatoire.')]
     private ?string $content = null;
 
     #[ORM\Column(type: 'text', nullable: true)]

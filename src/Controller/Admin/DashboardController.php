@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 // use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -34,6 +35,12 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()->setTitle('Yoann Admin Space');
+    }
+
+    // formulaire refusé : affiche l'erreur à l'écran (sinon elle peut rester hors de vue)
+    public function configureAssets(): Assets
+    {
+        return parent::configureAssets()->addJsFile('js/admin-form-errors.js');
     }
 
     public function configureMenuItems(): iterable

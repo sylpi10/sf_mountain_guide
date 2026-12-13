@@ -136,9 +136,14 @@ class DisciplineCrudController extends AbstractCrudController
             ->linkToUrl(fn (Discipline $discipline) => $this->generateUrl('discipline', ['slug' => $discipline->getSlug('fr'), 'id' => $discipline->getId()]))
             ->setHtmlAttributes(['target' => '_blank']);
 
+        // après création : page Modifier, où se trouve « Voir sur le site » (prévisualisation avant publication)
+        $saveAndContinue = fn (Action $action) => $action->setLabel('Créer et continuer')->setIcon('fa fa-pencil-alt');
+
         return $actions
             ->add(Crud::PAGE_INDEX, $view)
             ->add(Crud::PAGE_EDIT, $view)
+            ->add(Crud::PAGE_NEW, Action::SAVE_AND_CONTINUE)
+            ->update(Crud::PAGE_NEW, Action::SAVE_AND_CONTINUE, $saveAndContinue)
             ->add(Crud::PAGE_INDEX, Action::DETAIL)
             // ...
             ->update(Crud::PAGE_INDEX, Action::NEW, function (Action $action) {

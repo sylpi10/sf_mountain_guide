@@ -65,9 +65,14 @@ class OutingCrudController extends AbstractCrudController
             ]))
             ->setHtmlAttributes(['target' => '_blank']);
 
+        // après création : page Modifier, où se trouve « Voir sur le site » (prévisualisation avant publication)
+        $saveAndContinue = fn (Action $action) => $action->setLabel('Créer et continuer')->setIcon('fa fa-pencil-alt');
+
         return $actions
             ->add(Crud::PAGE_INDEX, $view)
-            ->add(Crud::PAGE_EDIT, $view);
+            ->add(Crud::PAGE_EDIT, $view)
+            ->add(Crud::PAGE_NEW, Action::SAVE_AND_CONTINUE)
+            ->update(Crud::PAGE_NEW, Action::SAVE_AND_CONTINUE, $saveAndContinue);
     }
 
     public function configureFields(string $pageName): iterable
@@ -98,7 +103,7 @@ class OutingCrudController extends AbstractCrudController
                 ->onlyOnForms(),
             TextareaField::new('teaserEn', 'Accroche (EN)')->setNumOfRows(3)->onlyOnForms(),
             $this->richTextField('content', 'Description détaillée (FR)')
-                ->setHelp('Le déroulé de la sortie, ce qui la rend unique. Bouton « Insérer une image » pour ajouter des photos.')
+                ->setHelp('Obligatoire. Le déroulé de la sortie, ce qui la rend unique. Bouton « Insérer une image » pour ajouter des photos.')
                 ->onlyOnForms(),
             $this->richTextField('contentEn', 'Description détaillée (EN)')->onlyOnForms(),
 
