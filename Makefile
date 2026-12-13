@@ -27,7 +27,6 @@ RSYNC_EXCLUDES = \
 	--exclude '/public/assets/' \
 	--exclude '/public/css/style.css.map' \
 	--exclude '/public/css/admin-editor.css.map' \
-	--exclude '/.env' \
 	--exclude '/.env.local' \
 	--exclude '/.env.local.php' \
 	--exclude '/.env.*.local' \
@@ -72,6 +71,9 @@ check-deploy:
 	@test -n "$(SERVER_HOST)" -a -n "$(SERVER_USER)" -a -n "$(SERVER_PATH)" || \
 		(echo "❌ .env.deploy manquant ou incomplet (SERVER_USER, SERVER_HOST, SERVER_PATH)" && exit 1)
 	@git diff --quiet HEAD || echo "⚠️  Modifications non commitées : elles partent aussi en prod"
+	@# le .env commité (sans secrets) est envoyé : les vraies valeurs doivent déjà être sur le serveur
+	@$(SSH) $(REMOTE) "test -f $(SERVER_PATH)/.env.local -o -f $(SERVER_PATH)/.env.local.php" 2>/dev/null || \
+		(echo "❌ Ni .env.local ni .env.local.php sur le serveur : y déplacer d'abord les secrets de prod (voir README)" && exit 1)
 	@$(SSH) $(REMOTE) true 2>/dev/null || (echo "❌ Connexion SSH impossible à $(SERVER_HOST). Chez o2switch : cPanel > Autorisation SSH, ajoute ton IP actuelle ($$(curl -s --max-time 5 https://api.ipify.org))" && exit 1)
 
 # CSS compilé + éditeur CKEditor 5 copié dans public/vendor (postinstall de npm)
