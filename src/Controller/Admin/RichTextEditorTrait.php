@@ -22,7 +22,8 @@ trait RichTextEditorTrait
             ->addJsFile('js/admin-editor.js');
     }
 
-    private function richTextField(string $property, string $label): TextareaField
+    // $required : repère « obligatoire » sur le libellé (le NotBlank de l'entité fait la vraie vérification)
+    private function richTextField(string $property, string $label, bool $required = false): TextareaField
     {
         return TextareaField::new($property, $label)
             ->hideOnIndex()
@@ -31,6 +32,7 @@ trait RichTextEditorTrait
             ->setRequired(false)
             ->setFormTypeOptions([
                 'empty_data' => '',
+                'label_attr' => $required ? ['class' => 'required'] : [],
                 'attr' => [
                     'class' => 'js-rich-editor',
                     'data-upload-url' => $this->generateUrl('admin_editor_upload'),

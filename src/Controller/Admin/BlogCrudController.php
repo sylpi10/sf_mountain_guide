@@ -34,7 +34,7 @@ class BlogCrudController extends AbstractCrudController
         return [
             TextField::new('title', 'Titre'),
             TextField::new('englishTitle', 'Titre anglais'),
-            $this->richTextField('content', 'Mon texte'),
+            $this->richTextField('content', 'Mon texte', required: true),
             $this->richTextField('englishContent', 'Mon texte en anglais'),
             TextField::new('location', 'Lieu'),
             AssociationField::new('category', 'Catégorie')

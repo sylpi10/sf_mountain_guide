@@ -105,7 +105,7 @@ class OutingCrudController extends AbstractCrudController
                 ->setHelp('1 ou 2 phrases, texte simple : affichée sur la carte, en haut de la fiche et dans Google.')
                 ->onlyOnForms(),
             TextareaField::new('teaserEn', 'Accroche (EN)')->setNumOfRows(3)->onlyOnForms(),
-            $this->richTextField('content', 'Description détaillée (FR)')
+            $this->richTextField('content', 'Description détaillée (FR)', required: true)
                 ->setHelp('Obligatoire. Le déroulé de la sortie, ce qui la rend unique. Bouton « Insérer une image » pour ajouter des photos.')
                 ->onlyOnForms(),
             $this->richTextField('contentEn', 'Description détaillée (EN)')->onlyOnForms(),
