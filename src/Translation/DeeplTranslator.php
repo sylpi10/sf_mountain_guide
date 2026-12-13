@@ -2,6 +2,7 @@
 
 namespace App\Translation;
 
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -17,6 +18,7 @@ final class DeeplTranslator implements MachineTranslator
 
     public function __construct(
         private HttpClientInterface $httpClient,
+        private LoggerInterface $logger,
         #[Autowire(env: 'DEEPL_API_KEY')] private string $apiKey,
         // glossaire montagne (ski de rando → ski touring…), créé une fois via l'API DeepL ; vide = aucun
         #[Autowire(env: 'DEEPL_GLOSSARY_ID')] private string $glossaryId,
@@ -66,14 +68,19 @@ final class DeeplTranslator implements MachineTranslator
             $response = $this->httpClient->request('POST', $this->endpoint(), [
                 'headers' => ['Authorization' => 'DeepL-Auth-Key '.$this->apiKey],
                 'json' => $body,
-                'timeout' => 30,
+                // serveur injoignable ou lent : on abandonne avant que le bouton de l'admin ne reste figé
+                'timeout' => 10,
+                'max_duration' => 25,
             ]);
             $status = $response->getStatusCode();
             if (200 !== $status) {
+                $this->logger->error('DeepL : réponse HTTP {status}', ['status' => $status, 'body' => mb_substr($response->getContent(false), 0, 500)]);
                 throw new TranslationFailed(self::errorMessage($status));
             }
             $data = $response->toArray();
-        } catch (ExceptionInterface) {
+        } catch (ExceptionInterface $e) {
+            // détail technique (DNS, connexion refusée, délai dépassé…) dans var/log/prod.log
+            $this->logger->error('DeepL injoignable : {message}', ['message' => $e->getMessage(), 'endpoint' => $this->endpoint()]);
             throw new TranslationFailed('Service de traduction injoignable, réessayez plus tard.');
         }
 
@@ -97,8 +104,12 @@ final class DeeplTranslator implements MachineTranslator
 
     private function endpoint(): string
     {
-        return str_ends_with($this->apiKey, ':fx')
-            ? 'https://api-free.deepl.com/v2/translate'
-            : 'https://api.deepl.com/v2/translate';
+        return self::baseUrl($this->apiKey).'/v2/translate';
+    }
+
+    // clé gratuite (« :fx ») → api-free.deepl.com, clé payante → api.deepl.com
+    public static function baseUrl(string $apiKey): string
+    {
+        return str_ends_with($apiKey, ':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
     }
 }

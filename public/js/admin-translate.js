@@ -55,6 +55,8 @@ document.addEventListener('click', async (event) => {
     try {
         const response = await fetch(button.href, {
             method: 'POST',
+            // le serveur abandonne DeepL au bout de 25 s : au-delà, on n'attend plus
+            signal: AbortSignal.timeout(40000),
             headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': button.dataset.translateToken },
             body: JSON.stringify({ fields }),
         });
@@ -77,7 +79,9 @@ document.addEventListener('click', async (event) => {
             ? `${count} champ(s) anglais rempli(s), surlignés en jaune. Relisez-les puis enregistrez la fiche.`
             : 'Aucun champ n\'a été traduit.');
     } catch (error) {
-        alert(error.message);
+        alert(error.name === 'TimeoutError'
+            ? 'Le service de traduction ne répond pas. Réessayez plus tard.'
+            : error.message);
     } finally {
         button.classList.remove('disabled');
         if (label) {

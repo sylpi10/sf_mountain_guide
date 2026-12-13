@@ -1,0 +1,24 @@
+# Glossaire montagne DeepL : « terme français<TAB>terme anglais », une entrée par ligne.
+# DeepL ne gère pas les pluriels côté français : mettre singulier ET pluriel (sortie / sorties).
+# Après modification : php bin/console app:deepl:glossary --replace, puis mettre le nouvel id dans DEEPL_GLOSSARY_ID.
+
+sortie	outing
+sorties	outings
+ski de randonnée	ski touring
+ski de rando	ski touring
+ski hors-piste	off-piste skiing
+hors-piste	off-piste
+cascade de glace	ice climbing
+alpinisme	mountaineering
+escalade	rock climbing
+guide de haute montagne	mountain guide
+refuge	mountain hut
+dénivelé	elevation gain
+DVA	avalanche transceiver
+pelle	shovel
+sonde	probe
+peaux de phoque	climbing skins
+couteaux	ski crampons
+piolet	ice axe
+baudrier	harness
+Directicimes	Directicimes
