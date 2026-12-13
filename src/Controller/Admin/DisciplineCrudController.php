@@ -24,6 +24,8 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class DisciplineCrudController extends AbstractCrudController
 {
+    use AutoTranslateTrait;
+
     // private $adminUrlGenerator;
 
     // public function __construct(EntityManagerInterface $entityManager, CrudUrlGenerator $crudUrlGenerator, AdminUrlGenerator $adminUrlGenerator)
@@ -139,7 +141,7 @@ class DisciplineCrudController extends AbstractCrudController
         // après création : page Modifier, où se trouve « Voir sur le site » (prévisualisation avant publication)
         $saveAndContinue = fn (Action $action) => $action->setLabel('Créer et continuer')->setIcon('fa fa-pencil-alt');
 
-        return $actions
+        return $this->addTranslateAction($actions, 'discipline')
             ->add(Crud::PAGE_INDEX, $view)
             ->add(Crud::PAGE_EDIT, $view)
             ->add(Crud::PAGE_NEW, Action::SAVE_AND_CONTINUE)

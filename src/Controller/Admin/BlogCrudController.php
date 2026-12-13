@@ -17,6 +17,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class BlogCrudController extends AbstractCrudController
 {
+    use AutoTranslateTrait;
     use RichTextEditorTrait;
 
     public function __construct(private CsrfTokenManagerInterface $csrfTokenManager)
@@ -72,7 +73,7 @@ class BlogCrudController extends AbstractCrudController
 
     public function configureActions(Actions $actions): Actions
     {
-        return $actions
+        return $this->addTranslateAction($actions, 'blog')
 
             ->add(Crud::PAGE_INDEX, Action::DETAIL)
             // ...

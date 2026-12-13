@@ -14,6 +14,10 @@ parameters:
   env(MAILER_FROM): contact@directicimes.com
   # sujet ntfy.sh qui reçoit une alerte si un mail (contact, newsletter) ne part pas (vide = pas d'alerte)
   env(NTFY_TOPIC): ""
+  # traduction automatique des fiches dans l'admin (bouton « Traduire en anglais ») : vide = bouton inactif
+  env(DEEPL_API_KEY): ""
+  env(DEEPL_GLOSSARY_ID): ""
+  env(DEEPL_TARGET_LANG): EN-GB
 services:
   # default configuration for services in *this* file
   _defaults:

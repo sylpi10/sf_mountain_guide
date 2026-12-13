@@ -1,0 +1,33 @@
+/* Bouton « Traduire en anglais » (js/admin-translate.js) */
+.translate-filled {
+    background-color: #fff8d6 !important;
+    box-shadow: 0 0 0 2px #f5c518;
+}
+.translate-filled .ck-editor__editable {
+    background-color: #fff8d6;
+}
+.translate-note {
+    margin-top: 4px;
+    font-size: 0.85em;
+}
+.translate-note--warning {
+    color: #b45309;
+}
+.translate-note--info {
+    color: #2563eb;
+}
+.translate-dialog {
+    max-width: 480px;
+    border: none;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.translate-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+.translate-dialog__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

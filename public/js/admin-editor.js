@@ -62,6 +62,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 uploadUrl: textarea.dataset.uploadUrl,
                 headers: { 'X-CSRF-Token': textarea.dataset.uploadToken },
             },
+        }).then((editor) => {
+            // instance accessible depuis le textarea (bouton « Traduire en anglais », admin-translate.js)
+            textarea.ckeditor = editor;
         }).catch((error) => console.error(error));
     });
 });

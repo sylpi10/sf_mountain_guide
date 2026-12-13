@@ -37,10 +37,13 @@ class DashboardController extends AbstractDashboardController
         return Dashboard::new()->setTitle('Yoann Admin Space');
     }
 
-    // formulaire refusé : affiche l'erreur à l'écran (sinon elle peut rester hors de vue)
+    // bouton « Traduire en anglais » des fiches (AutoTranslateTrait) et affichage des erreurs de formulaire
     public function configureAssets(): Assets
     {
-        return parent::configureAssets()->addJsFile('js/admin-form-errors.js');
+        return parent::configureAssets()
+            ->addCssFile('css/admin-translate.css')
+            ->addJsFile('js/admin-translate.js')
+            ->addJsFile('js/admin-form-errors.js');
     }
 
     public function configureMenuItems(): iterable
