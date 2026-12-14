@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\AreaPage;
 use App\Entity\Blog;
 use App\Entity\Discipline;
+use App\Entity\Faq;
 use App\Entity\LegalPage;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -33,6 +34,10 @@ class SitemapController extends AbstractController
         // add statics urls
         foreach (['home', 'activities', 'about', 'pricing', 'blog'] as $route) {
             $this->addLocalized($urls, $route);
+        }
+        // page FAQ seulement si elle a du contenu (pas de page vide dans le sitemap)
+        if ($this->managerRegistry->getRepository(Faq::class)->hasPublished()) {
+            $this->addLocalized($urls, 'faq');
         }
         foreach (
             $this->managerRegistry->getRepository(LegalPage::class)->findBy(['isPublished' => true]) as $legalPage

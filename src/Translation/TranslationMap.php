@@ -4,6 +4,7 @@ namespace App\Translation;
 
 use App\Entity\Blog;
 use App\Entity\Discipline;
+use App\Entity\Faq;
 use App\Entity\Outing;
 
 /**
@@ -61,6 +62,13 @@ final class TranslationMap
                     'content' => new TranslatableField('englishContent', html: true),
                     'seoTitle' => new TranslatableField('seoTitleEn', maxLength: 70),
                     'metaDescription' => new TranslatableField('metaDescriptionEn', maxLength: 255),
+                ],
+            ],
+            'faq' => [
+                'class' => Faq::class,
+                'fields' => [
+                    'question' => new TranslatableField('questionEn', maxLength: 255),
+                    'answer' => new TranslatableField('answerEn', html: true),
                 ],
             ],
         ];

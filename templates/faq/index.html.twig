@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{% trans %}FAQ mountain guide in Briançon: booking, level, equipment{% endtrans %} - Directicimes
+{% endblock %}
+{% block description %}
+	{% trans %}Frequently asked questions about outings with a mountain guide in Briançon: booking, required level, equipment, weather, cancellation and prices.{% endtrans %}
+{% endblock %}
+{% block head_extra %}
+	{# données structurées FAQPage : questions et réponses publiées, dans la langue de la page #}
+	{% if sections %}
+		{% set locale = app.request.locale %}
+		{% set questions = [] %}
+		{% for section in sections %}
+			{% for faq in section.faqs %}
+				{% set questions = questions|merge([{
+					'@type': 'Question',
+					'name': faq.questionFor(locale),
+					'acceptedAnswer': {'@type': 'Answer', 'text': faq.answerFor(locale)|plain_text(5000)},
+				}]) %}
+			{% endfor %}
+		{% endfor %}
+		<script type="application/ld+json">
+		{{ {
+			'@context': 'https://schema.org',
+			'@type': 'FAQPage',
+			'inLanguage': locale,
+			'url': site_url ~ app.request.pathInfo,
+			'mainEntity': questions,
+		}|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}
+		</script>
+	{% endif %}
+{% endblock %}
+{% block body_class %}base-page
+{% endblock %}
+{% block body %}
+	{% set locale = app.request.locale %}
+
+	<main class="faq-page">
+		<div class="container faq-container">
+			<h1>{% trans %}Frequently asked questions{% endtrans %}</h1>
+
+			{% if sections|length > 1 %}
+				<nav class="faq-nav" aria-label="{% trans %}FAQ topics{% endtrans %}">
+					{% for section in sections %}
+						<a href="#faq-{{ section.category.id }}">{{ section.category.name(locale) }}</a>
+					{% endfor %}
+				</nav>
+			{% endif %}
+
+			{% for section in sections %}
+				<section class="faq-section" id="faq-{{ section.category.id }}">
+					<h2>{{ section.category.name(locale) }}</h2>
+					{% for faq in section.faqs %}
+						{# <details> : ouvert/fermé sans JS, réponse présente dans le HTML (lue par Google) #}
+						<details class="faq-item" id="question-{{ faq.id }}">
+							<summary>{{ faq.questionFor(locale) }}</summary>
+							<div class="faq-answer legal-content">
+								{{ faq.answerFor(locale)|img_alt|raw }}
+							</div>
+						</details>
+					{% endfor %}
+				</section>
+			{% else %}
+				<p class="faq-empty">{% trans %}No questions yet.{% endtrans %}</p>
+			{% endfor %}
+
+			<p class="faq-contact">
+				{% trans %}Didn't find your answer?{% endtrans %}
+				<a href="{{ path('home', {'_fragment': 'contact-form'}) }}">{% trans %}Contact me{% endtrans %}</a>
+			</p>
+		</div>
+	</main>
+
+	<div>
+		{% include "footer.html.twig" %}
+	</div>
+{% endblock %}

@@ -61,6 +61,10 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkTo(PricingSectionCrudController::class, 'Sections'),
             MenuItem::linkTo(PricingPageCrudController::class, 'Saison et introduction'),
         ]);
+        yield MenuItem::subMenu('FAQ', 'fas fa-question-circle')->setSubItems([
+            MenuItem::linkTo(FaqCrudController::class, 'Questions'),
+            MenuItem::linkTo(FaqCategoryCrudController::class, 'Rubriques'),
+        ]);
         yield MenuItem::linkTo(ReviewCrudController::class, 'Avis clients', 'fas fa-star');
         yield MenuItem::linkTo(LegalPageCrudController::class, 'CGV / pages légales', 'fas fa-file-contract');
         yield MenuItem::linkTo(AreaPageCrudController::class, 'Pages secteurs (SEO)', 'fas fa-map-marked-alt');

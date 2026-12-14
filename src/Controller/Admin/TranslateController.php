@@ -24,7 +24,7 @@ class TranslateController extends AbstractController
     #[Route(
         path: '/admin/translate/{entity}/{id}',
         name: 'admin_translate',
-        requirements: ['entity' => 'outing|discipline|blog', 'id' => '\d+'],
+        requirements: ['entity' => 'outing|discipline|blog|faq', 'id' => '\d+'],
         defaults: ['id' => null],
         methods: ['POST'],
     )]

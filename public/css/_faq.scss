@@ -1,0 +1,88 @@
+@use "variables" as *;
+
+// page FAQ (mêmes bases que les pages légales)
+.faq-page {
+    padding: 180px 0 80px;
+    color: $text-color;
+    h1 {
+        text-transform: uppercase;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+}
+.faq-container {
+    max-width: calc(#{$reading-width} + 30px); // + padding du .container
+}
+.faq-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.5rem;
+    a {
+        color: $base-color;
+        text-decoration: underline;
+    }
+}
+.faq-section {
+    margin-top: 2.5rem;
+    scroll-margin-top: 120px; // sous le menu fixe
+    h2 {
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+}
+.faq-item {
+    border-bottom: 1px solid $border-soft;
+    summary {
+        position: relative;
+        padding: 1rem 2rem 1rem 0;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        &::-webkit-details-marker {
+            display: none;
+        }
+        // « + » qui devient « − » à l'ouverture
+        &::after {
+            content: "+";
+            position: absolute;
+            right: 0.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            color: $base-color;
+            transition: transform $transition-fast;
+        }
+        &:hover {
+            color: $base-color;
+        }
+        &:focus-visible {
+            outline: 2px solid $base-color;
+            outline-offset: 2px;
+        }
+    }
+    &[open] summary::after {
+        content: "−";
+    }
+}
+.faq-answer.legal-content {
+    margin: 0;
+    padding-bottom: 1rem;
+    @include ck-images;
+}
+.faq-empty,
+.faq-contact {
+    margin-top: 2.5rem;
+    text-align: center;
+    a {
+        color: $base-color;
+        text-decoration: underline;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .faq-page {
+        padding-top: 120px;
+    }
+}

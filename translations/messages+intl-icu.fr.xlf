@@ -935,6 +935,30 @@
         <source>This confirmation link is invalid or has expired. You can subscribe again from the newsletter page.</source>
         <target>Ce lien de confirmation est invalide ou a expiré. Vous pouvez vous réinscrire depuis la page newsletter.</target>
       </trans-unit>
+      <trans-unit id="faq_1" resname="FAQ mountain guide in Briançon: booking, level, equipment">
+        <source>FAQ mountain guide in Briançon: booking, level, equipment</source>
+        <target>FAQ guide de haute montagne à Briançon : réservation, niveau, matériel</target>
+      </trans-unit>
+      <trans-unit id="faq_2" resname="Frequently asked questions about outings with a mountain guide in Briançon: booking, required level, equipment, weather, cancellation and prices.">
+        <source>Frequently asked questions about outings with a mountain guide in Briançon: booking, required level, equipment, weather, cancellation and prices.</source>
+        <target>Questions fréquentes sur les sorties avec un guide de haute montagne à Briançon : réservation, niveau requis, matériel, météo, annulation et tarifs.</target>
+      </trans-unit>
+      <trans-unit id="faq_3" resname="Frequently asked questions">
+        <source>Frequently asked questions</source>
+        <target>Questions fréquentes</target>
+      </trans-unit>
+      <trans-unit id="faq_4" resname="FAQ topics">
+        <source>FAQ topics</source>
+        <target>Rubriques de la FAQ</target>
+      </trans-unit>
+      <trans-unit id="faq_5" resname="No questions yet.">
+        <source>No questions yet.</source>
+        <target>Aucune question pour le moment.</target>
+      </trans-unit>
+      <trans-unit id="faq_6" resname="Didn't find your answer?">
+        <source>Didn't find your answer?</source>
+        <target>Vous n'avez pas trouvé votre réponse ?</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

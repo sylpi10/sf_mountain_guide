@@ -49,13 +49,12 @@
 					</li>
 				</ul>
 
-				{% if legal_pages() %}
-					<span class="footer-legal">
-						{% for legal in legal_pages() %}
-							<a href="{{ path('legal_page', {slug: legal.slug(app.request.locale)}) }}">{{ (app.request.locale == 'en' ? legal.titleEn : null) ?: legal.title }}</a>
-						{% endfor %}
-					</span>
-				{% endif %}
+				<span class="footer-legal">
+					<a href="{{ path('faq') }}" title="{% trans %}Frequently asked questions{% endtrans %}">FAQ</a>
+					{% for legal in legal_pages() %}
+						<a href="{{ path('legal_page', {slug: legal.slug(app.request.locale)}) }}">{{ (app.request.locale == 'en' ? legal.titleEn : null) ?: legal.title }}</a>
+					{% endfor %}
+				</span>
 			</div>
 		</div>
 		<div class="footer-copyright">
