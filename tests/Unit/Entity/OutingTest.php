@@ -6,9 +6,33 @@ use App\Entity\Discipline;
 use App\Entity\Outing;
 use App\Enum\OutingLevel;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Validator\Validation;
 
 class OutingTest extends TestCase
 {
+    public function testElevationIsShownAsSingleValueOrRange(): void
+    {
+        $outing = new Outing();
+        self::assertNull($outing->getElevationRange());
+
+        $outing->setElevation(800);
+        self::assertSame('800', $outing->getElevationRange());
+
+        $outing->setElevation(400)->setElevationMax(800);
+        self::assertSame('400–800', $outing->getElevationRange());
+    }
+
+    public function testElevationMaxMustBeAboveMin(): void
+    {
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+        $errors = fn (Outing $o) => \count($validator->validateProperty($o, 'elevationMax'));
+
+        self::assertSame(0, $errors(new Outing()->setElevation(400)->setElevationMax(800)));
+        self::assertSame(0, $errors(new Outing()->setElevation(400)));
+        self::assertSame(1, $errors(new Outing()->setElevation(800)->setElevationMax(400)));
+        self::assertSame(1, $errors(new Outing()->setElevationMax(800)));
+    }
+
     public function testSlugFallsBackToFrenchTitle(): void
     {
         $outing = new Outing()->setTitle('Découverte du ski de rando')->setTitleEn('Ski touring discovery');

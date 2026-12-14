@@ -26,7 +26,7 @@
 			{% set duration = outing.durationFor(locale) %}
 			{% if duration %}<li>{{ icon('clock') }} {{ duration }}</li>{% endif %}
 			{% if outing.maxPeople %}<li>{{ icon('users') }} {{ 'Up to {max} people'|trans({'{max}': outing.maxPeople}) }}</li>{% endif %}
-			{% if outing.elevation %}<li>{{ icon('mountain') }} {{ outing.elevation }} m D+</li>{% endif %}
+			{% if outing.elevation %}<li>{{ icon('mountain') }} {{ outing.elevationRange }} m D+</li>{% endif %}
 		</ul>
 		<p class="outing-card-price">
 			{% if outing.price %}

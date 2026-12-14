@@ -84,10 +84,18 @@ class Outing
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $durationEn = null;
 
-    // dénivelé positif en mètres
+    // dénivelé positif en mètres ; avec elevationMax, fourchette (ex. 400 à 800 m)
     #[ORM\Column(nullable: true)]
     #[Assert\PositiveOrZero]
     private ?int $elevation = null;
+
+    #[ORM\Column(nullable: true)]
+    #[Assert\PositiveOrZero]
+    #[Assert\Expression(
+        'value === null or (this.getElevation() !== null and value > this.getElevation())',
+        message: 'Le dénivelé max doit être supérieur au dénivelé min, qui doit être renseigné.',
+    )]
+    private ?int $elevationMax = null;
 
     #[ORM\Column(nullable: true)]
     #[Assert\Positive]
@@ -481,6 +489,32 @@ class Outing
         $this->elevation = $elevation;
 
         return $this;
+    }
+
+    public function getElevationMax(): ?int
+    {
+        return $this->elevationMax;
+    }
+
+    public function setElevationMax(?int $elevationMax): self
+    {
+        $this->elevationMax = $elevationMax;
+
+        return $this;
+    }
+
+    /**
+     * Dénivelé à afficher, sans unité : « 800 » ou « 400–800 » (fourchette).
+     */
+    public function getElevationRange(): ?string
+    {
+        if (null === $this->elevation) {
+            return null;
+        }
+
+        return null !== $this->elevationMax && $this->elevationMax > $this->elevation
+            ? $this->elevation.'–'.$this->elevationMax
+            : (string) $this->elevation;
     }
 
     public function getMaxPeople(): ?int

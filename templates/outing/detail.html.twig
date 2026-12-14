@@ -60,7 +60,7 @@
 				<li>{{ icon('users') }}<span><small>{% trans %}Group{% endtrans %}</small>{{ 'Up to {max} people'|trans({'{max}': outing.maxPeople}) }}</span></li>
 			{% endif %}
 			{% if outing.elevation %}
-				<li>{{ icon('mountain') }}<span><small>{% trans %}Elevation gain{% endtrans %}</small>{{ outing.elevation }} m</span></li>
+				<li>{{ icon('mountain') }}<span><small>{% trans %}Elevation gain{% endtrans %}</small>{{ outing.elevationRange }} m</span></li>
 			{% endif %}
 			<li>{{ icon('tag') }}<span><small>{% trans %}Price{% endtrans %}</small>{{ outing.price ? 'From {price} €'|trans({'{price}': outing.price}) : 'On quotation'|trans }}</span></li>
 		</ul>
