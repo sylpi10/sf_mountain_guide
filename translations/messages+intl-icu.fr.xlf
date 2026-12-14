@@ -959,6 +959,14 @@
         <source>Didn't find your answer?</source>
         <target>Vous n'avez pas trouvé votre réponse ?</target>
       </trans-unit>
+      <trans-unit id="outings_45" resname="Description">
+        <source>Description</source>
+        <target>Description</target>
+      </trans-unit>
+      <trans-unit id="outings_46" resname="On this page">
+        <source>On this page</source>
+        <target>Sur cette page</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

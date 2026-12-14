@@ -67,10 +67,6 @@
 
 		<div class="outing-layout container">
 			<div class="outing-main">
-				<div class="outing-content legal-content">
-					{{ outing.contentFor(locale)|replace({'<h1>': '<h2>', '</h1>': '</h2>'})|img_alt|raw }}
-				</div>
-
 				{# infos pratiques #}
 				{% set practical = [
 					{label: 'Required level'|trans, value: outing.prerequisitesFor(locale)},
@@ -79,8 +75,29 @@
 					{label: 'Area'|trans, value: outing.locationFor(locale)},
 					{label: 'Meeting point'|trans, value: outing.meetingPointFor(locale)},
 				]|filter(row => row.value) %}
+				{% set included = outing.listFor('included', locale) %}
+				{% set not_included = outing.listFor('notIncluded', locale) %}
+				{% set to_bring = outing.listFor('equipmentToBring', locale) %}
+				{% set provided = outing.listFor('equipmentProvided', locale) %}
+
+				{# pills : raccourcis vers chaque bloc présent, collées sous le menu au défilement #}
+				{% set pills = [
+					{id: 'infos-pratiques', label: 'Practical information'|trans, show: practical},
+					{id: 'prix-comprend', label: 'What the price includes'|trans, show: included or not_included},
+					{id: 'materiel', label: 'Equipment'|trans, show: to_bring or provided},
+					{id: 'description', label: 'Description'|trans, show: true},
+				]|filter(pill => pill.show) %}
+				{% if pills|length > 1 %}
+					<nav class="outing-pills" aria-label="{% trans %}On this page{% endtrans %}" data-controller="scrollspy">
+						<ul>
+							{% for pill in pills %}
+								<li><a href="#{{ pill.id }}" data-scrollspy-target="link" data-turbo="false">{{ pill.label }}</a></li>
+							{% endfor %}
+						</ul>
+					</nav>
+				{% endif %}
 				{% if practical %}
-					<section class="outing-block" aria-labelledby="practical-title">
+					<section class="outing-block" id="infos-pratiques" aria-labelledby="practical-title">
 						<h2 id="practical-title">{% trans %}Practical information{% endtrans %}</h2>
 						<dl class="outing-practical">
 							{% for row in practical %}
@@ -93,10 +110,8 @@
 					</section>
 				{% endif %}
 
-				{% set included = outing.listFor('included', locale) %}
-				{% set not_included = outing.listFor('notIncluded', locale) %}
 				{% if included or not_included %}
-					<section class="outing-block" aria-labelledby="included-title">
+					<section class="outing-block" id="prix-comprend" aria-labelledby="included-title">
 						<h2 id="included-title">{% trans %}What the price includes{% endtrans %}</h2>
 						<div class="outing-columns">
 							{% if included %}
@@ -119,10 +134,8 @@
 					</section>
 				{% endif %}
 
-				{% set to_bring = outing.listFor('equipmentToBring', locale) %}
-				{% set provided = outing.listFor('equipmentProvided', locale) %}
 				{% if to_bring or provided %}
-					<section class="outing-block" aria-labelledby="equipment-title">
+					<section class="outing-block" id="materiel" aria-labelledby="equipment-title">
 						<h2 id="equipment-title">{% trans %}Equipment{% endtrans %}</h2>
 						<div class="outing-columns">
 							{% if to_bring %}
@@ -144,6 +157,14 @@
 						</div>
 					</section>
 				{% endif %}
+
+				{# titre masqué : la description commence par ses propres intertitres #}
+				<section class="outing-block outing-description" id="description" aria-labelledby="description-title">
+					<h2 id="description-title" class="sr-only">{% trans %}Description{% endtrans %}</h2>
+					<div class="outing-content legal-content">
+						{{ outing.contentFor(locale)|replace({'<h1>': '<h2>', '</h1>': '</h2>'})|img_alt|raw }}
+					</div>
+				</section>
 			</div>
 
 			{# encart de réservation, collant sur grand écran #}

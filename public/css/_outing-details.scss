@@ -110,13 +110,82 @@
     padding-top: 50px;
     padding-bottom: 30px;
 }
+// grand écran : le contenu garde le bord gauche du bandeau des chiffres clés (1124px centrés)
+// et l'encart de réservation sort de ce cadre, dans la marge de droite ; le contenu s'élargit d'autant
+@media screen and (min-width: 1200px) {
+    .outing-layout {
+        max-width: none;
+        // % du padding = largeur de la page : même bord gauche que le bandeau centré
+        padding-left: calc((100% - 1124px) / 2 + 15px);
+        padding-right: 32px;
+        grid-template-columns: minmax(0, 960px) 320px; // au-delà de 960px, l'encart s'éloignerait trop du texte
+        justify-content: start;
+    }
+}
 .outing-content {
     margin-top: 0;
+    // max-width: $reading-width; // lignes de texte lisibles même quand la colonne s'élargit
     font-size: 1.08rem;
     @include ck-images;
 }
+// raccourcis vers les blocs, collés sous le menu fixe au défilement (78px de haut, 56px sur mobile)
+$pills-top: 78px;
+$pills-top-mobile: 56px;
+.outing-pills {
+    position: sticky;
+    top: $pills-top;
+    z-index: 5;
+    margin: 0 -8px;
+    padding: 10px 8px;
+    background-color: #fff;
+    box-shadow: 0 10px 12px -12px rgba($second-color, 0.25);
+    ul {
+        position: relative; // repère de position des liens (défilement horizontal du JS)
+        display: flex;
+        gap: 10px;
+        margin: 0;
+        padding: 2px;
+        list-style: none;
+        overflow-x: auto;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+    li {
+        flex-shrink: 0;
+    }
+    a {
+        display: block;
+        width: auto; // annule « nav ul li a { width: 200px } » des disciplines sur mobile
+        text-align: center;
+        padding: 8px 18px;
+        border: 1px solid $border-soft;
+        border-radius: 999px;
+        background-color: $bg-soft;
+        color: $text-color;
+        font-weight: 600;
+        white-space: nowrap;
+        transition:
+            background-color $transition-fast,
+            color $transition-fast,
+            border-color $transition-fast;
+        &:hover {
+            border-color: $base-color;
+            color: $base-color;
+            text-decoration: none;
+        }
+        &[aria-current] {
+            border-color: $base-color;
+            background-color: $base-color;
+            color: #fff;
+        }
+    }
+}
 .outing-block {
     margin-top: 2.8rem;
+    // ancre : le titre du bloc s'arrête sous le menu fixe et les pills
+    scroll-margin-top: calc(#{$pills-top} + 95px);
     h2 {
         margin-bottom: 1.2rem;
         padding-bottom: 0.5rem;
@@ -199,9 +268,11 @@
     // background-color: $second-color;
     background-image: linear-gradient(
         rgba(11, 11, 37, 1),
-        rgba(11, 11, 37, 0.94),
-        rgba(11, 11, 37, 0.75),
-        rgba(11, 11, 37, 0.94),
+        rgba(11, 11, 37, 1),
+        rgba(11, 11, 37, 0.9),
+        // rgba(11, 11, 37, 0.75),
+        rgba(11, 11, 37, 0.9),
+        rgba(11, 11, 37, 1),
         rgba(11, 11, 37, 1)
     );
     color: #fff;
@@ -256,8 +327,14 @@
 
 @media screen and (max-width: 991px) {
     .outing-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr); // minmax : la barre de pills défile au lieu d'élargir la page
         gap: 10px;
+    }
+    .outing-pills {
+        top: $pills-top-mobile;
+    }
+    .outing-block {
+        scroll-margin-top: calc(#{$pills-top-mobile} + 95px);
     }
     .outing-booking {
         position: static;
