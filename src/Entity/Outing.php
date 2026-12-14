@@ -188,6 +188,9 @@ class Outing
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $imageAlt = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $imageAltEn = null;
+
     #[ORM\Column(type: 'datetime')]
     private \DateTimeInterface $updatedAt;
 
@@ -843,6 +846,27 @@ class Outing
         $this->imageAlt = $imageAlt;
 
         return $this;
+    }
+
+    public function getImageAltEn(): ?string
+    {
+        return $this->imageAltEn;
+    }
+
+    public function setImageAltEn(?string $imageAltEn): self
+    {
+        $this->imageAltEn = $imageAltEn;
+
+        return $this;
+    }
+
+    /**
+     * Description de la photo dans la langue de la page ; en anglais, pas de repli sur le français :
+     * le template prend alors le titre anglais.
+     */
+    public function getImageAltFor(?string $locale): ?string
+    {
+        return 'en' === $locale ? $this->imageAltEn : $this->imageAlt;
     }
 
     public function getUpdatedAt(): \DateTimeInterface

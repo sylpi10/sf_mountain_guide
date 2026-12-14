@@ -27,7 +27,7 @@
 	<main class="outing">
 		<header class="outing-hero">
 			{% if img %}
-				<img class="outing-hero-img" src="{{ img.src }}" {% if img.srcset %}srcset="{{ img.srcset }}" sizes="100vw"{% endif %} {% if img.width %}width="{{ img.width }}" height="{{ img.height }}"{% endif %} alt="{{ outing.imageAlt ?: title }}" fetchpriority="high" decoding="async">
+				<img class="outing-hero-img" src="{{ img.src }}" {% if img.srcset %}srcset="{{ img.srcset }}" sizes="100vw"{% endif %} {% if img.width %}width="{{ img.width }}" height="{{ img.height }}"{% endif %} alt="{{ outing.imageAltFor(locale) ?: title }}" fetchpriority="high" decoding="async">
 			{% endif %}
 			<div class="outing-hero-content container">
 				<nav class="breadcrumb" aria-label="{% trans %}Breadcrumb{% endtrans %}">

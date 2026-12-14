@@ -23,6 +23,7 @@ final class TranslationMap
                 'fields' => [
                     'title' => new TranslatableField('titleEn', maxLength: 150, slugSource: true),
                     'teaser' => new TranslatableField('teaserEn'),
+                    'imageAlt' => new TranslatableField('imageAltEn', maxLength: 255),
                     'content' => new TranslatableField('contentEn', html: true),
                     'prerequisites' => new TranslatableField('prerequisitesEn'),
                     'duration' => new TranslatableField('durationEn', maxLength: 100),

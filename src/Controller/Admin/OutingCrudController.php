@@ -97,8 +97,11 @@ class OutingCrudController extends AbstractCrudController
                 ->setFormType(VichImageType::class)
                 ->setHelp('Grande photo paysage (1600 px de large ou plus) : convertie et réduite automatiquement.')
                 ->onlyOnForms(),
-            TextField::new('imageAlt', 'Description de la photo')
+            TextField::new('imageAlt', 'Description de la photo (FR)')
                 ->setHelp('Pour Google et les malvoyants : ce que montre la photo (ex. « Montée en ski de rando au col du Galibier »). Si vide : le titre.')
+                ->onlyOnForms(),
+            TextField::new('imageAltEn', 'Description de la photo (EN)')
+                ->setHelp('Si vide : le titre anglais.')
                 ->onlyOnForms(),
             TextareaField::new('teaser', 'Accroche (FR)')
                 ->setNumOfRows(3)

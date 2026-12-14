@@ -33,6 +33,17 @@ class OutingTest extends TestCase
         self::assertSame(1, $errors(new Outing()->setElevationMax(800)));
     }
 
+    public function testEnglishImageAltDoesNotFallBackToFrench(): void
+    {
+        $outing = new Outing()->setImageAlt('Montée au col');
+
+        self::assertSame('Montée au col', $outing->getImageAltFor('fr'));
+        self::assertNull($outing->getImageAltFor('en'));
+
+        $outing->setImageAltEn('Climbing to the pass');
+        self::assertSame('Climbing to the pass', $outing->getImageAltFor('en'));
+    }
+
     public function testSlugFallsBackToFrenchTitle(): void
     {
         $outing = new Outing()->setTitle('Découverte du ski de rando')->setTitleEn('Ski touring discovery');

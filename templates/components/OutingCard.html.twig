@@ -9,7 +9,7 @@
 	<div class="outing-card-image">
 		{% set img = upload_image(outing.image, constant('App\\Entity\\Outing::IMAGE_WIDTHS')['outing_images']) %}
 		{% if img %}
-			<img src="{{ img.src }}" {% if img.srcset %}srcset="{{ img.srcset }}" sizes="(max-width: 640px) 100vw, 360px"{% endif %} {% if img.width %}width="{{ img.width }}" height="{{ img.height }}"{% endif %} alt="{{ outing.imageAlt ?: title }}" loading="{{ eager ? 'eager' : 'lazy' }}" decoding="async">
+			<img src="{{ img.src }}" {% if img.srcset %}srcset="{{ img.srcset }}" sizes="(max-width: 640px) 100vw, 360px"{% endif %} {% if img.width %}width="{{ img.width }}" height="{{ img.height }}"{% endif %} alt="{{ outing.imageAltFor(locale) ?: title }}" loading="{{ eager ? 'eager' : 'lazy' }}" decoding="async">
 		{% endif %}
 		{% if outing.level %}
 			<span class="outing-level level-{{ outing.level.value }}">{{ outing.level.label(locale) }}</span>
