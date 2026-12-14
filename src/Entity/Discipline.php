@@ -143,6 +143,8 @@ class Discipline
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $image;
 
+    // photo brute de l'appareil acceptée : convertie en WebP et réduite juste après l'upload
+    #[Assert\Image(maxSize: '20M', mimeTypes: ['image/jpeg', 'image/png', 'image/webp'], maxSizeMessage: 'Photo trop lourde ({{ size }} {{ suffix }}) : {{ limit }} {{ suffix }} maximum.', mimeTypesMessage: 'Format accepté : JPG, PNG ou WebP.')]
     #[Vich\UploadableField(mapping: 'discipline_images', fileNameProperty: 'image')]
     private $imageFile;
 
@@ -152,6 +154,7 @@ class Discipline
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $imageDetail;
 
+    #[Assert\Image(maxSize: '20M', mimeTypes: ['image/jpeg', 'image/png', 'image/webp'], maxSizeMessage: 'Photo trop lourde ({{ size }} {{ suffix }}) : {{ limit }} {{ suffix }} maximum.', mimeTypesMessage: 'Format accepté : JPG, PNG ou WebP.')]
     #[Vich\UploadableField(mapping: 'discipline_images_detail', fileNameProperty: 'imageDetail')]
     private $imageDetailFile;
 
@@ -183,9 +186,10 @@ class Discipline
         return $this->content;
     }
 
-    public function setContent(string $content): self
+    // facultatif en admin : colonne non nulle, une présentation vide est enregistrée en ''
+    public function setContent(?string $content): self
     {
-        $this->content = $content;
+        $this->content = (string) $content;
 
         return $this;
     }

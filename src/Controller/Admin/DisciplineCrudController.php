@@ -78,6 +78,7 @@ class DisciplineCrudController extends AbstractCrudController
                 ->setMaxLength(255)
                 ->onlyOnForms(),
             TextEditorField::new('content', 'Présentation de l\'activité')
+                ->setRequired(false)
                 ->setHelp('Texte d\'introduction de la page, au-dessus de la liste des sorties.')
                 ->onlyOnForms(),
             TextEditorField::new('englishContent', 'Présentation en anglais')->onlyOnForms(),
@@ -93,15 +94,23 @@ class DisciplineCrudController extends AbstractCrudController
             TextField::new('englishLocation', 'Lieu de l\'activité en anglais')->onlyOnForms(),
             TextField::new('price', 'Prix')->onlyOnForms(),
             TextField::new('englishPrice', 'Prix en anglais')->onlyOnForms(),
-            ImageField::new('image', 'Image pour la liste')
+            // deux photos propres à l'activité : changer l'ordre ou le groupe ne les modifie pas
+            ImageField::new('image', 'Vignette')
                 ->onlyOnIndex()
                 ->setBasePath('/uploads'),
-            TextField::new('imageFile', 'Image pour la liste')
+            ImageField::new('imageDetail', 'Bandeau')
+                ->onlyOnIndex()
+                ->setBasePath('/uploads'),
+            FormField::addFieldset('Photos de l\'activité')
+                ->setHelp('Chaque photo reste attachée à cette activité, quel que soit son ordre d\'affichage. Pour en changer, choisir un nouveau fichier puis enregistrer.'),
+            TextField::new('imageFile', 'Vignette (cartes de l\'accueil et de la page Activités)')
                 ->onlyOnForms()
-                ->setFormType(VichImageType::class),
-            TextField::new('imageDetailFile', 'image de fond de la page de détails')
+                ->setFormType(VichImageType::class)
+                ->setHelp('JPG, PNG ou WebP, 20 Mo max, de préférence 960 px de large ou plus : convertie et réduite automatiquement.'),
+            TextField::new('imageDetailFile', 'Bandeau (grande photo en haut de la page de l\'activité)')
                 ->onlyOnForms()
-                ->setFormType(VichImageType::class),
+                ->setFormType(VichImageType::class)
+                ->setHelp('Photo paysage JPG, PNG ou WebP, 20 Mo max, de préférence 1920 px de large ou plus : convertie et réduite automatiquement. Peut être différente de la vignette.'),
 
             FormField::addFieldset('Carte (accueil, page Activités)')
                 ->setHelp('Chiffres seuls, le texte et la traduction anglaise sont ajoutés automatiquement. Laisser vide pour ne pas afficher la ligne.'),

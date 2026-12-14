@@ -37,7 +37,8 @@ RSYNC_EXCLUDES = \
 	--exclude '/Makefile' \
 	--exclude '/Dockerfile' \
 	--exclude '/compose.yaml' \
-	--exclude '/Procfile'
+	--exclude '/Procfile' \
+	--exclude '/php.ini'
 
 # Dossiers de code envoyés en miroir exact : un fichier supprimé en local (ex. config d'un
 # bundle retiré) l'est aussi sur le serveur, sinon cache:clear plante
