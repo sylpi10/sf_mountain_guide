@@ -1,4 +1,4 @@
-.PHONY: deploy deploy-test build-front check-deploy backup
+.PHONY: deploy deploy-test build-front check-deploy backup pull-uploads
 
 ifneq (,$(wildcard .env.deploy))
 include .env.deploy
@@ -62,6 +62,13 @@ backup: check-deploy
 	@mkdir -p var/backups
 	$(RSYNC) $(REMOTE):~/backups/directicimes/ var/backups/
 	@echo "✅ Base sauvegardée"
+
+# Récupère en local les images uploadées en prod (à lancer après une synchro de la base,
+# sinon les fiches pointent vers des fichiers absents). Sens unique serveur → local, sans --delete :
+# rien n'est supprimé, ni ici ni sur le serveur.
+pull-uploads: check-deploy
+	$(RSYNC) $(REMOTE):~/$(SERVER_PATH)/public/uploads/ public/uploads/
+	@echo "✅ Uploads de prod récupérés"
 
 # Simulation : liste ce qui serait envoyé (et supprimé, lignes « *deleting »), sans rien toucher
 deploy-test: check-deploy
