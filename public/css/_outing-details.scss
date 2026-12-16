@@ -380,6 +380,8 @@
         scroll-margin-top: 80px;
     }
     .outing-booking {
+        position: fixed;
+        top: auto;
         bottom: 0;
         width: calc(100% + 30px);
         border-radius: 0;
