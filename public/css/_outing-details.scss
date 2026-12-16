@@ -383,30 +383,53 @@
         position: fixed;
         top: auto;
         bottom: 0;
-        width: calc(100% + 30px);
-        border-radius: 0;
-        margin-left: -15px;
-        flex-direction: row;
-        justify-content: space-around;
-        align-items: center;
-        padding: 10px 14;
-        background-color: $second-color;
+        left: 0;
+        right: 0;
         z-index: 999;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        width: auto;
+        margin: 0;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-radius: 0;
+        background-color: $second-color;
+        text-align: left;
         .outing-booking-price {
-            margin-bottom: 0;
+            display: flex;
             flex-direction: row;
             align-items: center;
             gap: 8px;
         }
+
         a.btn.contact-btn {
-            width: 50%;
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+            max-width: 340px;
+            height: auto;
+            min-height: 46px;
             margin: 0;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            line-height: 1.2;
             .label-desktop {
                 display: none;
             }
             .label-mobile {
                 display: inline;
             }
+        }
+    }
+    // la fin de page (footer) et le bouton « haut de page » ne passent pas sous le bandeau
+    .outing-page:not(.discipline-page) {
+        .contact {
+            padding-bottom: calc(70px + env(safe-area-inset-bottom));
+        }
+        .back-top {
+            top: auto;
+            bottom: calc(80px + env(safe-area-inset-bottom));
         }
     }
     .outing-hero {
@@ -416,15 +439,34 @@
 }
 @media screen and (max-width: 640px) {
     .outing-keyfacts {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(min-content, 1fr);
+        gap: 10px;
         width: auto;
         margin: -24px 12px 0;
-        padding: 18px;
+        padding: 14px 10px;
         li {
             flex-direction: column;
             align-items: center;
-            small {
-                text-align: center;
-            }
+            gap: 6px;
+            font-size: 0.9rem;
+            line-height: 1.25;
+            text-align: center;
+        }
+        li > .icon {
+            width: 22px;
+            height: 22px;
+        }
+        small {
+            margin-bottom: 2px;
+            font-size: 0.65rem;
+            letter-spacing: 0.5px;
+        }
+        .level-gauge {
+            display: flex;
+            justify-content: center;
+            margin: 4px 0 0;
         }
     }
     .season-highlight h2,
@@ -438,18 +480,16 @@
         }
     }
 
-    .outing-booking {
-        .outing-booking-price {
-            width: 34%;
-            small {
-                font-size: 0.8em;
-            }
-            strong {
-                font-size: 1.3em;
-            }
+    .outing-booking .outing-booking-price {
+        flex-direction: column;
+        align-items: flex-start;
+        white-space: nowrap;
+        line-height: 1.1;
+        small {
+            font-size: 0.7rem;
         }
-        a.btn.contact-btn {
-            width: 64%;
+        strong {
+            font-size: 1.6rem;
         }
     }
 }
