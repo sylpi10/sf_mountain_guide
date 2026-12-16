@@ -25,6 +25,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 class OutingCrudController extends AbstractCrudController
 {
     use AutoTranslateTrait;
+    use FocalPointFieldsTrait;
     use RichTextEditorTrait;
 
     public function __construct(private CsrfTokenManagerInterface $csrfTokenManager)
@@ -97,6 +98,7 @@ class OutingCrudController extends AbstractCrudController
                 ->setFormType(VichImageType::class)
                 ->setHelp('Grande photo paysage (1600 px de large ou plus) : convertie et réduite automatiquement.')
                 ->onlyOnForms(),
+            ...$this->focalPointFields('imageFile', 'image', 'hero,card'),
             TextField::new('imageAlt', 'Description de la photo (FR)')
                 ->setHelp('Pour Google et les malvoyants : ce que montre la photo (ex. « Montée en ski de rando au col du Galibier »). Si vide : le titre.')
                 ->onlyOnForms(),

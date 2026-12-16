@@ -42,7 +42,9 @@ class DashboardController extends AbstractDashboardController
     {
         return parent::configureAssets()
             ->addCssFile('css/admin-translate.css')
+            ->addCssFile('css/admin-focal-point.css')
             ->addJsFile('js/admin-translate.js')
+            ->addJsFile('js/admin-focal-point.js')
             ->addJsFile('js/admin-form-errors.js');
     }
 

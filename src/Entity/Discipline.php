@@ -19,6 +19,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[ORM\Entity(repositoryClass: DisciplineRepository::class)]
 class Discipline
 {
+    use FocalPointTrait;
+
     // largeurs WebP générées à l'upload, par mapping Vich (la plus grande = image principale)
     public const IMAGE_WIDTHS = [
         'discipline_images' => [480, 960],
@@ -157,6 +159,19 @@ class Discipline
     #[Assert\Image(maxSize: '20M', mimeTypes: ['image/jpeg', 'image/png', 'image/webp'], maxSizeMessage: 'Photo trop lourde ({{ size }} {{ suffix }}) : {{ limit }} {{ suffix }} maximum.', mimeTypesMessage: 'Format accepté : JPG, PNG ou WebP.')]
     #[Vich\UploadableField(mapping: 'discipline_images_detail', fileNameProperty: 'imageDetail')]
     private $imageDetailFile;
+
+    // points focaux (en %) de la vignette (cartes) et du bandeau
+    #[ORM\Column(type: 'smallint', options: ['default' => 50])]
+    private int $imageFocusX = 50;
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 50])]
+    private int $imageFocusY = 50;
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 50])]
+    private int $imageDetailFocusX = 50;
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 50])]
+    private int $imageDetailFocusY = 50;
 
     public function __construct()
     {
@@ -425,6 +440,65 @@ class Discipline
     public function getImageDetailFile(): ?File
     {
         return $this->imageDetailFile;
+    }
+
+    public function getImageFocusX(): int
+    {
+        return $this->imageFocusX;
+    }
+
+    public function setImageFocusX(?int $imageFocusX): self
+    {
+        $this->imageFocusX = self::clampFocus($imageFocusX);
+
+        return $this;
+    }
+
+    public function getImageFocusY(): int
+    {
+        return $this->imageFocusY;
+    }
+
+    public function setImageFocusY(?int $imageFocusY): self
+    {
+        $this->imageFocusY = self::clampFocus($imageFocusY);
+
+        return $this;
+    }
+
+    public function getImageDetailFocusX(): int
+    {
+        return $this->imageDetailFocusX;
+    }
+
+    public function setImageDetailFocusX(?int $imageDetailFocusX): self
+    {
+        $this->imageDetailFocusX = self::clampFocus($imageDetailFocusX);
+
+        return $this;
+    }
+
+    public function getImageDetailFocusY(): int
+    {
+        return $this->imageDetailFocusY;
+    }
+
+    public function setImageDetailFocusY(?int $imageDetailFocusY): self
+    {
+        $this->imageDetailFocusY = self::clampFocus($imageDetailFocusY);
+
+        return $this;
+    }
+
+    // object-position CSS de la vignette / du bandeau, null si centrés
+    public function getImagePosition(): ?string
+    {
+        return self::focusPosition($this->imageFocusX, $this->imageFocusY);
+    }
+
+    public function getImageDetailPosition(): ?string
+    {
+        return self::focusPosition($this->imageDetailFocusX, $this->imageDetailFocusY);
     }
 
     /**

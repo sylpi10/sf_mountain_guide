@@ -29,7 +29,7 @@
 	<main class="outing">
 		<header class="outing-hero">
 			{% if hero %}
-				<img class="outing-hero-img" src="{{ hero.src }}" {% if hero.srcset %}srcset="{{ hero.srcset }}" sizes="100vw"{% endif %} {% if hero.width %}width="{{ hero.width }}" height="{{ hero.height }}"{% endif %} alt="{{ '{activity} with a mountain guide in Briançon'|trans({'{activity}': title}) }}" fetchpriority="high" decoding="async">
+				<img class="outing-hero-img" src="{{ hero.src }}"{% if discipline.imageDetailPosition %} style="object-position: {{ discipline.imageDetailPosition }}"{% endif %} {% if hero.srcset %}srcset="{{ hero.srcset }}" sizes="100vw"{% endif %} {% if hero.width %}width="{{ hero.width }}" height="{{ hero.height }}"{% endif %} alt="{{ '{activity} with a mountain guide in Briançon'|trans({'{activity}': title}) }}" fetchpriority="high" decoding="async">
 			{% endif %}
 			<div class="outing-hero-content container">
 				<nav class="breadcrumb" aria-label="{% trans %}Breadcrumb{% endtrans %}">

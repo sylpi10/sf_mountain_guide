@@ -25,6 +25,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 class DisciplineCrudController extends AbstractCrudController
 {
     use AutoTranslateTrait;
+    use FocalPointFieldsTrait;
 
     // private $adminUrlGenerator;
 
@@ -107,10 +108,12 @@ class DisciplineCrudController extends AbstractCrudController
                 ->onlyOnForms()
                 ->setFormType(VichImageType::class)
                 ->setHelp('JPG, PNG ou WebP, 20 Mo max, de préférence 960 px de large ou plus : convertie et réduite automatiquement.'),
+            ...$this->focalPointFields('imageFile', 'image', 'card'),
             TextField::new('imageDetailFile', 'Bandeau (grande photo en haut de la page de l\'activité)')
                 ->onlyOnForms()
                 ->setFormType(VichImageType::class)
                 ->setHelp('Photo paysage JPG, PNG ou WebP, 20 Mo max, de préférence 1920 px de large ou plus : convertie et réduite automatiquement. Peut être différente de la vignette.'),
+            ...$this->focalPointFields('imageDetailFile', 'imageDetail', 'hero'),
 
             FormField::addFieldset('Carte (accueil, page Activités)')
                 ->setHelp('Chiffres seuls, le texte et la traduction anglaise sont ajoutés automatiquement. Laisser vide pour ne pas afficher la ligne.'),

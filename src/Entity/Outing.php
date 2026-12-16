@@ -19,6 +19,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[ORM\Entity(repositoryClass: OutingRepository::class)]
 class Outing
 {
+    use FocalPointTrait;
+
     // largeurs WebP générées à l'upload (la plus grande = image principale)
     public const IMAGE_WIDTHS = [
         'outing_images' => [480, 960, 1600],
@@ -190,6 +192,13 @@ class Outing
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $imageAltEn = null;
+
+    // point focal de la photo (bandeau de la fiche et cartes), en %
+    #[ORM\Column(type: 'smallint', options: ['default' => 50])]
+    private int $imageFocusX = 50;
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 50])]
+    private int $imageFocusY = 50;
 
     #[ORM\Column(type: 'datetime')]
     private \DateTimeInterface $updatedAt;
@@ -858,6 +867,36 @@ class Outing
         $this->imageAltEn = $imageAltEn;
 
         return $this;
+    }
+
+    public function getImageFocusX(): int
+    {
+        return $this->imageFocusX;
+    }
+
+    public function setImageFocusX(?int $imageFocusX): self
+    {
+        $this->imageFocusX = self::clampFocus($imageFocusX);
+
+        return $this;
+    }
+
+    public function getImageFocusY(): int
+    {
+        return $this->imageFocusY;
+    }
+
+    public function setImageFocusY(?int $imageFocusY): self
+    {
+        $this->imageFocusY = self::clampFocus($imageFocusY);
+
+        return $this;
+    }
+
+    // object-position CSS de la photo, null si centrée
+    public function getImagePosition(): ?string
+    {
+        return self::focusPosition($this->imageFocusX, $this->imageFocusY);
     }
 
     /**
