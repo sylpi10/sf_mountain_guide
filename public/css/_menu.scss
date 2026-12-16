@@ -146,8 +146,11 @@ ul.right-nav {
     position: relative;
     display: flex;
     align-items: center;
-    flex-wrap: nowrap;
+    flex-wrap: nowrap; // lien + flèche toujours sur la même ligne
     justify-content: center;
+    > .nav-link {
+        white-space: nowrap;
+    }
 }
 .nav-dropdown-toggle {
     display: inline-flex;
@@ -177,11 +180,8 @@ ul.right-nav {
     display: none;
     text-align: left;
 }
-.nav-dropdown.open {
-    flex-direction: column;
-    .nav-dropdown-panel {
-        display: grid;
-    }
+.nav-dropdown.open .nav-dropdown-panel {
+    display: grid;
 }
 .nav-dropdown-title {
     margin: 0 0 0.6rem;
@@ -265,7 +265,9 @@ ul.right-nav {
     }
 }
 @media screen and (max-width: 991px) {
+    // mobile : le panneau est dans le flux, il passe sous le lien (la flèche est en absolu, à droite)
     .nav-dropdown {
+        flex-wrap: wrap;
         > .nav-link {
             flex: 1;
         }
@@ -287,6 +289,7 @@ ul.right-nav {
         border-top: none;
     }
     .nav-dropdown-all {
+        width: auto; // annule « nav ul li a { width: 200px } » (_disciplines.scss) : trait sur toute la largeur
         text-align: left;
     }
     .menu ul.navbar-nav .nav-dropdown-group li a {
