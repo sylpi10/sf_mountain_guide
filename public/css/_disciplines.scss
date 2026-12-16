@@ -13,7 +13,7 @@
     flex-wrap: wrap;
     margin: 0 auto;
     width: 100%;
-    max-width: 1124px;
+    max-width: 1200px;
     text-align: center;
     padding-top: 60px;
     // accueil : fond pleine largeur pour détacher la section du bloc contact
@@ -36,12 +36,10 @@
 
 // carte produit : image + titre en haut, infos pratiques dessous
 .discipline {
-    width: 45%;
     margin: 20px auto;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    min-width: 360px;
     position: relative;
     border-radius: 14px;
     background-color: #fff;
@@ -61,9 +59,12 @@
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
 }
 
-// cadre fixe : l'image zoome au survol sans déborder sur les infos
+// cadre au format commun des cartes : l'image zoome au survol sans déborder sur les infos
 .discipline-image {
-    height: 220px;
+    aspect-ratio: $card-image-ratio;
+    @media screen and (max-width: $cards-mobile) {
+        aspect-ratio: $card-image-ratio-mobile;
+    }
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -178,9 +179,9 @@
 .discipline:focus-within .discipline-more {
     color: $accent-text;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: $cards-mobile) {
+    // cartes en pleine largeur : même marge latérale (15px du .container) que les grilles de sorties
     .disciplines-list {
-        width: 80%;
         .presentation {
             width: 90%;
             background-color: transparent;
@@ -190,17 +191,5 @@
     nav ul li a {
         width: 200px;
         text-align: left;
-    }
-}
-@media screen and (max-width: 500px) {
-    .disciplines-list {
-        width: 100%;
-    }
-    .discipline {
-        width: 100%;
-        min-width: 200px;
-    }
-    .discipline-image {
-        height: 180px;
     }
 }

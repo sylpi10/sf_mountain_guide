@@ -248,3 +248,10 @@ hr {
     margin: auto;
     opacity: 0.2;
 }
+
+// « autres activités » : cartes en pleine largeur, même marge que les autres grilles
+@media screen and (max-width: $cards-mobile) {
+    .list-details {
+        padding: 70px 15px;
+    }
+}

@@ -21,27 +21,27 @@
     color: $base-color;
 }
 // grilles de cartes (disciplines de l'accueil, sorties) : même comportement responsive
-// 3 par ligne, puis 2 puis 1 quand les cartes passeraient sous 300px ; pleine largeur sur mobile
+// cartes de largeur fixe centrées : 3 par ligne dans le conteneur de 1200px, puis 2 ; pleine largeur sur mobile
 .season-cards,
 .outing-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 3%;
+    gap: 0 32px;
+    width: 100%;
     > .discipline,
     > .outing-card {
-        width: 30%;
-        min-width: 300px;
+        width: $card-width;
+        max-width: 100%;
         margin: 20px 0;
     }
 }
-@media screen and (max-width: 640px) {
+@media screen and (max-width: $cards-mobile) {
     .season-cards,
     .outing-grid {
         > .discipline,
         > .outing-card {
             width: 100%;
-            min-width: 0;
         }
     }
 }
@@ -100,7 +100,10 @@
         }
         .outing-card-image {
             position: relative;
-            height: 200px;
+            aspect-ratio: $card-image-ratio;
+            @media screen and (max-width: $cards-mobile) {
+                aspect-ratio: $card-image-ratio-mobile;
+            }
             overflow: hidden;
             background-color: $bg-brand-soft;
             img {
@@ -220,7 +223,7 @@
 
 // ---------- bloc « sorties » (page discipline, fiche sortie) ----------
 .outings-section {
-    max-width: 1124px;
+    max-width: 1200px;
     padding: 70px 15px;
     text-align: center;
     color: $text-color;
