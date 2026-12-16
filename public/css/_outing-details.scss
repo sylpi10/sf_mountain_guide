@@ -316,7 +316,6 @@ $pills-top-mobile: 56px;
     border-radius: 14px;
     // background-color: $second-color;
     background-color: rgba(11, 11, 37, 0.9);
-
     color: #fff;
     text-align: center;
     .btn.contact-btn {
@@ -333,38 +332,32 @@ $pills-top-mobile: 56px;
             background-color: $second-color;
         }
     }
-    .outing-booking-prices {
+    .outing-booking-price {
+        display: flex;
+        flex-direction: column;
         color: #fff;
+        margin: 0;
         &:hover,
         &:focus-visible {
             color: $accent-color;
         }
+        small {
+            display: flex;
+            flex-direction: row;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+        strong {
+            font-size: 2.2rem;
+            font-family: "Share Tech", sans-serif;
+        }
     }
 }
-.outing-booking-price {
-    margin: 0;
-    small {
-        display: block;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        opacity: 0.8;
-    }
-    strong {
-        font-size: 2.2rem;
-        font-family: "Share Tech", sans-serif;
-    }
-}
-.outing-booking-note {
-    margin: 0;
-    opacity: 0.85;
-}
-.outing-booking-info {
-    margin: 1.2rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    font-size: 0.9rem;
-    opacity: 0.85;
+
+// libellé long réservé au bandeau collant mobile
+.outing-booking .label-mobile {
+    display: none;
 }
 
 @media screen and (max-width: 991px) {
@@ -382,8 +375,32 @@ $pills-top-mobile: 56px;
         scroll-margin-top: calc(#{$pills-top-mobile} + 95px);
     }
     .outing-booking {
-        position: static;
-        order: -1;
+        bottom: 0;
+        width: calc(100% + 30px);
+        border-radius: 0;
+        margin-left: -15px;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        padding: 10px 14;
+        background-color: $second-color;
+        z-index: 999;
+        .outing-booking-price {
+            margin-bottom: 0;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+        a.btn.contact-btn {
+            width: 50%;
+            margin: 0;
+            .label-desktop {
+                display: none;
+            }
+            .label-mobile {
+                display: inline;
+            }
+        }
     }
     .outing-hero {
         min-height: 50vh;
@@ -392,10 +409,17 @@ $pills-top-mobile: 56px;
 }
 @media screen and (max-width: 640px) {
     .outing-keyfacts {
-        justify-content: flex-start;
+        // justify-content: flex-start;
         width: auto;
         margin: -24px 12px 0;
         padding: 18px;
+        li {
+            flex-direction: column;
+            align-items: center;
+            small {
+                text-align: center;
+            }
+        }
     }
     .season-highlight h2,
     .season-outings h2,
@@ -405,6 +429,18 @@ $pills-top-mobile: 56px;
         &::before,
         &::after {
             width: 20px;
+        }
+    }
+
+    .outing-booking .outing-booking-price {
+        small {
+            font-size: 0.8em;
+        }
+        strong {
+            font-size: 1.6em;
+        }
+        a.btn.contact-btn {
+            width: 40%;
         }
     }
 }

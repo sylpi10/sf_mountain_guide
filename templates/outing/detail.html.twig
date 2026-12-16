@@ -174,10 +174,14 @@
 					{% endif %}
 				</p>
 				{% set note = outing.priceNoteFor(locale) %}
-				{% if note %}<p class="outing-booking-note">{{ note }}</p>{% endif %}
-				<a href="#contact-form" class="btn contact-btn goto-contact">{% trans %}Book{% endtrans %}</a>
-				<a class="outing-booking-prices" href="{{ path('pricing') }}">{% trans %}See all prices{% endtrans %} &rarr;</a>
-				<p class="outing-booking-info">{% trans %}On the date of your choice, with an IFMGA mountain guide.{% endtrans %}</p>
+				{# {% if note %}<p class="outing-booking-note">{{ note }}</p>{% endif %} #}
+				{# libellé plus explicite dans le bandeau collant en bas (mobile) #}
+				<a href="#contact-form" class="btn contact-btn goto-contact">
+					<span class="label-desktop">{% trans %}Ask for dates{% endtrans %}</span>
+					<span class="label-mobile">{% trans %}Ask for dates and prices{% endtrans %}</span>
+				</a>
+				<!--<a class="outing-booking-prices" href="{{ path('pricing') }}">{% trans %}See all prices{% endtrans %} &rarr;</a>-->
+				<!--<p class="outing-booking-info">{% trans %}On the date of your choice, with an IFMGA mountain guide.{% endtrans %}</p>-->
 			</aside>
 		</div>
 	</main>
