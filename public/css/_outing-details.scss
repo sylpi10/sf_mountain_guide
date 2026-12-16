@@ -409,7 +409,6 @@ $pills-top-mobile: 56px;
 }
 @media screen and (max-width: 640px) {
     .outing-keyfacts {
-        // justify-content: flex-start;
         width: auto;
         margin: -24px 12px 0;
         padding: 18px;
@@ -432,15 +431,18 @@ $pills-top-mobile: 56px;
         }
     }
 
-    .outing-booking .outing-booking-price {
-        small {
-            font-size: 0.8em;
-        }
-        strong {
-            font-size: 1.6em;
+    .outing-booking {
+        .outing-booking-price {
+            width: 34%;
+            small {
+                font-size: 0.8em;
+            }
+            strong {
+                font-size: 1.3em;
+            }
         }
         a.btn.contact-btn {
-            width: 40%;
+            width: 64%;
         }
     }
 }
