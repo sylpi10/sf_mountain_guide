@@ -33,17 +33,26 @@
     padding: 90px 0 14px;
     background-color: $second-color;
     color: #fff;
+    // voile limité aux zones de texte, milieu de la photo intact :
+    // en haut, bande de hauteur fixe sous le menu et le fil d'Ariane ; en bas, dégradé sous le titre
     &::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: 1;
-        background: linear-gradient(
-            to top,
-            rgba($second-color, 0.85) 0%,
-            rgba($second-color, 0.25) 65%,
-            rgba($second-color, 0.45) 100%
-        );
+        background:
+            linear-gradient(
+                to bottom,
+                rgba($second-color, 0.6) 0,
+                rgba($second-color, 0.3) 120px,
+                rgba($second-color, 0) 200px
+            ),
+            linear-gradient(
+                to top,
+                rgba($second-color, 0.8) 0%,
+                rgba($second-color, 0.4) 22%,
+                rgba($second-color, 0) 45%
+            );
     }
     .outing-hero-img {
         position: absolute;
@@ -58,8 +67,17 @@
         display: flex;
         flex-direction: column;
         max-width: 1124px;
+        // ombre légère : lisible même si la photo est claire à cet endroit
+        .breadcrumb,
+        h1 {
+            text-shadow: 0 1px 8px rgba($second-color, 0.6);
+        }
         .breadcrumb {
             margin-bottom: auto;
+            width: fit-content;
+            backdrop-filter: blur(6px);
+            border-radius: 8px;
+            padding: 2px 6px;
             @media screen and (max-width: 990px) {
                 margin-top: -24px;
             }
