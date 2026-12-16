@@ -975,6 +975,10 @@
         <source>What the price does not include</source>
         <target>Le prix ne comprend pas</target>
       </trans-unit>
+      <trans-unit id="outings_50" resname="Hello, I am interested in the outing &quot;{outing}&quot;.">
+        <source>Hello, I am interested in the outing "{outing}".</source>
+        <target>Bonjour, je suis intéressé(e) par la sortie « {outing} ».</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

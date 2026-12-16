@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\Contact;
+use App\Entity\Outing;
 use App\Form\ContactType;
 use App\Repository\ContactRecipientRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -42,7 +43,8 @@ class ContactFormHandler
     /**
      * Traite la soumission éventuelle du formulaire.
      *
-     * @param string $redirectUrl page sur laquelle revenir après envoi (avec l'ancre du formulaire)
+     * @param string      $redirectUrl page sur laquelle revenir après envoi (avec l'ancre du formulaire)
+     * @param Outing|null $outing      fiche sortie d'où part la demande : message pré-rempli, titre dans l'objet du mail
      *
      * @return RedirectResponse|array{form: FormInterface, contact_token: string, contact_time: int}
      *                                                                                               redirection si le formulaire a été soumis et valide, sinon les variables à passer au template
@@ -51,14 +53,23 @@ class ContactFormHandler
     public function handle(
         Request $request,
         string $redirectUrl,
+        ?Outing $outing = null,
     ): RedirectResponse|array {
-        $form = $this->formFactory->create(ContactType::class);
+        // message pré-rempli (modifiable) : remplacé par la saisie du visiteur à la soumission
+        $data = new Contact();
+        if ($outing) {
+            $data->setMessage($this->translator->trans(
+                'Hello, I am interested in the outing "{outing}".',
+                ['{outing}' => $outing->getTitleFor($request->getLocale())],
+            )."\n\n");
+        }
+        $form = $this->formFactory->create(ContactType::class, $data);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             // robot : on redirige sans rien envoyer ni lui signaler
             if (!$this->isSpam($request)) {
-                $this->send($form, $request);
+                $this->send($form, $request, $outing);
                 $session = $request->getSession();
                 if ($session instanceof FlashBagAwareSessionInterface) {
                     $session->getFlashBag()->add(
@@ -96,17 +107,20 @@ class ContactFormHandler
         return '' !== $honeypot || $tokenInvalid || $isTooFast || $isTooOld;
     }
 
-    private function send(FormInterface $form, Request $request): void
+    private function send(FormInterface $form, Request $request, ?Outing $outing): void
     {
         $name = $form->get('name')->getData();
         $email = $form->get('email')->getData();
         $message = $form->get('message')->getData();
+        // titre français pour le guide, quelle que soit la langue du visiteur
+        $outingTitle = $outing?->getTitleFor('fr');
 
         // coordonnées du visiteur en tête du mail : le reply-to n'est pas affiché par toutes les messageries
         $body = sprintf(
-            "Nom : %s\nEmail : %s\nPage : %s\n\n%s",
+            "Nom : %s\nEmail : %s\n%sPage : %s\n\n%s",
             $name,
             $email,
+            $outingTitle ? 'Sortie : '.$outingTitle."\n" : '',
             $request->getUri(),
             $message,
         );
@@ -121,7 +135,9 @@ class ContactFormHandler
                 ],
             )
             // ->to("syl.pillet@hotmail.fr", "m2cclcvn9p@tanpony.com")
-            ->subject('Nouveau message de '.$name.' depuis DirectiCimes')
+            ->subject($outingTitle
+                ? 'Nouveau message de '.$name.' – '.$outingTitle
+                : 'Nouveau message de '.$name.' depuis DirectiCimes')
             ->text($body);
 
         $contact = new Contact();

@@ -117,6 +117,7 @@ class DisciplinesController extends AbstractController
         $contact = $this->contactForm->handle(
             $request,
             $this->generateUrl('outing', $this->outingParams($outing, $locale) + ['_fragment' => 'contact-form']),
+            $outing,
         );
         if ($contact instanceof RedirectResponse) {
             return $contact;
