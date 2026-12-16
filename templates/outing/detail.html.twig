@@ -37,7 +37,6 @@
 				</nav>
 				<h1>{{ title }}</h1>
 				{% if not outing.published or not discipline.published %}<p class="outing-draft">{% trans %}Draft (visible to admin only){% endtrans %}</p>{% endif %}
-				{% if teaser %}<p class="outing-teaser">{{ teaser }}</p>{% endif %}
 			</div>
 		</header>
 		{# chiffres clés #}
@@ -59,14 +58,11 @@
 			{% if outing.maxPeople %}
 				<li>{{ icon('users') }}<span><small>{% trans %}Group{% endtrans %}</small>{{ 'Up to {max} people'|trans({'{max}': outing.maxPeople}) }}</span></li>
 			{% endif %}
-			{% if outing.elevation %}
-				<li>{{ icon('mountain') }}<span><small>{% trans %}Elevation gain{% endtrans %}</small>{{ outing.elevationRange }} m</span></li>
-			{% endif %}
-			<li>{{ icon('tag') }}<span><small>{% trans %}Price{% endtrans %}</small>{{ outing.price ? 'From {price} €'|trans({'{price}': outing.price}) : 'On quotation'|trans }}</span></li>
 		</ul>
 
 		<div class="outing-layout container">
 			<div class="outing-main">
+				{% if teaser %}<p class="outing-teaser">{{ teaser }}</p>{% endif %}
 				{# infos pratiques #}
 				{% set practical = [
 					{label: 'Required level'|trans, value: outing.prerequisitesFor(locale)},

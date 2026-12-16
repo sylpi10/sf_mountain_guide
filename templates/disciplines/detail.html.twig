@@ -25,7 +25,7 @@
 	{% set hero = upload_image(discipline.imageDetail, constant('App\\Entity\\Discipline::IMAGE_WIDTHS')['discipline_images_detail']) %}
 	{% set content = (is_en ? discipline.englishContent : null) ?: discipline.content %}
 
-	{# même mise en page que la fiche sortie : photo pleine largeur, fil d'Ariane et titre dessus #}
+	{# même mise en page que la fiche sortie : photo pleine largeur, fil d'Ariane en haut et titre en bas dessus ; accroche sous le titre de section #}
 	<main class="outing">
 		<header class="outing-hero">
 			{% if hero %}
@@ -41,13 +41,12 @@
 				</nav>
 				<h1>{{ title }}</h1>
 				{% if not discipline.published %}<p class="outing-draft">{% trans %}Draft (visible to admin only){% endtrans %}</p>{% endif %}
-				{% if teaser %}<p class="outing-teaser">{{ teaser }}</p>{% endif %}
 			</div>
 		</header>
 
-
 		<section class="outings-section container" id="outings" aria-labelledby="outings-title">
 			<h2 id="outings-title">{{ 'Our {activity} outings'|trans({'{activity}': title|lower}) }}</h2>
+			{% if teaser %}<p class="outing-teaser">{{ teaser }}</p>{% endif %}
 			<turbo-frame id="outings-list" data-turbo-action="advance">
 				{# un filtre n'apparaît que s'il a au moins 2 choix possibles #}
 				{% set fields = [

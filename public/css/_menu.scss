@@ -146,7 +146,7 @@ ul.right-nav {
     position: relative;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
 }
 .nav-dropdown-toggle {

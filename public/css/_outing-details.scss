@@ -1,15 +1,36 @@
 // ---------- fiche sortie ----------
 @use "variables" as *;
 
+.outing-page {
+    &.discipline-page {
+        h1 {
+            margin: 0.6rem 0;
+            @media screen and (max-width: 990px) {
+                margin: 0 auto;
+                text-align: center;
+            }
+        }
+    }
+    &:not(.discipline-page) {
+        h1 {
+            margin: 2rem 0;
+            @media screen and (max-width: 990px) {
+                margin: 2rem auto;
+                text-align: center;
+            }
+        }
+    }
+}
+
 .outing {
     color: $text-color;
 }
 .outing-hero {
     position: relative;
     display: flex;
-    align-items: flex-end;
-    min-height: 62vh;
-    padding: 140px 0 60px;
+    align-items: stretch;
+    height: 80vh;
+    padding: 90px 0 14px;
     background-color: $second-color;
     color: #fff;
     &::before {
@@ -24,31 +45,41 @@
             rgba($second-color, 0.45) 100%
         );
     }
-}
-.outing-hero-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    margin-top: 80px;
-    height: calc(100% - 80px);
-    object-fit: cover;
-}
-.outing-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 1124px;
-    h1 {
-        margin: 0.6rem 0;
-        font-size: clamp(2rem, 4.5vw, 3.2rem);
-        text-transform: uppercase;
-        color: #fff;
+    .outing-hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: calc(100%);
+        object-fit: cover;
+    }
+    .outing-hero-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        max-width: 1124px;
+        .breadcrumb {
+            margin-bottom: auto;
+            @media screen and (max-width: 990px) {
+                margin-top: -24px;
+            }
+        }
+        h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            text-transform: uppercase;
+            color: #fff;
+        }
     }
 }
 .outing-teaser {
     max-width: 720px;
-    margin: 0;
+    margin: 0 0 1.6rem;
     font-size: 1.2rem;
     line-height: 1.6;
+    // fiche activité : sous le titre de section centré
+    .outings-section > & {
+        margin: -0.4rem auto 2rem;
+    }
 }
 
 .outing-keyfacts {
@@ -59,8 +90,8 @@
     justify-content: space-around;
     gap: 18px 28px;
     max-width: 1124px;
-    margin: -38px auto 0;
-    padding: 22px 28px;
+    margin: -32px auto 0;
+    padding: 14px 28px;
     list-style: none;
     border-radius: 14px;
     background-color: #fff;
@@ -266,15 +297,8 @@ $pills-top-mobile: 56px;
     padding: 26px 24px;
     border-radius: 14px;
     // background-color: $second-color;
-    background-image: linear-gradient(
-        rgba(11, 11, 37, 1),
-        rgba(11, 11, 37, 1),
-        rgba(11, 11, 37, 0.9),
-        // rgba(11, 11, 37, 0.75),
-        rgba(11, 11, 37, 0.9),
-        rgba(11, 11, 37, 1),
-        rgba(11, 11, 37, 1)
-    );
+    background-color: rgba(11, 11, 37, 0.9);
+
     color: #fff;
     text-align: center;
     .btn.contact-btn {
@@ -327,7 +351,10 @@ $pills-top-mobile: 56px;
 
 @media screen and (max-width: 991px) {
     .outing-layout {
-        grid-template-columns: minmax(0, 1fr); // minmax : la barre de pills défile au lieu d'élargir la page
+        grid-template-columns: minmax(
+            0,
+            1fr
+        ); // minmax : la barre de pills défile au lieu d'élargir la page
         gap: 10px;
     }
     .outing-pills {
@@ -342,7 +369,7 @@ $pills-top-mobile: 56px;
     }
     .outing-hero {
         min-height: 50vh;
-        padding-top: 120px;
+        padding-top: 92px;
     }
 }
 @media screen and (max-width: 640px) {
