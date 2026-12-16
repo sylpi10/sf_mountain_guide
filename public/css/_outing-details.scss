@@ -177,80 +177,88 @@
     font-size: 1.08rem;
     @include ck-images;
 }
-// raccourcis vers les blocs, collés sous le menu fixe au défilement (78px de haut, 56px sur mobile)
-$pills-top: 78px;
-$pills-top-mobile: 56px;
-.outing-pills {
-    position: sticky;
-    top: $pills-top;
-    z-index: 5;
-    margin: 0 -8px;
-    padding: 10px 8px;
-    background-color: #fff;
-    box-shadow: 0 10px 12px -12px rgba($second-color, 0.25);
-    ul {
-        position: relative; // repère de position des liens (défilement horizontal du JS)
-        display: flex;
-        gap: 10px;
-        margin: 0;
-        padding: 2px;
-        list-style: none;
-        overflow-x: auto;
-        scrollbar-width: none;
-        &::-webkit-scrollbar {
-            display: none;
-        }
-    }
-    li {
-        flex-shrink: 0;
-    }
-    a {
-        display: block;
-        width: auto; // annule « nav ul li a { width: 200px } » des disciplines sur mobile
-        text-align: center;
-        padding: 8px 18px;
-        border: 1px solid $border-soft;
-        border-radius: 999px;
-        background-color: $bg-soft;
-        color: $text-color;
-        font-weight: 600;
-        white-space: nowrap;
-        transition:
-            background-color $transition-fast,
-            color $transition-fast,
-            border-color $transition-fast;
-        &:hover {
-            border-color: $base-color;
-            color: $base-color;
-            text-decoration: none;
-        }
-        &[aria-current] {
-            border-color: $base-color;
-            background-color: $base-color;
-            color: #fff;
-        }
-    }
+// ---------- accordéons (<details>) ----------
+.outing-accordions {
+    margin-top: 1.6rem;
+    border-top: 2px solid $border-soft;
 }
 .outing-block {
-    margin-top: 2.8rem;
-    // ancre : le titre du bloc s'arrête sous le menu fixe et les pills
-    scroll-margin-top: calc(#{$pills-top} + 95px);
+    border-bottom: 2px solid $border-soft;
+    scroll-margin-top: 110px; // ancre : sous le menu fixe
+    summary {
+        position: relative;
+        display: block;
+        padding: 1.1rem 2.5rem 1.1rem 0;
+        cursor: pointer;
+        list-style: none;
+        &::-webkit-details-marker {
+            display: none;
+        }
+        // chevron qui pivote à l'ouverture
+        &::after {
+            content: "";
+            position: absolute;
+            right: 0.6rem;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid $base-color;
+            border-bottom: 2px solid $base-color;
+            transform: translateY(-75%) rotate(45deg);
+            transition: transform $transition-fast;
+        }
+        &:hover h2 {
+            color: $base-color;
+        }
+        &:focus-visible {
+            outline: 2px solid $base-color;
+            outline-offset: 2px;
+        }
+    }
+    &[open] summary::after {
+        transform: translateY(-25%) rotate(-135deg);
+    }
     h2 {
-        margin-bottom: 1.2rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 2px solid $border-soft;
+        display: inline;
+        margin: 0;
         font-family: "Share Tech", sans-serif;
         font-size: 1.6rem;
         text-transform: uppercase;
+        transition: color $transition-fast;
     }
     h3 {
         font-size: 1.05rem;
         margin-bottom: 0.6rem;
     }
+    // ouverture animée sur les navigateurs récents, instantanée ailleurs
+    interpolate-size: allow-keywords;
+    &::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition:
+            block-size 0.3s ease,
+            content-visibility 0.3s allow-discrete;
+    }
+    &[open]::details-content {
+        block-size: auto;
+    }
+}
+.outing-block-body {
+    padding-bottom: 1.6rem;
+}
+.outing-price {
+    margin: 0 0 0.4rem;
+    font-family: "Share Tech", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.outing-price-note {
+    margin: 0 0 1.2rem;
+    color: #555c63;
 }
 .outing-practical {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 14px;
     margin: 0;
     > div {
@@ -365,14 +373,11 @@ $pills-top-mobile: 56px;
         grid-template-columns: minmax(
             0,
             1fr
-        ); // minmax : la barre de pills défile au lieu d'élargir la page
+        ); // minmax : un contenu large (tableau, image) ne fait pas déborder la page
         gap: 10px;
     }
-    .outing-pills {
-        top: $pills-top-mobile;
-    }
     .outing-block {
-        scroll-margin-top: calc(#{$pills-top-mobile} + 95px);
+        scroll-margin-top: 80px;
     }
     .outing-booking {
         bottom: 0;

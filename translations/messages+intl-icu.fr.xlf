@@ -971,6 +971,10 @@
         <source>On this page</source>
         <target>Sur cette page</target>
       </trans-unit>
+      <trans-unit id="outings_49" resname="What the price does not include">
+        <source>What the price does not include</source>
+        <target>Le prix ne comprend pas</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
