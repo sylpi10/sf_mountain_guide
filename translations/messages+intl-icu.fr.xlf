@@ -979,6 +979,18 @@
         <source>Hello, I am interested in the outing "{outing}".</source>
         <target>Bonjour, je suis intéressé(e) par la sortie « {outing} ».</target>
       </trans-unit>
+      <trans-unit id="outings_51" resname="Contact your guide">
+        <source>Contact your guide</source>
+        <target>Contactez votre guide</target>
+      </trans-unit>
+      <trans-unit id="outings_52" resname="Call">
+        <source>Call</source>
+        <target>Appeler</target>
+      </trans-unit>
+      <trans-unit id="outings_53" resname="Contact">
+        <source>Contact</source>
+        <target>Contact</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -24,6 +24,7 @@ class ContactType extends AbstractType
             ])
             ->add('message', TextareaType::class, [
                 'label' => false,
+                'attr' => ['rows' => 8],
             ]);
     }
 

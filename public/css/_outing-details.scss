@@ -340,25 +340,49 @@
             background-color: $second-color;
         }
     }
-    .outing-booking-price {
-        display: flex;
-        flex-direction: column;
+    .outing-booking-title {
+        margin: 0 0 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+    .outing-booking-phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
         color: #fff;
-        margin: 0;
+        font-family: "Share Tech", sans-serif;
+        font-size: 1.7rem;
+        white-space: nowrap;
+        text-decoration: none;
+        .icon {
+            width: 22px;
+            height: 22px;
+            fill: $accent-color;
+        }
         &:hover,
         &:focus-visible {
             color: $accent-color;
         }
-        small {
-            display: flex;
-            flex-direction: row;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.8;
+    }
+    .outing-booking-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 0.6rem;
+        color: $whatsapp-color;
+        font-weight: 600;
+        text-decoration: none;
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
         }
-        strong {
-            font-size: 2.2rem;
-            font-family: "Share Tech", sans-serif;
+        &:hover,
+        &:focus-visible {
+            color: #fff;
         }
     }
 }
@@ -396,18 +420,47 @@
         border-radius: 0;
         background-color: $second-color;
         text-align: left;
-        .outing-booking-price {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 8px;
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s;
+        // formulaire de contact à l'écran : le bandeau s'efface vers le bas
+        &.is-hidden {
+            transform: translateY(100%);
+            visibility: hidden;
+        }
+        .outing-booking-title,
+        .outing-booking-whatsapp {
+            display: none;
+        }
+        // deux boutons de même largeur : Appeler | Contact
+        .outing-booking-phone {
+            flex: 1 1 0;
+            justify-content: center;
+            min-height: 46px;
+            padding: 6px 12px;
+            border: 2px solid #fff;
+            border-radius: 0.25rem; // même arrondi que le bouton Contact
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            .icon {
+                width: 16px;
+                height: 16px;
+            }
+            .label-desktop {
+                display: none;
+            }
+            .label-mobile {
+                display: inline;
+            }
         }
 
         a.btn.contact-btn {
             flex: 1 1 0;
             width: auto;
             min-width: 0;
-            max-width: 340px;
             height: auto;
             min-height: 46px;
             margin: 0;
@@ -422,11 +475,8 @@
             }
         }
     }
-    // la fin de page (footer) et le bouton « haut de page » ne passent pas sous le bandeau
+    // le bouton « haut de page » ne passe pas sous le bandeau (masqué au niveau du formulaire, cf. booking_bar_controller)
     .outing-page:not(.discipline-page) {
-        .contact {
-            padding-bottom: calc(70px + env(safe-area-inset-bottom));
-        }
         .back-top {
             top: auto;
             bottom: calc(80px + env(safe-area-inset-bottom));
@@ -439,14 +489,15 @@
 }
 @media screen and (max-width: 640px) {
     .outing-keyfacts {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(min-content, 1fr);
-        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        gap: 12px 8px;
         width: auto;
         margin: -24px 12px 0;
         padding: 14px 10px;
         li {
+            // flex: 1 1 0;
+            min-width: 0;
             flex-direction: column;
             align-items: center;
             gap: 6px;
@@ -468,6 +519,16 @@
             justify-content: center;
             margin: 4px 0 0;
         }
+        // période propice : texte plus long, seule sur sa ligne, icône à gauche
+        li.outing-keyfact-period {
+            flex-basis: 100%;
+            flex-direction: row;
+            justify-content: center;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid $border-soft;
+            text-align: left;
+        }
     }
     .season-highlight h2,
     .season-outings h2,
@@ -479,17 +540,36 @@
             width: 20px;
         }
     }
+}
 
-    .outing-booking .outing-booking-price {
-        flex-direction: column;
-        align-items: flex-start;
-        white-space: nowrap;
-        line-height: 1.1;
-        small {
-            font-size: 0.7rem;
+// très petits écrans (≤ 400px) : 4 chiffres clés sur une ligne sans débordement
+@media screen and (max-width: 400px) {
+    .outing-keyfacts {
+        gap: 10px 4px;
+        margin: -20px 8px 0;
+        padding: 12px 6px;
+        li {
+            gap: 4px;
+            font-size: 0.78rem;
         }
-        strong {
-            font-size: 1.6rem;
+        li > .icon {
+            width: 18px;
+            height: 18px;
+        }
+        small {
+            font-size: 0.56rem;
+            letter-spacing: 0;
+        }
+        .level-gauge {
+            gap: 2px;
+            i {
+                width: 6px;
+                height: 6px;
+            }
+        }
+        li.outing-keyfact-period {
+            gap: 8px;
+            padding-top: 10px;
         }
     }
 }

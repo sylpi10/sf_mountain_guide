@@ -58,6 +58,13 @@
 			{% if outing.maxPeople %}
 				<li>{{ icon('users') }}<span><small>{% trans %}Group{% endtrans %}</small>{{ 'Up to {max} people'|trans({'{max}': outing.maxPeople}) }}</span></li>
 			{% endif %}
+			{% if outing.elevation is not null %}
+				<li>{{ icon('mountain') }}<span><small>{% trans %}Elevation gain{% endtrans %}</small>{{ outing.elevationRange }} m D+</span></li>
+			{% endif %}
+			{% set period = outing.periodFor(locale) %}
+			{% if period %}
+				<li class="outing-keyfact-period">{{ icon('calendar') }}<span><small>{% trans %}Best period{% endtrans %}</small>{{ period }}</span></li>
+			{% endif %}
 		</ul>
 
 		<div class="outing-layout container">
@@ -162,25 +169,22 @@
 				</div>
 			</div>
 
-			{# encart de réservation, collant sur grand écran #}
-			<aside class="outing-booking" aria-label="{% trans %}Booking{% endtrans %}">
-				<p class="outing-booking-price">
-					{% if outing.price %}
-						<small>{% trans %}From{% endtrans %}</small>
-						<strong>{{ outing.price }} €</strong>
-					{% else %}
-						<strong>{% trans %}On quotation{% endtrans %}</strong>
-					{% endif %}
-				</p>
-				{% set note = outing.priceNoteFor(locale) %}
-				{# {% if note %}<p class="outing-booking-note">{{ note }}</p>{% endif %} #}
-				{# libellé plus explicite dans le bandeau collant en bas (mobile) #}
+			{# encart de contact, collant sur grand écran ; bandeau fixe « Appeler / Contact » en mobile #}
+			{% set phone_digits = contact_phone|replace({' ': ''}) %}
+			<aside class="outing-booking" aria-label="{% trans %}Contact{% endtrans %}" data-controller="booking-bar">
+				<p class="outing-booking-title">{% trans %}Contact your guide{% endtrans %}</p>
+				<a class="outing-booking-phone" href="tel:{{ phone_digits }}">
+					{{ icon('phone') }}
+					<span class="label-desktop">{{ contact_phone }}</span>
+					<span class="label-mobile">{% trans %}Call{% endtrans %}</span>
+				</a>
+				<a class="outing-booking-whatsapp" href="https://api.whatsapp.com/send/?phone={{ phone_digits|replace({'+': ''}) }}&text={{ 'Hello, I am interested in the outing "{outing}".'|trans({'{outing}': title})|url_encode }}" target="_blank" rel="noopener">
+					{{ icon('whatsapp') }} WhatsApp
+				</a>
 				<a href="#contact-form" class="btn contact-btn goto-contact">
 					<span class="label-desktop">{% trans %}Ask for dates{% endtrans %}</span>
-					<span class="label-mobile">{% trans %}Ask for dates and prices{% endtrans %}</span>
+					<span class="label-mobile">{% trans %}Contact{% endtrans %}</span>
 				</a>
-				<!--<a class="outing-booking-prices" href="{{ path('pricing') }}">{% trans %}See all prices{% endtrans %} &rarr;</a>-->
-				<!--<p class="outing-booking-info">{% trans %}On the date of your choice, with an IFMGA mountain guide.{% endtrans %}</p>-->
 			</aside>
 		</div>
 	</main>
