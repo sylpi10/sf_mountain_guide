@@ -51,7 +51,9 @@
 				{# un filtre n'apparaît que s'il a au moins 2 choix possibles #}
 				{% set fields = [
 					{name: 'level', label: 'Level'|trans, options: filters.levels|map(l => {value: l.value, label: l.label(app.request.locale)}), current: criteria.level ? criteria.level.value : ''},
-					{name: 'duration', label: 'Duration'|trans, options: filters.durations|map(d => {value: d, label: d}), current: criteria.duration},
+					# filtres lieu et durée désactivés pour l'instant
+					# {name: 'location', label: 'Area'|trans, options: filters.locations|map(l => {value: l, label: l}), current: criteria.location},
+					# {name: 'duration', label: 'Duration'|trans, options: filters.durations|map(d => {value: d, label: d}), current: criteria.duration},
 				]|filter(f => f.options|length > 1) %}
 
 				{% if fields %}

@@ -306,7 +306,8 @@
     align-items: center;
     gap: 12px;
     min-height: 41px; // aligné sur la hauteur des selects
-    &:empty {
+    // bouton masqué par le JS (envoi auto) et pas de « Réinitialiser » : ne prend pas de place
+    &:not(:has(> :not([hidden]))) {
         display: none;
     }
 }
