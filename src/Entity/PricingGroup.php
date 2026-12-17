@@ -157,6 +157,35 @@ class PricingGroup
     }
 
     /**
+     * Plus petit montant en euros parmi les prix des lignes (« 430€/j », « à partir de 1 350 € »…),
+     * pour le « à partir de » des sorties liées. Null si aucune ligne ne contient de montant (« sur devis »).
+     */
+    public function getMinPrice(): ?int
+    {
+        $min = null;
+        foreach ($this->lines as $line) {
+            $amount = self::parseAmount($line->getPrice());
+            if (null !== $amount && (null === $min || $amount < $min)) {
+                $min = $amount;
+            }
+        }
+
+        return $min;
+    }
+
+    /**
+     * Premier montant d'un prix saisi en texte libre ; accepte les milliers séparés par espace ou point (« 1 350 », « 1.350 »).
+     */
+    public static function parseAmount(?string $price): ?int
+    {
+        if (null === $price || !preg_match('/\d{1,3}(?:[ \x{A0}\x{202F}.]\d{3})+(?!\d)|\d+/u', $price, $m)) {
+            return null;
+        }
+
+        return (int) preg_replace('/\D/', '', $m[0]);
+    }
+
+    /**
      * Les lignes gardent l'ordre du formulaire d'admin.
      */
     public function renumberLines(): void

@@ -109,15 +109,22 @@
 					<details class="outing-block" id="prix">
 						<summary><h2>{% trans %}Price{% endtrans %}</h2></summary>
 						<div class="outing-block-body">
+							{% set from_price = outing.fromPrice %}
 							<p class="outing-price">
-								{% if outing.price %}
-									{{ 'From {price} €'|trans({'{price}': outing.price}) }}
+								{% if from_price %}
+									{{ 'From {price} €'|trans({'{price}': from_price}) }}
 								{% else %}
 									{% trans %}On quotation{% endtrans %}
 								{% endif %}
 							</p>
 							{% set note = outing.priceNoteFor(locale) %}
 							{% if note %}<p class="outing-price-note">{{ note|nl2br }}</p>{% endif %}
+							{# bloc de la page Tarifs : tarifs saisis une seule fois, dans l'admin Tarifs #}
+							{% if outing.pricingGroup %}
+								<div class="outing-pricing">
+									<twig:PricingBlock :group="outing.pricingGroup" />
+								</div>
+							{% endif %}
 							{% if included or not_included %}
 								<div class="outing-columns">
 									{% if included %}

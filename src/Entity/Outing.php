@@ -155,7 +155,13 @@ class Outing
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $equipmentProvidedEn = null;
 
-    // prix « à partir de » en euros
+    // bloc de la page tarifs affiché dans la rubrique Prix de la fiche ; son plus petit prix
+    // remplace alors le prix saisi à la main
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?PricingGroup $pricingGroup = null;
+
+    // prix « à partir de » en euros, utilisé sans bloc tarifaire
     #[ORM\Column(nullable: true)]
     #[Assert\PositiveOrZero]
     private ?int $price = null;
@@ -731,6 +737,27 @@ class Outing
         $this->equipmentProvidedEn = $equipmentProvidedEn;
 
         return $this;
+    }
+
+    public function getPricingGroup(): ?PricingGroup
+    {
+        return $this->pricingGroup;
+    }
+
+    public function setPricingGroup(?PricingGroup $pricingGroup): self
+    {
+        $this->pricingGroup = $pricingGroup;
+
+        return $this;
+    }
+
+    /**
+     * Prix « à partir de » affiché : le plus petit prix du bloc tarifaire s'il y en a un, sinon le prix saisi.
+     * Null = « Sur devis ».
+     */
+    public function getFromPrice(): ?int
+    {
+        return $this->pricingGroup ? $this->pricingGroup->getMinPrice() : $this->price;
     }
 
     public function getPrice(): ?int

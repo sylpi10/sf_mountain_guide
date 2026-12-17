@@ -29,8 +29,9 @@
 			{% if outing.elevation %}<li>{{ icon('mountain') }} {{ outing.elevationRange }} m D+</li>{% endif %}
 		</ul>
 		<p class="outing-card-price">
-			{% if outing.price %}
-				<span>{% trans %}From{% endtrans %}</span> <strong>{{ outing.price }} €</strong>
+			{% set from_price = outing.fromPrice %}
+			{% if from_price %}
+				<span>{% trans %}From{% endtrans %}</span> <strong>{{ from_price }} €</strong>
 			{% else %}
 				<strong>{% trans %}On quotation{% endtrans %}</strong>
 			{% endif %}

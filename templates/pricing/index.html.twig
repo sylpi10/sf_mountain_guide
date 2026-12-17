@@ -58,32 +58,8 @@
 								{% endif %}
 								<div class="pricing-groups">
 									{% for group in section.groups %}
-										{% set note = (is_en ? group.noteEn : null) ?: group.note %}
-										<div class="pricing-group">
-											{% set group_title = (is_en ? group.titleEn : null) ?: group.title %}
-											{% if group_title %}
-												{# section sans titre : les blocs prennent le niveau h2 (pas de saut de titre h1 -> h3) #}
-												{% set group_tag = section_title ? 'h3' : 'h2' %}
-												<{{ group_tag }} class="pricing-group-title">{{ group_title }}</{{ group_tag }}>
-											{% endif %}
-											<ul>
-												{% for line in group.lines %}
-													{% set label = (is_en ? line.labelEn : null) ?: line.label %}
-													{% set price = (is_en ? line.priceEn : null) ?: line.price %}
-													{% if price %}
-														<li class="pricing-row{{ label ? '' : ' pricing-row-alone' }}">
-															{% if label %}<span class="pricing-row-label">{{ label }}</span>{% endif %}
-															<span class="pricing-row-price">{{ price }}</span>
-														</li>
-													{% elseif label %}
-														<li class="pricing-text">{{ label }}</li>
-													{% endif %}
-												{% endfor %}
-											</ul>
-											{% if note %}
-												<p class="pricing-note">{{ note|nl2br }}</p>
-											{% endif %}
-										</div>
+										{# section sans titre : les blocs prennent le niveau h2 (pas de saut de titre h1 -> h3) #}
+										<twig:PricingBlock :group="group" :headingTag="section_title ? 'h3' : 'h2'" />
 									{% endfor %}
 								</div>
 							</section>

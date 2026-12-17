@@ -3,8 +3,10 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Outing;
+use App\Entity\PricingGroup;
 use App\Enum\OutingLevel;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
@@ -140,7 +142,22 @@ class OutingCrudController extends AbstractCrudController
             TextField::new('meetingPointEn', 'Rendez-vous (EN)')->onlyOnForms(),
 
             FormField::addTab('Prix et matériel'),
-            IntegerField::new('price', 'Prix à partir de (€)')->setHelp('Chiffre seul. Si vide : « Sur devis ».'),
+            AssociationField::new('pricingGroup', 'Bloc tarifaire')
+                ->setFormTypeOptions([
+                    'query_builder' => fn (EntityRepository $repository) => $repository->createQueryBuilder('g')
+                        ->join('g.section', 's')
+                        // hiver en premier
+                        ->addSelect('s', "CASE WHEN s.season = 'winter' THEN 0 ELSE 1 END AS HIDDEN seasonOrder")
+                        ->orderBy('seasonOrder')->addOrderBy('s.position')->addOrderBy('s.id')
+                        ->addOrderBy('g.position')->addOrderBy('g.id'),
+                    'group_by' => fn (PricingGroup $group) => (string) $group->getSection(),
+                    'choice_label' => fn (PricingGroup $group) => $group->getTitle() ?? '(bloc sans titre)',
+                ])
+                ->setHelp('Bloc de la page Tarifs affiché dans la rubrique Prix de la fiche. Le « à partir de » est alors calculé tout seul (plus petit prix du bloc) : les tarifs ne se modifient qu\'une fois, dans Tarifs.')
+                ->setRequired(false)
+                ->onlyOnForms(),
+            IntegerField::new('price', 'Prix à partir de (€)')->setHelp('Utilisé seulement sans bloc tarifaire. Chiffre seul. Si vide : « Sur devis ».')
+                ->formatValue(fn ($value, Outing $outing) => null !== $outing->getFromPrice() ? $outing->getFromPrice().' €' : 'Sur devis'),
             TextField::new('priceNote', 'Précision du prix (FR)')
                 ->setHelp('Ex. : par personne, dès 3 participants / pour le groupe (1 à 4 pers.).')
                 ->onlyOnForms(),

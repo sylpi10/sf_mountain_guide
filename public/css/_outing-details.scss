@@ -256,6 +256,11 @@
     margin: 0 0 1.2rem;
     color: #555c63;
 }
+// bloc de la page Tarifs repris dans la fiche
+.outing-pricing {
+    max-width: 560px;
+    margin: 0 0 1.2rem 14px;
+}
 .outing-practical {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
