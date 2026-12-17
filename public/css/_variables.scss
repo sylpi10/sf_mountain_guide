@@ -23,6 +23,22 @@ $whatsapp-color: #25d366; // vert officiel, texte foncé pour le contraste
 // les images redimensionnées en % y gardent la même taille par rapport au texte
 $reading-width: 830px;
 
+// ---------- typographie ----------
+// polices : Graduate pour le h1 (bandeau), Share Tech pour les titres h2/h3, police système pour le texte
+$font-display: "Graduate", sans-serif;
+$font-title: "Share Tech", sans-serif; // une seule graisse : jamais de font-weight > 400 (faux gras)
+// échelle des tailles
+$fs-xs: 0.78rem; // petits libellés en majuscules (eyebrow)
+$fs-sm: 0.9rem; // texte secondaire : fil d'Ariane, infos des cartes, notes
+$fs-body: 1.05rem; // texte courant des fiches
+$fs-lead: 1.2rem; // accroche
+$fs-h2: 2rem; // titres de section
+$fs-h2-mobile: 1.5rem;
+$fs-h3: 1.5rem; // titres de bloc (accordéons, sous-sections)
+$fs-h4: 1.2rem; // sous-titres et titres des cartes
+$lh-text: 1.7; // interligne des textes longs
+$text-muted: #555c63; // gris secondaire (contraste ≥ 4.5:1 sur fond clair)
+
 // transitions
 $transition-fast: 0.25s ease;
 $transition-base: 0.4s ease;
@@ -123,4 +139,43 @@ $cards-mobile: 768px;
         width: 40px;
         border-top: double 3px $accent-color;
     }
+}
+
+// ---------- mixins typographiques ----------
+// titre de section (h2) : Share Tech en majuscules, encadré de traits orange
+@mixin section-title {
+    @include title-dashes;
+    font-family: $font-title;
+    font-size: $fs-h2;
+    font-weight: 400;
+    text-transform: uppercase;
+    @media screen and (max-width: 640px) {
+        font-size: $fs-h2-mobile;
+        &::before,
+        &::after {
+            width: 20px;
+        }
+    }
+}
+// titre de bloc (accordéons, sous-sections)
+@mixin block-title {
+    font-family: $font-title;
+    font-size: $fs-h3;
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+// sous-titre (h3 dans un bloc, titres des cartes)
+@mixin sub-title {
+    font-family: $font-title;
+    font-size: $fs-h4;
+    font-weight: 400;
+    line-height: 1.3;
+}
+// petit libellé en majuscules au-dessus d'une valeur
+@mixin eyebrow {
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }

@@ -16,8 +16,8 @@
 .activities-intro {
     max-width: 780px;
     margin: 0 auto 3.5rem;
-    font-size: 1.15rem;
-    line-height: 1.7;
+    font-size: $fs-lead;
+    line-height: 1.6;
     text-align: center;
 }
 
@@ -75,7 +75,8 @@
         z-index: 1;
         margin: -0.5rem 0 1rem -32px;
         transform: translateX(-50%);
-        font-size: 1.4rem;
+        font-size: $fs-h3;
+        font-weight: 400;
         text-transform: uppercase;
         a {
             color: #fff;
@@ -100,15 +101,15 @@
     }
 }
 .activity-teaser {
-    font-size: 1.08rem;
-    line-height: 1.6;
+    font-size: $fs-body;
+    line-height: $lh-text;
 }
 
 .activities-cta {
     margin-top: 3.5rem;
     text-align: center;
     p {
-        font-size: 1.15rem;
+        font-size: $fs-body;
         margin: 0;
     }
 }
@@ -146,7 +147,6 @@
             align-self: center;
             margin: -26px 0 1rem;
             transform: none;
-            font-size: 1.5rem;
         }
     }
 }
@@ -181,9 +181,6 @@
     }
 }
 .activities-group-title {
-    @include title-dashes;
+    @include section-title;
     margin-bottom: 2.5rem;
-    font-family: "Share Tech", sans-serif;
-    font-size: 2rem;
-    text-transform: uppercase;
 }

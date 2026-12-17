@@ -83,6 +83,7 @@
             }
         }
         h1 {
+            font-family: $font-display;
             font-size: clamp(2rem, 4.5vw, 3.2rem);
             text-transform: uppercase;
             color: #fff;
@@ -92,7 +93,7 @@
 .outing-teaser {
     max-width: 720px;
     margin: 0 0 1.6rem;
-    font-size: 1.2rem;
+    font-size: $fs-lead;
     line-height: 1.6;
     // fiche activité : sous le titre de section centré
     .outings-section > & {
@@ -127,12 +128,9 @@
         fill: $base-color;
     }
     small {
+        @include eyebrow;
         display: block;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: #6c757d;
+        color: $text-muted; // #6c757d n'atteignait pas 4.5:1
     }
 }
 .level-gauge {
@@ -159,6 +157,10 @@
     padding-top: 50px;
     padding-bottom: 30px;
 }
+// tout le texte de la fiche (description, infos pratiques, listes) à la même taille
+.outing-main {
+    font-size: $fs-body;
+}
 // grand écran : le contenu garde le bord gauche du bandeau des chiffres clés (1124px centrés)
 // et l'encart de réservation sort de ce cadre, dans la marge de droite ; le contenu s'élargit d'autant
 @media screen and (min-width: 1200px) {
@@ -174,8 +176,26 @@
 .outing-content {
     margin-top: 0;
     // max-width: $reading-width; // lignes de texte lisibles même quand la colonne s'élargit
-    font-size: 1.08rem;
+    font-size: $fs-body;
+    line-height: $lh-text;
     @include ck-images;
+    // titres saisis dans CKEditor : même rendu sur la page activité (h2) et la fiche sortie (h3),
+    // un cran sous les titres de bloc (accordéons) pour garder la hiérarchie
+    h2,
+    h3 {
+        @include sub-title;
+        font-size: 1.35rem;
+        margin: 2rem 0 0.75rem;
+        color: $second-color;
+    }
+    h4 {
+        @include sub-title;
+        font-size: $fs-body;
+        margin: 1.5rem 0 0.5rem;
+    }
+    > :first-child {
+        margin-top: 0;
+    }
 }
 // ---------- accordéons (<details>) ----------
 .outing-accordions {
@@ -218,17 +238,17 @@
     &[open] summary::after {
         transform: translateY(-25%) rotate(-135deg);
     }
-    h2 {
+    // > : ne touche pas aux titres de la description (CKEditor)
+    > summary h2 {
+        @include block-title;
         display: inline;
         margin: 0;
-        font-family: "Share Tech", sans-serif;
-        font-size: 1.6rem;
-        text-transform: uppercase;
         transition: color $transition-fast;
     }
-    h3 {
-        font-size: 1.05rem;
+    .outing-columns h3 {
+        @include sub-title;
         margin-bottom: 0.6rem;
+        color: $second-color;
     }
     // ouverture animée sur les navigateurs récents, instantanée ailleurs
     interpolate-size: allow-keywords;
@@ -248,13 +268,13 @@
 }
 .outing-price {
     margin: 0 0 0.4rem;
-    font-family: "Share Tech", sans-serif;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: $font-title;
+    font-size: $fs-h3;
 }
 .outing-price-note {
     margin: 0 0 1.2rem;
-    color: #555c63;
+    font-size: $fs-sm;
+    color: $text-muted;
 }
 // bloc de la page Tarifs repris dans la fiche
 .outing-pricing {
@@ -272,10 +292,8 @@
         background-color: $bg-soft;
     }
     dt {
-        font-size: 0.8rem;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: #555c63; // #6c757d = 4.3:1 sur le fond gris clair
+        @include eyebrow;
+        color: $text-muted; // #6c757d = 4.3:1 sur le fond gris clair
     }
     dd {
         margin: 4px 0 0;
@@ -346,11 +364,8 @@
         }
     }
     .outing-booking-title {
+        @include eyebrow;
         margin: 0 0 0.6rem;
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-        text-transform: uppercase;
         opacity: 0.8;
     }
     .outing-booking-phone {
@@ -358,7 +373,7 @@
         align-items: center;
         gap: 10px;
         color: #fff;
-        font-family: "Share Tech", sans-serif;
+        font-family: $font-title;
         font-size: 1.7rem;
         white-space: nowrap;
         text-decoration: none;
@@ -516,7 +531,7 @@
         }
         small {
             margin-bottom: 2px;
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             letter-spacing: 0.5px;
         }
         .level-gauge {
@@ -533,16 +548,6 @@
             padding-top: 12px;
             border-top: 1px solid $border-soft;
             text-align: left;
-        }
-    }
-    .season-highlight h2,
-    .season-outings h2,
-    .outings-section > h2,
-    .activities-group-title {
-        font-size: 1.5rem;
-        &::before,
-        &::after {
-            width: 20px;
         }
     }
 }
@@ -562,8 +567,9 @@
             height: 18px;
         }
         small {
-            font-size: 0.56rem;
+            font-size: 0.68rem; // plancher de lisibilité (0.56rem avant)
             letter-spacing: 0;
+            overflow-wrap: anywhere;
         }
         .level-gauge {
             gap: 2px;

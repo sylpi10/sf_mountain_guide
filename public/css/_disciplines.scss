@@ -129,7 +129,7 @@
     margin: 0;
     padding: 18px 22px 8px;
     flex-grow: 1; // aligne les liens « Voir le détail » des cartes d'une même ligne
-    font-size: 0.95rem;
+    font-size: $fs-sm;
     line-height: 1.4;
 
     li {

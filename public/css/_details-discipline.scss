@@ -59,7 +59,6 @@
             padding: 30px;
             display: flex;
             flex-direction: column;
-            font-family: "montserrat";
             font-size: 1.2rem;
             backdrop-filter: blur(5px);
             color: #000;
@@ -91,7 +90,6 @@
 /* banner on the right with details */
 .info-details {
     padding: 30px 14px;
-    font-family: "montserrat";
     width: 300px;
     // en haut de la page (et non plus fixe) : ne recouvre pas la liste des sorties en dessous
     position: absolute;
