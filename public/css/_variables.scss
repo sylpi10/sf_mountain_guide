@@ -172,6 +172,14 @@ $cards-mobile: 768px;
     font-weight: 400;
     line-height: 1.3;
 }
+// sous-titre dans un texte (Sous-titre de CKEditor, « Le prix comprend ») : police du texte en gras,
+// pour se distinguer nettement des titres en Share Tech
+@mixin minor-title {
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
 // petit libellé en majuscules au-dessus d'une valeur
 @mixin eyebrow {
     font-size: $fs-xs;

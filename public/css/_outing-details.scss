@@ -179,21 +179,24 @@
     font-size: $fs-body;
     line-height: $lh-text;
     @include ck-images;
-    // titres saisis dans CKEditor : même rendu sur la page activité (h2) et la fiche sortie (h3),
-    // un cran sous les titres de bloc (accordéons) pour garder la hiérarchie
+    // titres saisis dans CKEditor, un cran sous les titres de bloc (accordéons) :
+    // Titre = h2 sur la page activité, h3 dans la fiche sortie (sous le h2 de l'accordéon) → Share Tech ;
+    // Sous-titre = h3 sur la page activité, h4 dans la fiche sortie → police du texte en gras
     h2,
-    h3 {
+    .outing-block & h3 {
         @include sub-title;
-        font-size: 1.35rem;
-        margin: 2rem 0 0.75rem;
+        margin: 2.2rem 0 0.75rem;
+        font-size: 1.4rem;
         color: $second-color;
     }
+    h3,
     h4 {
-        @include sub-title;
-        font-size: $fs-body;
-        margin: 1.5rem 0 0.5rem;
+        @include minor-title;
+        margin: 1.6rem 0 0.4rem;
+        color: $second-color;
     }
-    > :first-child {
+    // classe doublée : passe devant les marges des titres ci-dessus
+    &#{&} > :first-child {
         margin-top: 0;
     }
 }
@@ -246,7 +249,7 @@
         transition: color $transition-fast;
     }
     .outing-columns h3 {
-        @include sub-title;
+        @include minor-title;
         margin-bottom: 0.6rem;
         color: $second-color;
     }
