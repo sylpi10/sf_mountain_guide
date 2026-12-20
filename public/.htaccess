@@ -76,3 +76,21 @@ DirectoryIndex index.php
 <files *.html>
 Header set X-Robots-Tag "index,follow"
 </files>
+
+<IfModule mod_headers.c>
+    # En-têtes de sécurité, sur toutes les réponses (pages Symfony comprises, même en erreur)
+    # - interdit d'afficher le site dans une iframe d'un autre domaine (clickjacking)
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # - le navigateur ne devine pas le type d'un fichier (un .jpg piégé ne sera pas exécuté comme script)
+    Header always set X-Content-Type-Options "nosniff"
+    # - les autres sites ne voient que le domaine d'origine, pas l'URL complète
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # - HTTPS obligatoire pendant 1 an (le navigateur ne tente plus jamais http://)
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+
+    # Fichiers compilés par AssetMapper (/assets/style-9Jn4rGU.css...) : leur nom change à chaque
+    # modification, on peut donc les garder en cache 1 an sans jamais servir une vieille version
+    <If "%{REQUEST_URI} =~ m#^/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
