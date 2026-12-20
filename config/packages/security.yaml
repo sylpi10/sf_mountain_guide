@@ -4,7 +4,6 @@ security:
         App\Entity\User:
             algorithm: auto
     providers:
-        users_in_memory: { memory: null }
         in_database:
             entity:
                 class: App\Entity\User
@@ -26,6 +25,14 @@ security:
                 login_path: login
                 check_path: login
                 success_handler: App\Security\LoginSuccessHandler
+                # vérifie le champ caché _csrf_token du formulaire (token 'authenticate')
+                enable_csrf: true
+
+            # anti brute-force : 5 essais ratés max par couple identifiant+IP sur 15 min
+            # (et 25 par IP tous identifiants confondus)
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
             # possibility to change with email & pw with:
             # username_parameter: email
             # password_parameter: password

@@ -43,7 +43,7 @@
 					<input type="password" required name="_password" id="_password" autocomplete="current-password" class="form-control">
 				</div>
 
-				<input type="hidden" name="token" value="{{ csrf_token('authenticate') }}"/>
+				<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}"/>
 				<input type="submit" value="{% trans %} Login {% endtrans %}" class="btn login"/>
 			</form>
 		</div>
