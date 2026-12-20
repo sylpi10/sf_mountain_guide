@@ -130,7 +130,7 @@ class Discipline
      * @var Collection<int, Outing>
      */
     #[ORM\OneToMany(targetEntity: Outing::class, mappedBy: 'discipline')]
-    #[ORM\OrderBy(['position' => 'ASC', 'id' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending])]
     private Collection $outings;
 
     /**

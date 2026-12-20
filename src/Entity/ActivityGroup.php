@@ -38,7 +38,7 @@ class ActivityGroup
      * @var Collection<int, Discipline>
      */
     #[ORM\OneToMany(targetEntity: Discipline::class, mappedBy: 'activityGroup')]
-    #[ORM\OrderBy(['position' => 'ASC', 'id' => 'ASC'])]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending])]
     private Collection $disciplines;
 
     public function __construct()

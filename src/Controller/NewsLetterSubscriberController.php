@@ -14,6 +14,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\UriSigner;
@@ -45,7 +46,9 @@ class NewsLetterSubscriberController extends AbstractController
         private FailureAlerter $alerter,
         private UriSigner $uriSigner,
         private AltchaVerifier $altcha,
+        #[Target('newsletter_ip')]
         private RateLimiterFactoryInterface $newsletterIpLimiter,
+        #[Target('newsletter_global')]
         private RateLimiterFactoryInterface $newsletterGlobalLimiter,
         // expéditeur = le compte du MAILER_DSN (SPF/DMARC)
         private string $mailerFrom,
