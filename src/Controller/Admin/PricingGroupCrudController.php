@@ -35,7 +35,7 @@ class PricingGroupCrudController extends AbstractCrudController
 
     public function configureAssets(Assets $assets): Assets
     {
-        return $assets->addCssFile('css/admin-pricing.css');
+        return $assets->addCssFile('styles/admin-pricing.css');
     }
 
     public function configureFilters(Filters $filters): Filters

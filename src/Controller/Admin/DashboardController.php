@@ -41,11 +41,11 @@ class DashboardController extends AbstractDashboardController
     public function configureAssets(): Assets
     {
         return parent::configureAssets()
-            ->addCssFile('css/admin-translate.css')
-            ->addCssFile('css/admin-focal-point.css')
-            ->addJsFile('js/admin-translate.js')
-            ->addJsFile('js/admin-focal-point.js')
-            ->addJsFile('js/admin-form-errors.js');
+            ->addCssFile('styles/admin-translate.css')
+            ->addCssFile('styles/admin-focal-point.css')
+            ->addJsFile('admin/admin-translate.js')
+            ->addJsFile('admin/admin-focal-point.js')
+            ->addJsFile('admin/admin-form-errors.js');
     }
 
     public function configureMenuItems(): iterable

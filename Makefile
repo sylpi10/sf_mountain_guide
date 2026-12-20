@@ -25,8 +25,6 @@ RSYNC_EXCLUDES = \
 	--exclude '/public/bundles/' \
 	--exclude '/public/uploads/' \
 	--exclude '/public/assets/' \
-	--exclude '/public/css/style.css.map' \
-	--exclude '/public/css/admin-editor.css.map' \
 	--exclude '/.env.local' \
 	--exclude '/.env.local.php' \
 	--exclude '/.env.*.local' \
@@ -42,7 +40,7 @@ RSYNC_EXCLUDES = \
 
 # Dossiers de code envoyés en miroir exact : un fichier supprimé en local (ex. config d'un
 # bundle retiré) l'est aussi sur le serveur, sinon cache:clear plante
-MIRROR_DIRS = config src templates translations migrations
+MIRROR_DIRS = assets config src templates translations migrations
 
 # Le backup passe avant tout : s'il échoue, le déploiement s'arrête.
 deploy: check-deploy backup build-front

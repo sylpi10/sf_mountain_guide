@@ -106,7 +106,9 @@
 		<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 		<link rel="manifest" href="{{ asset('site.webmanifest') }}">
 		<meta name="theme-color" content="#0b0b25">
-		<link rel="stylesheet" href="{{asset('css/style.css')}}"> {% block stylesheets %}{% endblock %}
+		{# AssetMapper : URL avec empreinte (style-xxxx.css), nouvelle à chaque modification → jamais d'ancien CSS en cache après un déploiement.
+		   turbo-track : si le CSS a changé, la navigation Turbo recharge la page entière au lieu de garder l'ancien <head> #}
+		<link rel="stylesheet" href="{{ asset('styles/style.css') }}" data-turbo-track="reload"> {% block stylesheets %}{% endblock %}
 		{# Turbo : fondu entre les pages (navigateurs compatibles View Transitions) #}
 		<meta name="view-transition" content="same-origin">
 		{% block importmap %}{{ importmap('app') }}{% endblock %}

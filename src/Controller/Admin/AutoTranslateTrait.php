@@ -9,7 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 
 /**
  * Bouton « Traduire en anglais » sur les pages Créer / Modifier d'un CRUD déclaré dans TranslationMap.
- * Le clic est géré par public/js/admin-translate.js (chargé par le DashboardController).
+ * Le clic est géré par assets/admin/admin-translate.js (chargé par le DashboardController).
  */
 trait AutoTranslateTrait
 {

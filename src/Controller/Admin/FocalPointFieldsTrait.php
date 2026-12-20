@@ -5,7 +5,7 @@ namespace App\Controller\Admin;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 
 /**
- * Champs « point focal » (X / Y en %) d'une photo. public/js/admin-focal-point.js les repère
+ * Champs « point focal » (X / Y en %) d'une photo. assets/admin/admin-focal-point.js les repère
  * grâce aux attributs data-focus-* et ajoute sous la photo l'aperçu cliquable et les recadrages.
  */
 trait FocalPointFieldsTrait

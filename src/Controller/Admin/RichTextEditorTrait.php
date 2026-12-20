@@ -11,15 +11,15 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
  */
 trait RichTextEditorTrait
 {
-    // CKEditor 5 (public/vendor/ckeditor5, copié par `npm install`), initialisé par js/admin-editor.js
+    // CKEditor 5 (public/vendor/ckeditor5, copié par `npm install`), initialisé par assets/admin/admin-editor.js
     public function configureAssets(Assets $assets): Assets
     {
         return $assets
             ->addCssFile('vendor/ckeditor5/ckeditor5.css')
-            ->addCssFile('css/admin-editor.css')
+            ->addCssFile('styles/admin-editor.css')
             ->addJsFile('vendor/ckeditor5/ckeditor5.umd.js')
             ->addJsFile('vendor/ckeditor5/translations/fr.umd.js')
-            ->addJsFile('js/admin-editor.js');
+            ->addJsFile('admin/admin-editor.js');
     }
 
     // $required : repère « obligatoire » sur le libellé (le NotBlank de l'entité fait la vraie vérification)
