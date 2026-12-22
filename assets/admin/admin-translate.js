@@ -107,6 +107,8 @@ function getValue(field) {
 
 function setValue(field, value) {
     if (field.ckeditor) {
+        // champ anglais resté en mode HTML : retour au mode visuel, sinon la zone de code garderait l'ancien texte
+        field.ckeditor.plugins.get('SourceEditing').isSourceEditingMode = false;
         field.ckeditor.setData(value);
     } else if (trixOf(field)) {
         trixOf(field).editor.loadHTML(value);

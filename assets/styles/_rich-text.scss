@@ -1,0 +1,19 @@
+@use "variables" as *;
+
+// Textes saisis dans l'éditeur de l'admin : même rendu sur toutes les pages (blog, activités, sorties, FAQ…).
+// Les règles sont dans le mixin rich-text (_variables.scss), partagé avec l'éditeur.
+// Classe doublée : passe devant les h2 / p propres à chaque page (.pricing-page h2, .article-details p…).
+.rich-text.rich-text {
+    @include ck-images;
+    &:not(.rich-text--nested) {
+        @include rich-text;
+    }
+    // texte déjà placé sous un h2 (fiche sortie, FAQ) : balises décalées d'un cran, même apparence
+    &.rich-text--nested {
+        @include rich-text("h3", "h4", "h5");
+    }
+    .table,
+    .media {
+        margin: 1.25rem 0;
+    }
+}

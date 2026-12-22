@@ -1,4 +1,4 @@
-// Éditeur riche des articles (admin) : CKEditor 5, licence GPL, servi depuis public/vendor/ckeditor5
+// Éditeur riche de l'admin : CKEditor 5, licence GPL, servi depuis public/vendor/ckeditor5
 document.addEventListener('DOMContentLoaded', () => {
     const {
         ClassicEditor, Essentials, Paragraph, Heading, Bold, Italic, Underline, Strikethrough,
@@ -29,13 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 ],
                 shouldNotGroupWhenFull: true,
             },
-            // le titre de l'article est déjà le h1 de la page : intertitres en h2 / h3
+            // le titre de la page est déjà le h1 : intertitres en h2 / h3 / h4
             heading: {
                 options: [
                     { model: 'paragraph', title: 'Paragraphe', class: 'ck-heading_paragraph' },
                     // upcastAlso : les <h1> des anciens articles (CKEditor 4) deviennent des titres h2
-                    { model: 'heading2', view: 'h2', title: 'Titre', class: 'ck-heading_heading2', upcastAlso: ['h1'] },
-                    { model: 'heading3', view: 'h3', title: 'Sous-titre', class: 'ck-heading_heading3' },
+                    { model: 'heading2', view: 'h2', title: 'Titre (H2)', class: 'ck-heading_heading2', upcastAlso: ['h1'] },
+                    { model: 'heading3', view: 'h3', title: 'Sous-titre (H3)', class: 'ck-heading_heading3' },
+                    { model: 'heading4', view: 'h4', title: 'Petit titre (H4)', class: 'ck-heading_heading4', upcastAlso: ['h5', 'h6'] },
                 ],
             },
             image: {

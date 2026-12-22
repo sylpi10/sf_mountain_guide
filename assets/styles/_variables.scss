@@ -19,7 +19,7 @@ $accent-color-dark: #e8890a;
 $accent-text: #a85400;
 $whatsapp-color: #25d366; // vert officiel, texte foncé pour le contraste
 
-// largeur de lecture des textes écrits avec CKEditor (blog, pages secteurs), reprise par l'éditeur de l'admin :
+// largeur de lecture des textes écrits avec CKEditor, reprise par l'éditeur de l'admin :
 // les images redimensionnées en % y gardent la même taille par rapport au texte
 $reading-width: 830px;
 
@@ -36,7 +36,7 @@ $fs-h2: 2rem; // titres de section
 $fs-h2-mobile: 1.5rem;
 $fs-h3: 1.5rem; // titres de bloc (accordéons, sous-sections)
 $fs-h4: 1.2rem; // sous-titres et titres des cartes
-$lh-text: 1.7; // interligne des textes longs
+$lh-text: 1.6; // interligne des textes longs
 $text-muted: #555c63; // gris secondaire (contraste ≥ 4.5:1 sur fond clair)
 
 // transitions
@@ -172,13 +172,117 @@ $cards-mobile: 768px;
     font-weight: 400;
     line-height: 1.3;
 }
-// sous-titre dans un texte (Sous-titre de CKEditor, « Le prix comprend ») : police du texte en gras,
+// petit titre dans un texte (Petit titre de CKEditor, « Le prix comprend ») : police du texte en gras,
 // pour se distinguer nettement des titres en Share Tech
 @mixin minor-title {
     font-family: inherit;
     font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.4;
+}
+// ---------- textes saisis dans l'éditeur de l'admin (CKEditor) ----------
+// Une seule définition pour toutes les pages (_rich-text.scss) ET pour l'éditeur (admin-editor.scss).
+// $h2 / $h3 / $h4 : balises qui portent les niveaux Titre / Sous-titre / Petit titre de l'éditeur
+// (décalées d'un cran quand le texte est déjà sous un h2 de la page, voir le filtre Twig rich_text)
+@mixin rich-text($h2: "h2", $h3: "h3", $h4: "h4") {
+    font-size: $fs-body;
+    line-height: $lh-text;
+    overflow-wrap: break-word;
+
+    #{$h2},
+    #{$h3},
+    #{$h4} {
+        color: $second-color;
+        letter-spacing: normal;
+        text-align: left; // un alignement choisi dans l'éditeur (style en ligne) reste prioritaire
+        text-transform: none;
+        // titre collé avec du gras (ChatGPT) : pas de faux gras en Share Tech
+        strong {
+            font-weight: inherit;
+        }
+    }
+    #{$h2} {
+        margin: 2rem 0 0.6rem;
+        font-family: $font-title;
+        font-size: 1.6rem;
+        font-weight: 400;
+        line-height: 1.2;
+    }
+    #{$h3} {
+        margin: 1.5rem 0 0.4rem;
+        font-family: $font-title;
+        font-size: 1.3rem;
+        font-weight: 400;
+        line-height: 1.3;
+    }
+    #{$h4} {
+        @include minor-title;
+        margin: 1.2rem 0 0.3rem;
+    }
+    p {
+        display: block;
+        margin: 0 0 0.75rem;
+        padding: 0;
+    }
+    ul,
+    ol {
+        margin: 0 0 0.75rem;
+        padding-left: 1.5rem;
+    }
+    li {
+        margin-bottom: 0.25rem;
+        > p,
+        > ul,
+        > ol {
+            margin-bottom: 0;
+        }
+        > ul,
+        > ol {
+            margin-top: 0.25rem;
+        }
+    }
+    a {
+        color: $base-color;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    blockquote {
+        margin: 1.25rem 0;
+        padding: 0.5rem 1.25rem;
+        border-left: 4px solid $base-color;
+        background-color: $bg-soft;
+        font-style: italic;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        td,
+        th {
+            padding: 0.5rem;
+            border: 1px solid #dee2e6;
+        }
+    }
+    hr {
+        width: 100%;
+        margin: 1.5rem 0;
+        background-color: #ccc;
+        opacity: 1;
+    }
+    > :first-child {
+        margin-top: 0;
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
+
+    @media screen and (max-width: 640px) {
+        #{$h2} {
+            font-size: 1.4rem;
+        }
+        #{$h3} {
+            font-size: 1.2rem;
+        }
+    }
 }
 // petit libellé en majuscules au-dessus d'une valeur
 @mixin eyebrow {

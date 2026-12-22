@@ -57,9 +57,9 @@
 							<img class="article-cover" src="{{ cover.src }}" {% if cover.srcset %}srcset="{{ cover.srcset }}" sizes="(max-width: 860px) 100vw, 830px"{% endif %} {% if cover.width %}width="{{ cover.width }}" height="{{ cover.height }}"{% endif %} alt="{{ (locale == 'en' and article.englishTitle ? article.englishTitle : article.title)|title }}" fetchpriority="high" decoding="async">
 						{% endif %}
 						{% if locale == 'fr' %}
-							<div class="article-body">{{article.content|replace({'<h1>': '<h2>', '</h1>': "</h2>"})|img_alt|raw }}</div>
+							<div class="article-body rich-text">{{article.content|rich_text }}</div>
 						{% else %}
-							<div class="article-body">{{article.englishContent|replace({'<h1>': '<h2>', '</h1>': "</h2>"})|img_alt|raw }}</div>
+							<div class="article-body rich-text">{{article.englishContent|rich_text }}</div>
 						{% endif %}
 
 					{% endif %}

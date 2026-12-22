@@ -24,6 +24,23 @@ class TextExtensionTest extends TestCase
         self::assertSame($expected, new TextExtension()->plainText($html));
     }
 
+    public static function richTextProvider(): iterable
+    {
+        yield 'null' => [null, 2, ''];
+        yield 'niveaux conservés' => ['<h2>A</h2><h3>B</h3><h4>C</h4>', 2, '<h2>A</h2><h3>B</h3><h4>C</h4>'];
+        yield 'ancien h1 passé en h2' => ['<h1>A</h1>', 2, '<h2>A</h2>'];
+        yield 'décalage sans confondre les niveaux' => ['<h2>A</h2><h3>B</h3><h4>C</h4>', 3, '<h3>A</h3><h4>B</h4><h5>C</h5>'];
+        yield 'titre avec attribut' => ['<h2 style="text-align:center;">A</h2>', 3, '<h3 style="text-align:center;">A</h3>'];
+        yield 'hr intact' => ['<hr><p>A</p>', 3, '<hr><p>A</p>'];
+        yield 'alt ajouté si absent' => ['<img src="a.webp"><img src="b.webp" alt="Pic">', 2, '<img alt="" src="a.webp"><img src="b.webp" alt="Pic">'];
+    }
+
+    #[DataProvider('richTextProvider')]
+    public function testRichText(?string $html, int $topLevel, string $expected): void
+    {
+        self::assertSame($expected, new TextExtension()->richText($html, $topLevel));
+    }
+
     public function testPlainTextIsTruncatedWithEllipsis(): void
     {
         $text = new TextExtension()->plainText('<p>'.str_repeat('é', 50).'</p>', 10);

@@ -66,10 +66,8 @@
         content: "−";
     }
 }
-.faq-answer.legal-content {
-    margin: 0;
+.faq-answer {
     padding-bottom: 1rem;
-    @include ck-images;
 }
 .faq-empty,
 .faq-contact {

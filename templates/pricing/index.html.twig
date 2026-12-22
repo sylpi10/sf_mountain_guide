@@ -22,7 +22,7 @@
 
 			{% set content = pricing ? ((is_en ? pricing.contentEn : null) ?: pricing.content) : null %}
 			{% if content %}
-				<div class="pricing-intro">{{ content|raw }}</div>
+				<div class="pricing-intro rich-text">{{ content|rich_text }}</div>
 			{% endif %}
 
 			{# onglets hiver / été ; sans JS, seul l'onglet de la saison en cours est visible #}

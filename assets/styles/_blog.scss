@@ -248,61 +248,11 @@
     border-radius: 12px;
 }
 
-// intertitres du texte de l'article (h1 de l'éditeur passés en h2), après la règle ci-dessus
-.article-details h2 {
-    font-size: 1.6rem;
-}
-
-// texte de l'article écrit avec CKEditor 5 (admin) : paragraphes, intertitres, images, citations…
+// texte de l'article : apparence commune dans _rich-text.scss
 .article-body {
     margin-top: 30px;
-    font-size: 1.1rem;
-    line-height: 1.7;
-    overflow-wrap: break-word;
 
-    p {
-        display: block;
-        padding: 0;
-        margin: 0 0 1rem;
-    }
-    h2 {
-        margin: 2.5rem 0 1rem;
-    }
-    h3 {
-        font-size: 1.3rem;
-        margin: 2rem 0 0.75rem;
-    }
-    a {
-        color: $base-color;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-    }
-    blockquote {
-        margin: 1.5rem 0;
-        padding: 0.5rem 1.25rem;
-        border-left: 4px solid $base-color;
-        background-color: $bg-soft;
-        font-style: italic;
-    }
-    table {
-        width: 100%;
-        margin: 1.5rem 0;
-        border-collapse: collapse;
-        td,
-        th {
-            padding: 0.5rem;
-            border: 1px solid #dee2e6;
-        }
-    }
-    hr {
-        width: 100%;
-        margin: 2rem 0;
-        background-color: #ccc;
-        opacity: 1;
-    }
-
-    @include ck-images;
-
+    // tailles de l'ancien éditeur (CKEditor 4)
     .text-tiny {
         font-size: 0.7em;
     }
@@ -311,11 +261,6 @@
     }
     .text-big {
         font-size: 1.4em;
-    }
-
-    // vidéos YouTube / Vimeo (mediaEmbed, aperçu enregistré dans le HTML)
-    figure.media {
-        margin: 1.5rem 0;
     }
 }
 

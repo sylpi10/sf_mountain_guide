@@ -10,11 +10,17 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class LegalPageCrudController extends AbstractCrudController
 {
+    use RichTextEditorTrait;
+
+    public function __construct(private CsrfTokenManagerInterface $csrfTokenManager)
+    {
+    }
+
     public static function getEntityFqcn(): string
     {
         return LegalPage::class;
@@ -43,8 +49,8 @@ class LegalPageCrudController extends AbstractCrudController
             TextField::new('title', 'Titre (FR)'),
             TextField::new('titleEn', 'Titre (EN)')->onlyOnForms(),
             BooleanField::new('isPublished', 'Publiée'),
-            TextEditorField::new('content', 'Contenu (FR)')->onlyOnForms(),
-            TextEditorField::new('contentEn', 'Contenu (EN)')
+            $this->richTextField('content', 'Contenu (FR)')->onlyOnForms(),
+            $this->richTextField('contentEn', 'Contenu (EN)')
                 ->setHelp('Si vide, le contenu FR est affiché.')
                 ->onlyOnForms(),
             DateTimeField::new('updatedAt', 'Modifiée le')->hideOnForm(),

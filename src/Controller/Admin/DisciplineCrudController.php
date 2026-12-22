@@ -20,21 +20,18 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use EasyCorp\Bundle\EasyAdminBundle\Router\CrudUrlGenerator;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class DisciplineCrudController extends AbstractCrudController
 {
     use AutoTranslateTrait;
     use FocalPointFieldsTrait;
+    use RichTextEditorTrait;
 
-    // private $adminUrlGenerator;
-
-    // public function __construct(EntityManagerInterface $entityManager, CrudUrlGenerator $crudUrlGenerator, AdminUrlGenerator $adminUrlGenerator)
-    // {
-    //     $this->entityManager = $entityManager;
-    //     $this->crudUrlGenerator = $crudUrlGenerator;
-    //     $this->adminUrlGenerator = $adminUrlGenerator;
-    // }
+    public function __construct(private CsrfTokenManagerInterface $csrfTokenManager)
+    {
+    }
 
     public static function getEntityFqcn(): string
     {
@@ -78,11 +75,10 @@ class DisciplineCrudController extends AbstractCrudController
                 ->setNumOfRows(3)
                 ->setMaxLength(255)
                 ->onlyOnForms(),
-            TextEditorField::new('content', 'Présentation de l\'activité')
-                ->setRequired(false)
+            $this->richTextField('content', 'Présentation de l\'activité')
                 ->setHelp('Texte d\'introduction de la page, au-dessus de la liste des sorties.')
                 ->onlyOnForms(),
-            TextEditorField::new('englishContent', 'Présentation en anglais')->onlyOnForms(),
+            $this->richTextField('englishContent', 'Présentation en anglais')->onlyOnForms(),
 
             FormField::addFieldset('Infos générales (facultatif)')
                 ->setHelp('Résumé affiché à côté de la présentation. Les détails (prix, durée…) se renseignent désormais dans chaque sortie.')

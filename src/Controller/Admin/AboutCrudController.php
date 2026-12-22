@@ -7,11 +7,17 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class AboutCrudController extends AbstractCrudController
 {
+    use RichTextEditorTrait;
+
+    public function __construct(private CsrfTokenManagerInterface $csrfTokenManager)
+    {
+    }
+
     public static function getEntityFqcn(): string
     {
         return About::class;
@@ -30,12 +36,12 @@ class AboutCrudController extends AbstractCrudController
         return [
             TextField::new('whoTitle', 'Titre'),
             TextField::new('whoEnglishTitle', 'Titre anglais'),
-            TextEditorField::new('whoText', 'Texte'),
-            TextEditorField::new('whoEnglishText', 'Texte anglais')->onlyOnForms(),
+            $this->richTextField('whoText', 'Texte'),
+            $this->richTextField('whoEnglishText', 'Texte anglais')->onlyOnForms(),
             TextField::new('whyTitle', 'Titre Pourquoi'),
             TextField::new('whyEnglishTitle', 'Titre anglais Pourquoi')->onlyOnForms(),
-            TextEditorField::new('whyText', 'Texte pourquoi'),
-            TextEditorField::new('whyEnglishText', 'Texte anglais pourquoi')->onlyOnForms(),
+            $this->richTextField('whyText', 'Texte pourquoi'),
+            $this->richTextField('whyEnglishText', 'Texte anglais pourquoi')->onlyOnForms(),
         ];
     }
 

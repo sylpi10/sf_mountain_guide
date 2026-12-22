@@ -55,8 +55,8 @@
 						{# <details> : ouvert/fermé sans JS, réponse présente dans le HTML (lue par Google) #}
 						<details class="faq-item" id="question-{{ faq.id }}">
 							<summary>{{ faq.questionFor(locale) }}</summary>
-							<div class="faq-answer legal-content">
-								{{ faq.answerFor(locale)|img_alt|raw }}
+							<div class="faq-answer rich-text rich-text--nested">
+								{{ faq.answerFor(locale)|rich_text(3) }}
 							</div>
 						</details>
 					{% endfor %}

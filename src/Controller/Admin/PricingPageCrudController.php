@@ -11,15 +11,21 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 class PricingPageCrudController extends AbstractCrudController
 {
+    use RichTextEditorTrait;
+
     private const MONTHS = [
         'janvier' => 1, 'février' => 2, 'mars' => 3, 'avril' => 4, 'mai' => 5, 'juin' => 6,
         'juillet' => 7, 'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12,
     ];
+
+    public function __construct(private CsrfTokenManagerInterface $csrfTokenManager)
+    {
+    }
 
     public static function getEntityFqcn(): string
     {
@@ -47,10 +53,10 @@ class PricingPageCrudController extends AbstractCrudController
         return [
             TextField::new('season', 'Saison (FR)')->setHelp('Ex. : Saison hiver 2026 - 2027'),
             TextField::new('seasonEn', 'Saison (EN)')->onlyOnForms(),
-            TextEditorField::new('content', 'Introduction (FR)')
+            $this->richTextField('content', 'Introduction (FR)')
                 ->setHelp('Affichée en haut de la page, avant les tarifs : conditions générales, devis…')
                 ->onlyOnForms(),
-            TextEditorField::new('contentEn', 'Introduction (EN)')
+            $this->richTextField('contentEn', 'Introduction (EN)')
                 ->setHelp('Si vide, le texte FR est affiché.')
                 ->onlyOnForms(),
             TextareaField::new('winterNote', 'Mention générale hiver (FR)')

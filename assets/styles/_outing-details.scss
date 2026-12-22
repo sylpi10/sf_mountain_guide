@@ -173,33 +173,6 @@
         justify-content: start;
     }
 }
-.outing-content {
-    margin-top: 0;
-    // max-width: $reading-width; // lignes de texte lisibles même quand la colonne s'élargit
-    font-size: $fs-body;
-    line-height: $lh-text;
-    @include ck-images;
-    // titres saisis dans CKEditor, un cran sous les titres de bloc (accordéons) :
-    // Titre = h2 sur la page activité, h3 dans la fiche sortie (sous le h2 de l'accordéon) → Share Tech ;
-    // Sous-titre = h3 sur la page activité, h4 dans la fiche sortie → police du texte en gras
-    h2,
-    .outing-block & h3 {
-        @include sub-title;
-        margin: 2.2rem 0 0.75rem;
-        font-size: 1.4rem;
-        color: $second-color;
-    }
-    h3,
-    h4 {
-        @include minor-title;
-        margin: 1.6rem 0 0.4rem;
-        color: $second-color;
-    }
-    // classe doublée : passe devant les marges des titres ci-dessus
-    &#{&} > :first-child {
-        margin-top: 0;
-    }
-}
 // ---------- accordéons (<details>) ----------
 .outing-accordions {
     margin-top: 1.6rem;

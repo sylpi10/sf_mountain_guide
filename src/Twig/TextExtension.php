@@ -11,7 +11,7 @@ class TextExtension extends AbstractExtension
     {
         return [
             new TwigFilter('plain_text', [$this, 'plainText']),
-            new TwigFilter('img_alt', [$this, 'imgAlt']),
+            new TwigFilter('rich_text', [$this, 'richText'], ['is_safe' => ['html']]),
         ];
     }
 
@@ -28,6 +28,22 @@ class TextExtension extends AbstractExtension
         $text = preg_replace('/[\s\x{00A0}]+/u', ' ', $text) ?? $text;
 
         return mb_strimwidth(trim($text), 0, $length, '…', 'UTF-8');
+    }
+
+    /**
+     * Texte de l'éditeur de l'admin, prêt à afficher : titres calés sous ceux de la page, images avec alt.
+     * $topLevel : balise du premier niveau de titre (2 = h2 ; 3 si le texte est déjà sous un h2 de la page,
+     * avec la classe CSS rich-text--nested). Les h1 des anciens textes comptent comme des h2.
+     */
+    public function richText(?string $html, int $topLevel = 2): string
+    {
+        $html = preg_replace_callback(
+            '#<(/?)h([1-6])\b#i',
+            static fn (array $m) => '<'.$m[1].'h'.min(6, max(2, (int) $m[2]) + $topLevel - 2),
+            (string) $html,
+        ) ?? (string) $html;
+
+        return $this->imgAlt($html);
     }
 
     /**
