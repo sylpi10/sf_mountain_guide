@@ -782,9 +782,9 @@
         <source>Meeting point</source>
         <target>Rendez-vous</target>
       </trans-unit>
-      <trans-unit id="outings_32" resname="Practical information">
-        <source>Practical information</source>
-        <target>Infos pratiques</target>
+      <trans-unit id="outings_32" resname="Who this outing is for">
+        <source>Who this outing is for</source>
+        <target>À qui s'adresse cette sortie</target>
       </trans-unit>
       <trans-unit id="outings_33" resname="What the price includes">
         <source>The price includes</source>
