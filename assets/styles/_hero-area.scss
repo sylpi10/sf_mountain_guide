@@ -17,7 +17,10 @@
         }
     }
     @media (max-width: 768px) {
-        height: 450px !important;
+        // assez haut pour garder le ciel de la photo au-dessus des sommets ; la photo commence sous le menu fixe (56px)
+        height: clamp(560px, 85vh, 700px);
+        height: clamp(560px, 85svh, 700px);
+        padding-top: 56px;
     }
     .hero-img {
         width: 100%;
@@ -36,19 +39,29 @@
     text-align: center;
     padding: 2rem;
     @media (max-width: 768px) {
+        top: 56px;
+        padding: 0 1rem 1.5rem;
+        grid-template-columns: minmax(
+            0,
+            1fr
+        ); // le bouton n'élargit pas la colonne
+    }
+    @media (max-width: 991px) {
         place-items: unset;
     }
     .hero-heading {
         height: fit-content;
         padding: 1rem 1.6rem;
         border-radius: 12px;
+        margin-top: -40px;
+        @media (max-width: 991px) {
+            margin-top: 20px;
+        }
         @media (max-width: 768px) {
             width: fit-content;
             max-width: 100%;
-            margin: 60px auto 0 auto;
-            padding: 0.8rem 1rem;
-            background-color: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(4px);
+            margin: 0 auto;
+            padding: 14px 0 0; // titre dans le ciel, sans cadre, pour laisser voir la photo
         }
     }
     h1.main-title {
@@ -60,13 +73,16 @@
         @media screen and (min-width: 768px) {
             font-size: 2.6rem;
         }
-        @media screen and (max-width: 768px) {
-            font-size: 1.9rem;
-            text-align: center;
-            width: 320px;
+        @media screen and (max-width: 991px) {
+            font-size: 2.2rem;
         }
-        @media screen and (max-width: 500px) {
-            width: fit-content;
+        @media screen and (max-width: 768px) {
+            max-width: 300px; // deux lignes
+            margin-bottom: 0;
+            font-size: 1.4rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            text-wrap: balance;
         }
     }
     // activités sous le H1
@@ -83,28 +99,31 @@
             font-size: 1.5rem;
         }
         @media screen and (max-width: 768px) {
-            width: 320px;
-            font-size: 0.95rem;
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
             letter-spacing: 1px;
-        }
-        @media screen and (max-width: 500px) {
-            width: fit-content;
         }
     }
 
     // CTA du hero
     .more-link {
         @include title-pill;
+        height: 48px;
+        margin-top: auto;
+        @media (max-width: 768px) {
+            width: fit-content;
+            max-width: 100%;
+            margin-inline: auto;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            &::before,
+            &::after {
+                width: 16px;
+            }
+        }
         &:hover {
             color: $accent-color-dark;
             padding: 0.7rem 2rem;
         }
     }
 }
-
-// .main-title,
-// .more-link {
-//     position: static;
-//     width: auto;
-//     margin: 0;
-// }
