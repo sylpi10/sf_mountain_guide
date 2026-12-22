@@ -59,7 +59,7 @@ class PricingGroupCrudController extends AbstractCrudController
                 ->onlyOnForms(),
             CollectionField::new('lines', 'Lignes')->onlyOnIndex(),
             TextareaField::new('note', 'Note (FR)')
-                ->setHelp('Petit texte sous les lignes : ce qui est compris, conditions…')
+                ->setHelp('Petit texte sous les lignes, propre à ce bloc (affiché aussi sur les sorties liées). Pour une mention valable toute la saison : « Page tarifs ».')
                 ->onlyOnForms(),
             TextareaField::new('noteEn', 'Note (EN)')->setHelp('Si vide, la note FR est affichée.')->onlyOnForms(),
         ];

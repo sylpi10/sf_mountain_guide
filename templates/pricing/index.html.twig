@@ -42,6 +42,12 @@
 					{% set anchor = tab.season.anchor %}
 					{% set titled = tab.sections|filter(s => (is_en ? s.titleEn : null) ?: s.title) %}
 					<div class="pricing-panel" id="{{ anchor }}"{% if tabs|length > 1 %} role="tabpanel" aria-labelledby="tab-{{ anchor }}"{% endif %} data-tabs-target="panel"{% if key != activeTab %} hidden{% endif %}>
+						{# mention valable pour tous les blocs de l'onglet #}
+						{% set season_note = pricing ? pricing.noteFor(tab.season, app.request.locale) : null %}
+						{% if season_note %}
+							<p class="pricing-season-note">{{ season_note|nl2br }}</p>
+						{% endif %}
+
 						{% if titled|length > 1 %}
 							<nav class="pricing-nav" aria-label="{{ key == 'winter' ? 'Winter prices'|trans : 'Summer prices'|trans }}">
 								{% for section in titled %}

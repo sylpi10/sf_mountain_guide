@@ -2,12 +2,13 @@
 
 namespace App\Entity;
 
+use App\Enum\PricingSeason;
 use App\Repository\PricingPageRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Page « Tarifs » (une seule ligne, créée par migration) : saison + texte d'introduction.
+ * Page « Tarifs » (une seule ligne, créée par migration) : saison, texte d'introduction, mention par onglet.
  * Les tarifs sont dans PricingSection > PricingGroup > PricingLine.
  */
 #[ORM\Entity(repositoryClass: PricingPageRepository::class)]
@@ -41,6 +42,19 @@ class PricingPage
     #[ORM\Column(type: 'smallint', options: ['default' => 5])]
     #[Assert\Range(min: 1, max: 12)]
     private int $summerFromMonth = 5;
+
+    // mention générale sous le titre de l'onglet, valable pour tous ses blocs (ce qui est compris, matériel prêté…)
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $winterNote = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $winterNoteEn = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $summerNote = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $summerNoteEn = null;
 
     public function __toString(): string
     {
@@ -134,5 +148,63 @@ class PricingPage
         $this->summerFromMonth = $summerFromMonth;
 
         return $this;
+    }
+
+    public function getWinterNote(): ?string
+    {
+        return $this->winterNote;
+    }
+
+    public function setWinterNote(?string $winterNote): self
+    {
+        $this->winterNote = $winterNote;
+
+        return $this;
+    }
+
+    public function getWinterNoteEn(): ?string
+    {
+        return $this->winterNoteEn;
+    }
+
+    public function setWinterNoteEn(?string $winterNoteEn): self
+    {
+        $this->winterNoteEn = $winterNoteEn;
+
+        return $this;
+    }
+
+    public function getSummerNote(): ?string
+    {
+        return $this->summerNote;
+    }
+
+    public function setSummerNote(?string $summerNote): self
+    {
+        $this->summerNote = $summerNote;
+
+        return $this;
+    }
+
+    public function getSummerNoteEn(): ?string
+    {
+        return $this->summerNoteEn;
+    }
+
+    public function setSummerNoteEn(?string $summerNoteEn): self
+    {
+        $this->summerNoteEn = $summerNoteEn;
+
+        return $this;
+    }
+
+    public function noteFor(PricingSeason $season, ?string $locale = 'fr'): ?string
+    {
+        [$note, $noteEn] = match ($season) {
+            PricingSeason::Winter => [$this->winterNote, $this->winterNoteEn],
+            PricingSeason::Summer => [$this->summerNote, $this->summerNoteEn],
+        };
+
+        return ('en' === $locale ? $noteEn : null) ?: $note;
     }
 }

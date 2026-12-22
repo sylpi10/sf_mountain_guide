@@ -10,6 +10,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
@@ -52,6 +53,14 @@ class PricingPageCrudController extends AbstractCrudController
             TextEditorField::new('contentEn', 'Introduction (EN)')
                 ->setHelp('Si vide, le texte FR est affiché.')
                 ->onlyOnForms(),
+            TextareaField::new('winterNote', 'Mention générale hiver (FR)')
+                ->setHelp('Affichée une seule fois en haut de l\'onglet hiver, pour toutes les activités : ce qui est compris, matériel prêté… Si vide, rien n\'est affiché.')
+                ->onlyOnForms(),
+            TextareaField::new('winterNoteEn', 'Mention générale hiver (EN)')->setHelp('Si vide, la mention FR est affichée.')->onlyOnForms(),
+            TextareaField::new('summerNote', 'Mention générale été (FR)')
+                ->setHelp('Même principe, en haut de l\'onglet été.')
+                ->onlyOnForms(),
+            TextareaField::new('summerNoteEn', 'Mention générale été (EN)')->setHelp('Si vide, la mention FR est affichée.')->onlyOnForms(),
             ChoiceField::new('winterFromMonth', 'Onglet hiver ouvert à partir de')
                 ->setChoices(self::MONTHS)
                 ->setHelp('Onglet affiché par défaut en arrivant sur la page.')
