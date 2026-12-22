@@ -1,4 +1,4 @@
-{# Carte d'une sortie : photo, discipline, titre, durée / niveau / pers. max, prix à partir de #}
+{# Carte d'une sortie : photo, discipline, titre, pictos niveau / durée / période / groupe, prix à partir de #}
 {% props outing, showDiscipline = false, eager = false %}
 {% set locale = app.request.locale %}
 {% set discipline = outing.discipline %}
@@ -12,7 +12,8 @@
 			<img src="{{ img.src }}"{% if outing.imagePosition %} style="object-position: {{ outing.imagePosition }}"{% endif %} {% if img.srcset %}srcset="{{ img.srcset }}" sizes="(max-width: 768px) calc(100vw - 30px), 640px"{% endif %} {% if img.width %}width="{{ img.width }}" height="{{ img.height }}"{% endif %} alt="{{ outing.imageAltFor(locale) ?: title }}" loading="{{ eager ? 'eager' : 'lazy' }}" decoding="async">
 		{% endif %}
 		{% if outing.level %}
-			<span class="outing-level level-{{ outing.level.value }}">{{ outing.level.label(locale) }}</span>
+			<span class="outing-level level-{{ outing.level.value }}">
+		 {{ outing.level.label(locale) }}</span>
 		{% endif %}
 	</div>
 	<div class="outing-card-body">
@@ -25,6 +26,9 @@
 		<ul class="outing-facts">
 			{% set duration = outing.durationFor(locale) %}
 			{% if duration %}<li>{{ icon('clock') }} {{ duration }}</li>{% endif %}
+			{% set period = outing.periodFor(locale) %}
+			{# période longue : coupée sur une ligne, complète sur la fiche #}
+			{% if period %}<li class="outing-fact-period">{{ icon('calendar') }} <span>{{ period }}</span></li>{% endif %}
 			{% if outing.maxPeople %}<li>{{ icon('users') }} {{ 'Up to {max} people'|trans({'{max}': outing.maxPeople}) }}</li>{% endif %}
 			{% if outing.elevation %}<li>{{ icon('mountain') }} {{ outing.elevationRange }} m D+</li>{% endif %}
 		</ul>

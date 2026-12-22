@@ -771,8 +771,8 @@
         <target>Public</target>
       </trans-unit>
       <trans-unit id="outings_29" resname="Best period">
-        <source>Best period</source>
-        <target>Période propice</target>
+        <source>Period</source>
+        <target>Période</target>
       </trans-unit>
       <trans-unit id="outings_30" resname="Area">
         <source>Area</source>

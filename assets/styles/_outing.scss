@@ -112,11 +112,19 @@
             position: absolute;
             top: 14px;
             left: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             padding: 4px 12px;
             border-radius: 50px;
             @include eyebrow;
             color: #fff;
             background-color: $second-color;
+            .icon {
+                width: 13px;
+                height: 13px;
+                fill: currentColor;
+            }
             &.level-discovery {
                 background-color: #2e7d32;
             }
@@ -168,8 +176,15 @@
                 display: inline-flex;
                 align-items: center;
                 gap: 6px;
+                min-width: 0;
+            }
+            .outing-fact-period span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
             .icon {
+                flex-shrink: 0;
                 width: 15px;
                 height: 15px;
                 fill: $base-color;
