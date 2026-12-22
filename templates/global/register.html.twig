@@ -25,6 +25,7 @@
 			{{form_row(form.confirmPassword)}}
 			<button type="submit" class="btn login">{% trans %}Register{% endtrans %}</button>
 			{{form_end(form)}}
+			<p class="login-switch"><a href="{{ path('login') }}">{% trans %}Login to your account{% endtrans %}</a></p>
 		</div>
 	</main>
 {% endblock %}

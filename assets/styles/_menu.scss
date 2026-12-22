@@ -2,6 +2,20 @@
 
 /* NAV BAR*/
 
+// desktop : logo à gauche, espace égal à droite, le menu est donc centré sur la page
+@media screen and (min-width: 992px) {
+    .menu .navs-wrapper {
+        .logo {
+            flex: 1 0 0;
+            min-width: 90px;
+        }
+        &::after {
+            content: "";
+            flex: 1 1 0;
+        }
+    }
+}
+
 @media screen and (min-width: 991px) {
     .home-page .menu:not(.scrolled-nav) .logo img#logo {
         width: 110px;
@@ -27,46 +41,6 @@
         text-align: center;
         display: flex;
         justify-content: center;
-    }
-}
-ul.right-nav {
-    background-color: $second-color;
-    width: fit-content;
-    align-self: center;
-    display: flex;
-    justify-content: center;
-    font-size: 0.9rem;
-    padding-left: 0;
-    margin-bottom: 0;
-    li {
-        list-style-type: none;
-        a {
-            color: #fff;
-            transition: color $transition-fast;
-            font-size: 0.8rem;
-            text-align: center;
-            &:hover {
-                color: $accent-color;
-                text-decoration: none;
-            }
-        }
-    }
-    .logged-as {
-        color: #fff;
-        margin-top: 6px;
-        margin-right: 20px;
-        text-transform: capitalize;
-    }
-}
-
-/*nav responsive*/
-@media screen and (max-width: 1200px) {
-    .nav-primary {
-        margin-left: -200px;
-    }
-    ul.right-nav {
-        flex-wrap: wrap;
-        gap: 4px;
     }
 }
 @media screen and (max-width: 991px) {
@@ -104,19 +78,6 @@ ul.right-nav {
                 }
             }
         }
-        .right-nav {
-            padding-top: 8px;
-            width: 100%;
-            border-top: solid 1px #fcfcfc;
-            li a:hover,
-            li a:active {
-                color: $second-color !important;
-                font-weight: bold !important;
-            }
-        }
-    }
-    ul.right-nav li a {
-        border: solid 1px #fff;
     }
 }
 

@@ -203,39 +203,6 @@
 								{% endfor %}
 
 							</ul>
-
-							<ul class="right-nav">
-								{% if not app.user %}
-									<li class="nav-item">
-										<a class="nav-link" href="{{path('login')}}" title="{% trans %} Login to your account {% endtrans %}">{% trans %}
-											Login
-											{% endtrans %}</a>
-									</li>
-									<li class="nav-item">
-										<a class="nav-link" href="{{path('register')}}" title="{% trans %} Create an account {% endtrans %}">{% trans %}
-											Register
-											{% endtrans %}</a>
-									</li>
-								{% endif %}
-								{% if displayBtn|default(false) %}
-									<li class="nav-item">
-										<a class="nav-link" href="{{path('newsletter')}}" title="{% trans %} Subscribe to our Newsletter {% endtrans %}">Newsletter</a>
-									</li>
-								{% endif %}
-								{% if app.user %}
-									<li class="nav-item">
-										<a class="nav-link text-danger" title="logout" href="{{path('logout')}}" data-turbo="false">{% trans %}
-											Logout
-											{% endtrans %}</a>
-									</li>
-								{% endif %}
-								{% if app.user %}
-									<li class="logged-as">
-										{{ icon('user') }}
-										{{app.user}}
-									</li>
-								{% endif %}
-							</ul>
 						</div>
 					</div>
 				</nav>

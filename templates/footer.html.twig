@@ -57,6 +57,19 @@
 				</span>
 			</div>
 		</div>
+		{# compte et newsletter : ici plutôt que dans le menu, pour l'alléger #}
+		<nav class="footer-account" aria-label="{% trans %}Account and newsletter{% endtrans %}">
+			{% if displayBtn|default(false) %}
+				<a href="{{ path('newsletter') }}" title="{% trans %} Subscribe to our Newsletter {% endtrans %}">Newsletter</a>
+			{% endif %}
+			{% if app.user %}
+				<span class="footer-user">{{ icon('user') }} {{ app.user }}</span>
+				<a href="{{ path('logout') }}" data-turbo="false">{% trans %} Logout {% endtrans %}</a>
+			{% else %}
+				<a href="{{ path('login') }}" title="{% trans %} Login to your account {% endtrans %}">{% trans %} Login {% endtrans %}</a>
+				<a href="{{ path('register') }}" title="{% trans %} Create an account {% endtrans %}">{% trans %} Register {% endtrans %}</a>
+			{% endif %}
+		</nav>
 		<div class="footer-copyright">
 			© 2020 - {{ 'now'|date('Y') }} Directicimes - Yoann Georges
 			<span class="footer-credit">

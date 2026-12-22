@@ -128,8 +128,29 @@ footer a > .icon:hover {
 .footer a {
     color: #fff;
 }
+// newsletter, connexion / inscription (ou déconnexion)
+.footer-account {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 28px;
+    margin-top: 30px;
+    a {
+        padding: 4px 0;
+        transition: color $transition-fast;
+        color: $accent-color;
+        &:hover,
+        &:focus-visible {
+            color: #fff;
+        }
+    }
+}
+.footer-user {
+    text-transform: capitalize;
+}
 .footer-copyright {
-    margin-top: 40px;
+    margin-top: 16px;
     padding-top: 10px;
     margin-bottom: 0px;
     border-top: 1px solid rgba(255, 255, 255, 0.4);

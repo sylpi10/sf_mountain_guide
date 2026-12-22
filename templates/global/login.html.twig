@@ -46,6 +46,7 @@
 				<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}"/>
 				<input type="submit" value="{% trans %} Login {% endtrans %}" class="btn login"/>
 			</form>
+			<p class="login-switch"><a href="{{ path('register') }}">{% trans %}Create an account{% endtrans %}</a></p>
 		</div>
 	</main>
 

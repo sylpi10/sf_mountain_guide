@@ -1054,6 +1054,10 @@
         <source>Contact</source>
         <target>Contact</target>
       </trans-unit>
+      <trans-unit id="footer_account" resname="Account and newsletter">
+        <source>Account and newsletter</source>
+        <target>Compte et newsletter</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
