@@ -52,7 +52,7 @@ class PricingGroupCrudController extends AbstractCrudController
             IntegerField::new('position', 'Ordre')->setHelp('Ordre des blocs dans la section, de la plus petite à la plus grande valeur.'),
             CollectionField::new('lines', 'Lignes')
                 ->setEntryType(PricingLineType::class)
-                ->setHelp('Libellé + prix. Libellé seul : sous-titre dans le bloc. Prix seul : affiché en gros (ex. tarif à la journée).')
+                ->setHelp('Libellé + prix. Libellé seul : sous-titre dans le bloc. Prix seul : affiché en gros (ex. tarif à la journée). Type de tarif : regroupe les lignes sous « Groupe privé » ou « Sortie collective » ; pour un prix unique de sortie collective, laisser le libellé vide.')
                 ->allowAdd()
                 ->allowDelete()
                 ->setFormTypeOption('by_reference', false)

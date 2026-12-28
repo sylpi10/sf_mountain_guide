@@ -1058,6 +1058,22 @@
         <source>Account and newsletter</source>
         <target>Compte et newsletter</target>
       </trans-unit>
+      <trans-unit id="pricing_private" resname="Private group">
+        <source>Private group</source>
+        <target>Groupe privé</target>
+      </trans-unit>
+      <trans-unit id="pricing_private_hint" resname="price for the whole group">
+        <source>price for the whole group</source>
+        <target>tarif pour le groupe</target>
+      </trans-unit>
+      <trans-unit id="pricing_collective" resname="Group outing">
+        <source>Group outing</source>
+        <target>Sortie collective</target>
+      </trans-unit>
+      <trans-unit id="pricing_collective_hint" resname="price per person">
+        <source>price per person</source>
+        <target>tarif par personne</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

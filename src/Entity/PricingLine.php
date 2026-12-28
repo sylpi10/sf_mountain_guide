@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\PricingAudience;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -32,12 +33,16 @@ class PricingLine
     #[ORM\Column(length: 60, nullable: true)]
     private ?string $priceEn = null;
 
+    // null = ligne sans distinction (courses d'été…)
+    #[ORM\Column(length: 20, nullable: true, enumType: PricingAudience::class)]
+    private ?PricingAudience $audience = null;
+
     #[ORM\Column]
     private int $position = 0;
 
     public function __toString(): string
     {
-        return trim($this->label.' '.$this->price);
+        return trim(($this->label ?? $this->audience?->label()).' '.$this->price);
     }
 
     public function getId(): ?int
@@ -101,6 +106,18 @@ class PricingLine
     public function setPriceEn(?string $priceEn): self
     {
         $this->priceEn = $priceEn;
+
+        return $this;
+    }
+
+    public function getAudience(): ?PricingAudience
+    {
+        return $this->audience;
+    }
+
+    public function setAudience(?PricingAudience $audience): self
+    {
+        $this->audience = $audience;
 
         return $this;
     }

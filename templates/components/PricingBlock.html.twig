@@ -2,25 +2,45 @@
 {% props group, headingTag = 'h3' %}
 {% set is_en = app.request.locale == 'en' %}
 {% set note = (is_en ? group.noteEn : null) ?: group.note %}
+{# lignes sans type d'abord, puis groupe privé et sortie collective, chacun sous son intitulé #}
+{% set parts = [
+	{key: null, title: null, hint: null},
+	{key: 'private', title: 'Private group'|trans, hint: 'price for the whole group'|trans},
+	{key: 'collective', title: 'Group outing'|trans, hint: 'price per person'|trans},
+] %}
 <div class="pricing-group">
 	{% set group_title = (is_en ? group.titleEn : null) ?: group.title %}
 	{% if group_title %}
 		<{{ headingTag }} class="pricing-group-title">{{ group_title }}</{{ headingTag }}>
 	{% endif %}
-	<ul>
-		{% for line in group.lines %}
-			{% set label = (is_en ? line.labelEn : null) ?: line.label %}
-			{% set price = (is_en ? line.priceEn : null) ?: line.price %}
-			{% if price %}
-				<li class="pricing-row{{ label ? '' : ' pricing-row-alone' }}">
-					{% if label %}<span class="pricing-row-label">{{ label }}</span>{% endif %}
-					<span class="pricing-row-price">{{ price }}</span>
-				</li>
-			{% elseif label %}
-				<li class="pricing-text">{{ label }}</li>
+	{% for part in parts %}
+		{% set lines = group.lines.toArray|filter(l => (l.audience ? l.audience.value : null) == part.key) %}
+		{% if lines %}
+			{# un seul prix sans libellé : l'intitulé sert de libellé, tout tient sur une ligne #}
+			{% set inline = part.title and lines|length == 1 and not lines|first.label %}
+			{% if part.title and not inline %}
+				<p class="pricing-part-title">{{ part.title }} <span class="pricing-part-hint">({{ part.hint }})</span></p>
 			{% endif %}
-		{% endfor %}
-	</ul>
+			<ul{% if part.key %} class="pricing-part"{% endif %}>
+				{% for line in lines %}
+					{% set label = (is_en ? line.labelEn : null) ?: line.label %}
+					{% set price = (is_en ? line.priceEn : null) ?: line.price %}
+					{% if price %}
+						<li class="pricing-row{{ label or inline ? '' : ' pricing-row-alone' }}">
+							{% if inline %}
+								<span class="pricing-row-label pricing-part-title">{{ part.title }} <span class="pricing-part-hint">({{ part.hint }})</span></span>
+							{% elseif label %}
+								<span class="pricing-row-label">{{ label }}</span>
+							{% endif %}
+							<span class="pricing-row-price">{{ price }}</span>
+						</li>
+					{% elseif label %}
+						<li class="pricing-text">{{ label }}</li>
+					{% endif %}
+				{% endfor %}
+			</ul>
+		{% endif %}
+	{% endfor %}
 	{% if note %}
 		<p class="pricing-note">{{ note|nl2br }}</p>
 	{% endif %}
