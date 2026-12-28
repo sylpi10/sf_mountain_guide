@@ -34,7 +34,7 @@
     }
 }
 
-// carte produit : image + titre en haut, infos pratiques dessous
+// carte produit : image + titre, entièrement cliquable
 .discipline {
     margin: 20px auto;
     overflow: hidden;
@@ -162,22 +162,14 @@
     }
 }
 
+// lien englobant l'image et le titre
 .discipline-more {
-    padding: 8px 22px 18px;
-    font-weight: 600;
-    color: $base-color;
-    transition: color $transition-fast;
-    // lien étiré : toute la carte mène au détail
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 3;
+    display: block;
+    // contour vers l'intérieur : la carte est en overflow hidden
+    &:focus-visible {
+        outline: 3px solid $accent-color;
+        outline-offset: -3px;
     }
-}
-.discipline:hover .discipline-more,
-.discipline:focus-within .discipline-more {
-    color: $accent-text;
 }
 @media screen and (max-width: $cards-mobile) {
     // cartes en pleine largeur : même marge latérale (15px du .container) que les grilles de sorties

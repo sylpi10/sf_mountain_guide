@@ -30,16 +30,6 @@
 			{# période longue : coupée sur une ligne, complète sur la fiche #}
 			{% if period %}<li class="outing-fact-period">{{ icon('calendar') }} <span>{{ period }}</span></li>{% endif %}
 			{% if outing.maxPeople %}<li>{{ icon('users') }} {{ 'Up to {max} people'|trans({'{max}': outing.maxPeople}) }}</li>{% endif %}
-			{% if outing.elevation %}<li>{{ icon('mountain') }} {{ outing.elevationRange }} m D+</li>{% endif %}
 		</ul>
-		<p class="outing-card-price">
-			{% set from_price = outing.fromPrice %}
-			{% if from_price %}
-				<span>{% trans %}From{% endtrans %}</span> <strong>{{ from_price }} €</strong>
-			{% else %}
-				<strong>{% trans %}On quotation{% endtrans %}</strong>
-			{% endif %}
-			<span class="outing-card-more" aria-hidden="true">&rarr;</span>
-		</p>
 	</div>
 </article>
