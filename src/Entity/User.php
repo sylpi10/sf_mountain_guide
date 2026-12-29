@@ -26,7 +26,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private $username;
 
     #[ORM\Column(type: 'string', length: 255)]
-    #[Assert\NotBlank]
     private $password;
 
     #[Assert\EqualTo(propertyPath: 'password', message: 'Les mots de passe ne correspondent pas')]
@@ -53,7 +52,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->username;
     }
 
-    public function setUsername(string $username): self
+    public function setUsername(?string $username): self
     {
         $this->username = $username;
 
@@ -96,6 +95,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    // rôle unique, sous forme de texte (liste de choix de l'admin)
+    public function getRole(): ?string
+    {
+        return $this->roles;
+    }
+
+    public function setRole(string $role): self
+    {
+        return $this->setRoles($role);
+    }
+
     public function eraseCredentials(): void
     {
         // code...
@@ -113,7 +123,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __toString()
     {
-        return $this->username;
+        return (string) $this->username;
     }
 
     /**
