@@ -1,0 +1,92 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block head_stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('styles/admin-style-guide.css') }}">
+{% endblock %}
+
+{% block content_title %}Charte graphique{% endblock %}
+
+{% block main %}
+	{% set photo = asset('images/bg1-1280.webp') %}
+	<div class="style-guide">
+		<section>
+			<p>Dans l'éditeur, il suffit de choisir le bon <strong>niveau de titre</strong> : police, taille, couleur et espacements sont appliqués automatiquement, à l'identique sur toutes les pages.</p>
+		</section>
+
+		<section>
+			<h2>Couleurs</h2>
+			<div class="sg-colors">
+				<div class="sg-color sg-color--base">Bleu du site, liens</div>
+				<div class="sg-color sg-color--second">Bleu nuit, titres et bandeaux</div>
+				<div class="sg-color sg-color--accent">Orange, filets et accents</div>
+				<div class="sg-color sg-color--accent-text">Orange foncé, petits textes</div>
+				<div class="sg-color sg-color--text">Texte courant</div>
+				<div class="sg-color sg-color--muted">Texte secondaire, légendes</div>
+				<div class="sg-color sg-color--soft">Fond clair</div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Polices et tailles du site</h2>
+			<table>
+				<tr><th>Titre de la page</th><td><span class="sg-h1">Graduate</span></td></tr>
+				<tr><th>Titre de section</th><td><span class="sg-section">Share Tech</span></td></tr>
+				<tr><th>Accroche</th><td><span class="sg-lead">Police système, grande</span></td></tr>
+				<tr><th>Texte courant</th><td><span class="sg-body">Police système, normale</span></td></tr>
+				<tr><th>Texte secondaire</th><td><span class="sg-small">Police système, petite</span></td></tr>
+				<tr><th>Petit libellé</th><td><span class="sg-eyebrow">Majuscules</span></td></tr>
+			</table>
+			<p>La police système est celle de l'appareil du visiteur : elle s'affiche immédiatement.</p>
+		</section>
+
+		<section>
+			<h2>Dans l'éditeur : exemple d'article</h2>
+			<div class="sg-article">
+				<h2>Titre (H2) : une grande partie, une journée</h2>
+				<p>Paragraphe normal. Le <strong>gras</strong> sert à une information importante, le <a href="#modele">lien</a> prend la couleur du site.</p>
+				<h3>Sous-titre (H3) : un point dans cette partie</h3>
+				<p>À utiliser seulement sous un titre H2.</p>
+				<h4>Petit titre (H4) : rarement utile</h4>
+				<ul><li>Liste à puces</li><li>Pour le matériel, les étapes…</li></ul>
+				<figure class="image"><img src="{{ photo }}" alt=""><figcaption>Une photo seule, avec sa légende.</figcaption></figure>
+				<p>Deux photos « côte à côte » sur ordinateur, l'une sous l'autre sur smartphone :</p>
+				<figure class="image image-style-duo"><img src="{{ photo }}" alt="" style="aspect-ratio:3/4;object-fit:cover"><figcaption>Première photo.</figcaption></figure><figure class="image image-style-duo"><img src="{{ photo }}" alt="" style="aspect-ratio:3/4;object-fit:cover"><figcaption>Seconde photo.</figcaption></figure>
+				<p>Le texte reprend normalement.</p>
+			</div>
+		</section>
+
+		<section>
+			<h2>Règles simples</h2>
+			<ul>
+				<li>Le titre de l'article est déjà le titre principal de la page : le texte commence par un paragraphe ou un H2.</li>
+				<li>Ne pas mettre un titre en gras, ni utiliser du gras à la place d'un titre.</li>
+				<li>Pas de lignes vides pour espacer : les espacements sont automatiques.</li>
+				<li><strong>Légende</strong> : cliquer sur la photo, puis « Activer la légende ». Ne pas utiliser un paragraphe en italique.</li>
+				<li><strong>Côte à côte</strong> : placer deux photos l'une après l'autre, sans texte entre elles, puis cliquer sur l'icône « Côte à côte » de chacune. Choisir deux photos de même format.</li>
+				<li><strong>Texte alternatif</strong> : décrire la photo en une phrase courte (Google et lecteurs d'écran).</li>
+			</ul>
+		</section>
+
+		<section id="modele">
+			<h2>Publier un article en français et en anglais</h2>
+			<ol>
+				<li>Coller la maquette illustrée dans « Mon texte » (pas dans « Source ») : les photos sont importées automatiquement. Ajouter les légendes et les liens, puis enregistrer.</li>
+				<li>Anglais, au choix : bouton « Traduire en anglais », ou ouvrir « Source » dans le texte français, copier le code et le donner à ChatGPT avec la consigne ci-dessous.</li>
+				<li>Coller le résultat dans « Source » du texte anglais, relire et enregistrer.</li>
+			</ol>
+			<p>Les photos sont les mêmes fichiers dans les deux langues. Les liens internes se copient tels quels : sur la page anglaise, ils mènent automatiquement à la version anglaise.</p>
+
+			<p><strong>Consigne pour la traduction</strong></p>
+<pre>Traduis ce code HTML en anglais britannique. Traduis le texte, les légendes (figcaption) et les attributs alt. Ne modifie ni les balises, ni les classes, ni les adresses src et href. Réponds uniquement avec le code HTML.</pre>
+
+			<p><strong>Consigne pour mettre en forme un nouvel article</strong></p>
+<pre>{{ 'Mets cet article en HTML simple, sans style ni mise en page : uniquement p, h2, h3, ul, li, strong, a et figure. Pas de h1. Une photo seule :
+<figure class="image"><img src="ADRESSE" alt="DESCRIPTION"><figcaption>LÉGENDE</figcaption></figure>
+Deux photos verticales côte à côte, l\'une juste après l\'autre :
+<figure class="image image-style-duo"><img src="ADRESSE" alt="DESCRIPTION"><figcaption>LÉGENDE</figcaption></figure>
+<figure class="image image-style-duo"><img src="ADRESSE" alt="DESCRIPTION"><figcaption>LÉGENDE</figcaption></figure>'|e }}</pre>
+			<p>ADRESSE : celle d'une photo déjà présente sur le site (<code>/uploads/blog-content/…</code>). Une photo collée uniquement par son code, dans « Source », n'est pas importée : l'ajouter avec le bouton image.</p>
+		</section>
+	</div>
+{% endblock %}

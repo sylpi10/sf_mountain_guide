@@ -34,8 +34,10 @@ class BlogCrudController extends AbstractCrudController
         return [
             TextField::new('title', 'Titre'),
             TextField::new('englishTitle', 'Titre anglais'),
-            $this->richTextField('content', 'Mon texte', required: true),
-            $this->richTextField('englishContent', 'Mon texte en anglais'),
+            $this->richTextField('content', 'Mon texte', required: true)
+                ->setHelp('Titres, photos côte à côte, modèle pour ChatGPT : voir « Charte graphique » dans le menu.'),
+            $this->richTextField('englishContent', 'Mon texte en anglais')
+                ->setHelp('Photos et liens internes : reprendre ceux du texte français, les liens mènent automatiquement à la page anglaise.'),
             TextField::new('location', 'Lieu'),
             AssociationField::new('category', 'Catégorie')
                 ->setHelp('Filtre du blog. Les catégories se gèrent dans « Blog > Catégories ».'),

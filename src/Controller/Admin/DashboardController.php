@@ -92,6 +92,7 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkTo(BlogCategoryCrudController::class, 'Catégories'),
         ]);
         yield MenuItem::linkTo(CommentCrudController::class, 'Commentaires', 'fas fa-solid fa-comments');
+        yield MenuItem::linkToRoute('Charte graphique', 'fas fa-palette', 'admin_style_guide');
     }
     // public function configureCrud(): Crud
     // {

@@ -1,4 +1,24 @@
 // Éditeur riche de l'admin : CKEditor 5, licence GPL, servi depuis public/vendor/ckeditor5
+
+// deux photos verticales côte à côte (icône du bouton)
+const DUO_ICON = '<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3h7v11H2zm1.5 1.5v8h4v-8zM11 3h7v11h-7zm1.5 1.5v8h4v-8zM2 16h7v1.5H2zm9 0h7v1.5h-7z"/></svg>';
+
+// <figure> collée sans la classe « image » (maquette ChatGPT, code source) : l'éditeur ne la reconnaîtrait pas
+// comme une photo et sa <figcaption> deviendrait un simple paragraphe. On ajoute la classe avant la conversion.
+function recognizeFigures(editor) {
+    const isImage = (node) => node.is('element', 'img')
+        || (node.is('element') && ['a', 'picture'].includes(node.name) && [...node.getChildren()].some(isImage));
+
+    editor.data.upcastDispatcher.on('viewCleanup', (event, view) => {
+        const writer = new window.CKEDITOR.ViewUpcastWriter(view.document);
+        for (const item of writer.createRangeIn(view).getItems()) {
+            if (item.is('element', 'figure') && !item.hasClass('image') && [...item.getChildren()].filter(isImage).length === 1) {
+                writer.addClass('image', item);
+            }
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const {
         ClassicEditor, Essentials, Paragraph, Heading, Bold, Italic, Underline, Strikethrough,
@@ -20,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ImageTextAlternative, AutoImage, LinkImage, SimpleUploadAdapter, MediaEmbed,
                 Table, TableToolbar, SourceEditing,
             ],
+            extraPlugins: [recognizeFigures],
             toolbar: {
                 items: [
                     'heading', '|', 'bold', 'italic', 'underline', 'strikethrough', 'removeFormat', '|',
@@ -41,8 +62,16 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             image: {
                 insert: { integrations: ['upload', 'url'] },
+                styles: {
+                    options: [
+                        // styles par défaut de CKEditor : en retirer un effacerait sa classe des textes existants
+                        'inline', 'alignLeft', 'alignRight', 'alignCenter', 'alignBlockLeft', 'alignBlockRight', 'block', 'side',
+                        // mise en page dans le mixin ck-images (_variables.scss)
+                        { name: 'duo', title: 'Côte à côte (à activer sur les deux photos)', icon: DUO_ICON, modelElements: ['imageBlock'], className: 'image-style-duo' },
+                    ],
+                },
                 toolbar: [
-                    'imageStyle:inline', 'imageStyle:alignLeft', 'imageStyle:alignRight', 'imageStyle:block', '|',
+                    'imageStyle:inline', 'imageStyle:alignLeft', 'imageStyle:alignRight', 'imageStyle:block', 'imageStyle:duo', '|',
                     'toggleImageCaption', 'imageTextAlternative', 'linkImage',
                 ],
                 resizeUnit: '%',

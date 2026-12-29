@@ -48,12 +48,18 @@ $card-image-ratio: list.slash(1, 1); // desktop : photo carrée
 $card-image-ratio-mobile: list.slash(4, 3); // pleine largeur : paysage, pour ne pas occuper tout l'écran
 $cards-mobile: 768px;
 
-// images insérées par CKEditor (blog, pages secteurs) : <figure class="image"> + légende, alignements, redimensionnement en %
+// images insérées par CKEditor : <figure class="image"> + légende, alignements, redimensionnement en %.
+// Partagé entre le site (_rich-text.scss) et l'éditeur de l'admin (admin-editor.scss).
+$media-gap: 1.5rem; // espace au-dessus et au-dessous des photos, tableaux et vidéos
 @mixin ck-images {
+    img {
+        max-width: 100%;
+        height: auto; // l'éditeur écrit les attributs width / height
+    }
     figure.image {
         display: table;
         clear: both;
-        margin: 1.5rem auto;
+        margin: $media-gap auto;
         max-width: 100%;
         img {
             display: block;
@@ -61,43 +67,69 @@ $cards-mobile: 768px;
             width: 100%;
             border-radius: 8px;
         }
-        &.image_resized {
+        > figcaption {
+            display: table-caption;
+            caption-side: bottom;
+            padding: 0.5rem 0.5rem 0;
+            background: none;
+            font-size: $fs-sm;
+            font-style: italic;
+            line-height: 1.4;
+            color: $text-muted;
+            text-align: center;
+        }
+        // figure en block : une légende restée en table-caption se réduirait à une colonne d'un mot de large
+        &.image_resized,
+        &.image-style-duo {
             display: block;
-            img {
-                width: 100%;
+            > figcaption {
+                display: block;
             }
         }
     }
-    figcaption {
-        display: table-caption;
-        caption-side: bottom;
-        padding: 0.5rem;
-        font-size: 0.9rem;
-        color: #6c757d;
-        text-align: center;
-    }
-    img.image_resized {
-        height: auto;
-    }
-    .image-style-align-left {
+    figure.image.image-style-align-left,
+    .image-inline.image-style-align-left {
         float: left;
         margin: 0.5rem 1.5rem 1rem 0;
         max-width: 50%;
     }
-    .image-style-align-right {
+    figure.image.image-style-align-right,
+    .image-inline.image-style-align-right {
         float: right;
         margin: 0.5rem 0 1rem 1.5rem;
         max-width: 50%;
     }
-    .image-inline img {
-        margin: 0;
+
+    // « Côte à côte » : photos consécutives deux par deux, l'une sous l'autre sur smartphone ; seule, la photo reste centrée.
+    // !important : passe devant la largeur en ligne des images redimensionnées (style="width:100%")
+    figure.image.image-style-duo {
+        width: calc(50% - 12px) !important;
+    }
+    @media screen and (min-width: 601px) {
+        figure.image.image-style-duo:has(+ .image-style-duo),
+        .image-style-duo + figure.image.image-style-duo {
+            display: inline-block;
+            clear: none;
+            // les marges d'un inline-block ne fusionnent pas : le reste vient du paragraphe précédent
+            margin: ($media-gap * 0.5) 6px $media-gap;
+            vertical-align: top;
+        }
+        // rangées suivantes (3e photo et plus)
+        .image-style-duo + .image-style-duo + figure.image.image-style-duo {
+            margin-top: 0;
+        }
     }
 
     @media screen and (max-width: 600px) {
-        .image-style-align-left,
-        .image-style-align-right {
+        figure.image.image-style-duo {
+            width: 100% !important;
+        }
+        figure.image.image-style-align-left,
+        figure.image.image-style-align-right,
+        .image-inline.image-style-align-left,
+        .image-inline.image-style-align-right {
             float: none;
-            margin: 1rem auto;
+            margin: $media-gap auto;
             max-width: 100%;
         }
     }

@@ -1,0 +1,114 @@
+// Page « Charte graphique » de l'admin, compilée en admin-style-guide.css.
+// Couleurs, tailles et exemples sont tirés des variables du site : rien à mettre à jour à la main.
+@use "variables" as *;
+
+@font-face {
+    font-family: "Share Tech";
+    src: url("../fonts/Share_Tech/ShareTech-Regular.ttf");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Graduate";
+    src: url("../fonts/graduate/Graduate-Regular.ttf");
+    font-display: swap;
+}
+
+.style-guide {
+    max-width: $reading-width;
+    > section {
+        margin-bottom: 2.5rem;
+    }
+    > section > h2 {
+        margin-bottom: 0.75rem;
+        font-size: 1.25rem;
+    }
+    td,
+    th {
+        padding: 0.5rem 0.75rem 0.5rem 0;
+        vertical-align: middle;
+    }
+    pre {
+        padding: 1rem;
+        border-radius: 8px;
+        background: $bg-soft;
+        color: $text-color;
+        white-space: pre-wrap;
+    }
+}
+
+// ---------- couleurs ----------
+.sg-colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+.sg-color {
+    font-size: 0.85rem;
+    &::before {
+        content: "";
+        display: block;
+        height: 60px;
+        margin-bottom: 0.4rem;
+        border: 1px solid $border-soft;
+        border-radius: 8px;
+        background: var(--color);
+    }
+    &::after {
+        display: block;
+        opacity: 0.7;
+    }
+}
+@each $name,
+    $color
+        in (
+            "base": $base-color,
+            "second": $second-color,
+            "accent": $accent-color,
+            "accent-text": $accent-text,
+            "text": $text-color,
+            "muted": $text-muted,
+            "soft": $bg-soft
+        )
+{
+    .sg-color--#{$name} {
+        --color: #{$color};
+        &::after {
+            content: "#{$color}";
+        }
+    }
+}
+
+// ---------- titres et textes ----------
+.sg-h1 {
+    font-family: $font-display;
+    font-size: 2rem;
+    color: $second-color;
+}
+.sg-section {
+    @include section-title;
+    justify-content: flex-start;
+    color: $second-color;
+}
+.sg-lead {
+    font-size: $fs-lead;
+}
+.sg-body {
+    font-size: $fs-body;
+}
+.sg-small {
+    font-size: $fs-sm;
+}
+.sg-eyebrow {
+    @include eyebrow;
+}
+
+// ---------- rendu d'un article, comme sur le site ----------
+.sg-article {
+    padding: 1.5rem;
+    border: 1px solid $border-soft;
+    border-radius: 12px;
+    background: #fff;
+    color: $text-color;
+    @include ck-images;
+    @include rich-text;
+}

@@ -2,11 +2,16 @@
 
 namespace App\Twig;
 
+use App\Service\InternalLinkLocalizer;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 
 class TextExtension extends AbstractExtension
 {
+    public function __construct(private ?InternalLinkLocalizer $links = null)
+    {
+    }
+
     public function getFilters(): array
     {
         return [
@@ -31,7 +36,8 @@ class TextExtension extends AbstractExtension
     }
 
     /**
-     * Texte de l'éditeur de l'admin, prêt à afficher : titres calés sous ceux de la page, images avec alt.
+     * Texte de l'éditeur de l'admin, prêt à afficher : titres calés sous ceux de la page, images avec alt,
+     * liens internes vers la version de la page dans la langue affichée.
      * $topLevel : balise du premier niveau de titre (2 = h2 ; 3 si le texte est déjà sous un h2 de la page,
      * avec la classe CSS rich-text--nested). Les h1 des anciens textes comptent comme des h2.
      */
@@ -43,7 +49,9 @@ class TextExtension extends AbstractExtension
             (string) $html,
         ) ?? (string) $html;
 
-        return $this->imgAlt($html);
+        $html = $this->imgAlt($html);
+
+        return $this->links?->localize($html) ?? $html;
     }
 
     /**
