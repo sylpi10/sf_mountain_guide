@@ -988,14 +988,9 @@
         <target
                 >Ce lien de confirmation est invalide ou a expiré. Vous pouvez vous réinscrire depuis la page newsletter.</target>
       </trans-unit>
-      <trans-unit
-                id="faq_1"
-                resname="FAQ mountain guide in Briançon: booking, level, equipment"
-            >
-        <source
-                >FAQ mountain guide in Briançon: booking, level, equipment</source>
-        <target
-                >FAQ guide de haute montagne à Briançon : réservation, niveau, matériel</target>
+      <trans-unit id="faq_1" resname="FAQ high mountain guide in Briançon">
+        <source>FAQ high mountain guide in Briançon</source>
+        <target>FAQ guide de haute montagne à Briançon</target>
       </trans-unit>
       <trans-unit
                 id="faq_2"
